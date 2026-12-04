@@ -1,0 +1,185 @@
+{
+ "identity_max_corr": 0.8998665809631348,
+ "nonidentity_max_corr": 0.9999716877937317,
+ "counts": {
+  "mirrored_duplicate": 2296,
+  "clean": 733,
+  "mirrored_ambiguous": 1
+ },
+ "counts_by_class": {
+  "glioma": {
+   "clean": 290,
+   "mirrored_ambiguous": 1,
+   "mirrored_duplicate": 1089
+  },
+  "meningioma": {
+   "clean": 260,
+   "mirrored_ambiguous": 0,
+   "mirrored_duplicate": 602
+  },
+  "pituitary": {
+   "clean": 183,
+   "mirrored_ambiguous": 0,
+   "mirrored_duplicate": 605
+  }
+ },
+ "flagged_transforms": {
+  "flip_lr": 1928,
+  "flip_ud": 368,
+  "transpose": 1
+ },
+ "flagged_patients": 229,
+ "flagged_label_agreement": 0.9960818458859382,
+ "external_refiltered": {
+  "per_fold": {
+   "fold0": {
+    "full+MSP": {
+     "all_clean": 0.9110969410179902,
+     "not_flagged": 0.7825798534108314,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "crop32+MSP": {
+     "all_clean": 0.9333255726398915,
+     "not_flagged": 0.844594705589618,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "router": {
+     "all_clean": 0.9110969410179902,
+     "not_flagged": 0.7825798534108314,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "oracle-router": {
+     "all_clean": 0.9594981186861511,
+     "not_flagged": 0.8913689225164635,
+     "n_all": 3030,
+     "n_kept": 733
+    }
+   },
+   "fold1": {
+    "full+MSP": {
+     "all_clean": 0.9174031416811882,
+     "not_flagged": 0.8079198736067023,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "crop32+MSP": {
+     "all_clean": 0.9313544390057004,
+     "not_flagged": 0.838237596208201,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "router": {
+     "all_clean": 0.9209672657478211,
+     "not_flagged": 0.8221640020679026,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "oracle-router": {
+     "all_clean": 0.9612139317647287,
+     "not_flagged": 0.8961613350533645,
+     "n_all": 3030,
+     "n_kept": 733
+    }
+   },
+   "fold2": {
+    "full+MSP": {
+     "all_clean": 0.9122521293402631,
+     "not_flagged": 0.7886886212211254,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "crop32+MSP": {
+     "all_clean": 0.9341977090137097,
+     "not_flagged": 0.8417300807351683,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "router": {
+     "all_clean": 0.912638826942738,
+     "not_flagged": 0.7912527237852279,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "oracle-router": {
+     "all_clean": 0.9618908275260417,
+     "not_flagged": 0.8927125760364879,
+     "n_all": 3030,
+     "n_kept": 733
+    }
+   },
+   "fold3": {
+    "full+MSP": {
+     "all_clean": 0.9130282925638049,
+     "not_flagged": 0.798592811622772,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "crop32+MSP": {
+     "all_clean": 0.9242199834556125,
+     "not_flagged": 0.8524389654689258,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "router": {
+     "all_clean": 0.9319631214578679,
+     "not_flagged": 0.8599544385016403,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "oracle-router": {
+     "all_clean": 0.9599587761522993,
+     "not_flagged": 0.8999195547245292,
+     "n_all": 3030,
+     "n_kept": 733
+    }
+   },
+   "fold4": {
+    "full+MSP": {
+     "all_clean": 0.8679187043465403,
+     "not_flagged": 0.7186287583404599,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "crop32+MSP": {
+     "all_clean": 0.932455993767321,
+     "not_flagged": 0.8503159832441912,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "router": {
+     "all_clean": 0.9334496214073152,
+     "not_flagged": 0.8504401540297527,
+     "n_all": 3030,
+     "n_kept": 733
+    },
+    "oracle-router": {
+     "all_clean": 0.9585322508872879,
+     "not_flagged": 0.8999905784812512,
+     "n_all": 3030,
+     "n_kept": 733
+    }
+   }
+  },
+  "fold_mean": {
+   "full+MSP": {
+    "all_clean": 0.9043398417899574,
+    "not_flagged": 0.7792819836403782
+   },
+   "crop32+MSP": {
+    "all_clean": 0.931110739576447,
+    "not_flagged": 0.8454634662492209
+   },
+   "router": {
+    "all_clean": 0.9220231553147464,
+    "not_flagged": 0.821278234359071
+   },
+   "oracle-router": {
+    "all_clean": 0.9602187810033017,
+    "not_flagged": 0.8960305933624191
+   }
+  }
+ }
+}

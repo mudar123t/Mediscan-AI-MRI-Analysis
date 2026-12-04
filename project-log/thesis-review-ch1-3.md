@@ -18,3 +18,14 @@
 | 10 | Format: table split without "(continued)"; chapters must start on right-hand pages; equations not built with the equation editor; no symbol list; front matter missing from the TOC; abbreviations not a list | yes | Builder fixes: odd-page chapter starts, keep small tables on one page, real Word equations (OMML), symbol list, front matter in the TOC, list-style abbreviations |
 | minor | backticks in ".mat"; abbreviations used before definition; British spelling in figures; small labels in Fig 1.1; Fig 1.2 text size; Fig 3.1 placement; vague wording; GT-trained/pred-deployed mismatch; reference consistency ([45] DOI, arXiv vs venue, et al. style, [49], [22] translation, [23] grey literature); student numbers under names; τ₁ subscript; commit-hash appendix for pre-registration | mostly yes | Fix all in the next draft (verify any DOI before adding) |
 | Q10 | "Which parts did each of you do individually?" | open | **Kareem must decide how to answer**; the thesis may need a contributions statement |
+
+## Follow-up (2026-12-04, Kareem: "lets go through 1, 2 and 3")
+1. **Nguyen 2026 full text:** the article is gold open access (CC BY, per the Semantic Scholar and OpenAlex APIs), but IEEE Xplore refuses automated fetches (HTTP 418/202, empty body). Kareem to download the PDF in a browser. New facts from the abstract [V, S2 API]:
+   - **Patient-level conformal calibration:** slice-level calibration met the intended per-patient coverage in only 27 % of resampled splits, against 84 % with patient-level calibration.
+   - Under bias-field, blur and gamma corruption, coverage degraded and was restored by recalibration.
+   - Relevant to our limitation (our conformal calibration is slice-level).
+2. **Contribution statement:** a draft division of work is in `docs/thesis/src/contributions_draft.md` (local, not built). **Both students must confirm it reflects what each actually did** before it goes into the report (Ch. 7 work-package table + preface).
+3. **Checks done → [EXP-012](experiments/EXP-012-review-checks.md):**
+   - A (τ₁ by balanced accuracy): the robustness claim holds.
+   - B (mirrored duplicates): **2,296 of the 3,030 external images are flipped copies of Figshare slices**, so the external result drops to 0.845 (crop) on the 733 truly new images.
+   - README, results-summary, presentation-bank and thesis Ch. 1/3 were corrected; EXP-009 and EXP-011 carry correction notes.

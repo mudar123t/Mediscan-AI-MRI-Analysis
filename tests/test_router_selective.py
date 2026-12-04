@@ -86,3 +86,25 @@ def test_fit_params_uses_given_tau1():
 
     p = fit_params(_synthetic_val(0), "ens:disagree", tau1=0.37)
     assert p["tau1"] == 0.37
+
+
+def test_fit_tau1_balacc_prefers_crop_when_crop_is_right():
+    """EXP-012: with the balacc objective, tau1 routes to whichever view is correct."""
+    from mediscan.router import fit_tau1
+
+    y = np.array([0, 1, 2, 0, 1, 2])
+    eye = np.eye(3)
+    p_crop = eye[[0, 1, 2, 0, 1, 2]] * 0.9 + 0.1 / 3          # crop always right
+    p_full = eye[[1, 2, 0, 1, 2, 0]] * 0.9 + 0.1 / 3          # full always wrong
+    u = np.linspace(0, 1, 6)
+    assert fit_tau1(p_crop, p_full, u, y, objective="balacc") == np.inf
+    assert fit_tau1(p_full, p_crop, u, y, objective="balacc") == -np.inf
+
+
+def test_fit_tau1_rejects_unknown_objective():
+    import pytest
+
+    from mediscan.router import fit_tau1
+
+    with pytest.raises(ValueError):
+        fit_tau1(np.ones((2, 3)) / 3, np.ones((2, 3)) / 3, np.zeros(2), np.zeros(2, int), objective="x")

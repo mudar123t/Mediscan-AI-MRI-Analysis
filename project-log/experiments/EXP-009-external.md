@@ -1,5 +1,7 @@
 # EXP-009 — External test on BDNeuro-MRI (M1.4, H-B3)
 
+> **Correction 2026-12-04 ([EXP-012](EXP-012-review-checks.md) B):** 2,296 of the 3,030 "clean" images below are **mirrored** (mostly left-right flipped) copies of Figshare slices, which this audit could not detect. On the 733 images that are not copies under any flip or rotation, fold-mean bal. acc is crop32 0.845, router 0.821, full 0.779 (not 0.931 / 0.922 / 0.904). The numbers below are kept as the historical record; EXP-012 is primary.
+
 - **Date:** 2026-11-20.
   - Data audit about 09:05.
   - Preliminary inference (det + tta) 10:35.

@@ -112,6 +112,8 @@ Per condition, router(sam) − router(ens) in balanced accuracy:
 - The crop share also varies widely between folds: sam 0.48 / 0.00 / 0.25 / 0.96 / 0.71, ens 0.00 / 0.19 / 0.03 / 0.89 / 0.93.
 
 ## Conclusion
+> **Note 2026-12-04:** the external numbers in part D used the 3,030-image BDNeuro set, of which 2,296 images are mirrored Figshare copies ([EXP-012](EXP-012-review-checks.md)). The in-distribution and shift conclusions are unaffected.
+
 - **H-R2 is not supported.** MedSAM's disagreement with the U-Net is a weaker signal than the U-Net ensemble's own disagreement:
   - for segmentation failure (0.717 vs 0.899);
   - for "crop wrong, full right" (val 0.543 vs 0.625).

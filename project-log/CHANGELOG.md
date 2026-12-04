@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — EXP-012 review checks; external result corrected
+- Pre-spec `a68f5aa`. A: τ₁ by val bal. acc → worst case − crop32 +0.064 [+0.038, +0.099] (robustness holds). B: 2,296 of 3,030 "clean" BDNeuro images are mirrored Figshare copies (median corr 0.9999, 229/233 patients); on the 733 left: crop32 0.845, router 0.821, full 0.779. `router.fit_tau1(objective=)` + 2 tests (80 pass); scripts `eval_exp012a.py`, `eval_exp012b.py`, `eval_exp012b_ci.py`. README, results-summary, presentation-bank, EXP-009/011 notes and thesis Ch. 1/3 corrected. Contribution statement drafted (local).
+
 ## 2026-12-04 — Independent review of chapters 1–3
 - A supervisor agent (blind: draft + guideline + evaluation form only) reviewed Ch. 1–3; triage in `thesis-review-ch1-3.md`. Pushed `docs/thesis-ch1-3`, `main` = `c802a05`; thesis kept out of the repo (Kareem).
 

@@ -66,7 +66,7 @@ All numbers come from **patient-disjoint 5-fold cross-validation** (3,064 slices
 |---|---|---|
 | Segmentation Dice | 0.508 [0.475, 0.541] | **0.786 [0.766, 0.806]** (ResNet-34 U-Net) |
 | Classification, balanced accuracy | 0.733 [0.703, 0.765] | **0.941 [0.916, 0.961]** (ResNet-18, 32 px context crop from predicted masks) |
-| External test (BDNeuro-MRI, 3,030 non-duplicate images) | — | **0.931** |
+| External test (BDNeuro-MRI, 733 images that are not copies of Figshare slices) | — | **0.845** (fold mean, crop classifier) |
 
 The semester-1 results reported earlier were inflated: images were split by image, not by patient, so the same patients appeared in training and test, and the test folder contained training images. The left column re-runs the semester-1 recipe on the fair split.
 
@@ -81,7 +81,7 @@ The semester-1 results reported earlier were inflated: images were split by imag
   - **On clean in-distribution data**, the router ties the best single view (0.935 vs 0.941, not significant). It lowers the referral risk compared with the full image: AURC −0.0115 [−0.0327, −0.0006].
   - **Under 12 synthetic image corruptions** (noise, blur, gamma, bias field; 13 conditions including clean data), it is the most robust policy. Its worst-case balanced accuracy is **0.607**, against 0.535 for the crop and 0.581 for the full image. Worst case vs the crop: +0.072 [+0.051, +0.110]. Heavy blur vs the crop: +0.145 [+0.103, +0.186].
   - **Oracle routing** would reach 0.974. The limiting factor is the routing signal.
-- **Data-quality finding:** 1,682 BDNeuro-MRI images duplicate Figshare slices. We removed them before the external test.
+- **Data-quality finding:** of BDNeuro-MRI's 5,154 glioma/meningioma/pituitary images, 1,682 are direct copies and 2,296 are mirrored (flipped) copies of Figshare slices. Only 733 images remain once these copies and the ambiguous matches are removed, and only those are used for the external test. An earlier version of this README reported 0.931 on 3,030 images; that figure still included the mirrored copies ([EXP-012](project-log/experiments/EXP-012-review-checks.md)).
 - **Pre-specified extras** (both negative, both reported). Neither beats the 3-U-Net ensemble as a routing signal:
   - **Grad-CAM explainability:** the crop classifier puts about 70 % of its attribution on the tumour and its border, against 22 % for the full image.
   - **MedSAM second opinion.**

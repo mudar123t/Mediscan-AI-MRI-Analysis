@@ -23,17 +23,30 @@ def route(p_crop: np.ndarray, p_full: np.ndarray, u: np.ndarray, tau1: float) ->
     return np.where(use_crop[:, None], p_crop, p_full), use_crop
 
 
-def fit_tau1(p_crop: np.ndarray, p_full: np.ndarray, u: np.ndarray, y: np.ndarray, grid: int = 51) -> float:
-    """tau1 minimising the AURC of the routed classifier (MSP ranking) on validation data.
+def _balanced_accuracy(pred: np.ndarray, y: np.ndarray) -> float:
+    return float(np.mean([np.mean(pred[y == c] == c) for c in np.unique(y)]))
 
+
+def fit_tau1(p_crop: np.ndarray, p_full: np.ndarray, u: np.ndarray, y: np.ndarray, grid: int = 51,
+             objective: str = "aurc") -> float:
+    """tau1 for the router, fitted on validation data.
+
+    ``objective="aurc"`` (default, the frozen EXP-006 rule): minimise the AURC of the routed
+    classifier (MSP ranking). ``objective="balacc"`` (EXP-012 sensitivity check): maximise the
+    balanced accuracy of the routed prediction.
     Candidates are quantiles 0..1 of ``u`` plus +inf (always crop) and -inf (always full);
     ties are resolved towards using the crop view more often (larger tau1).
     """
+    if objective not in ("aurc", "balacc"):
+        raise ValueError(f"unknown objective {objective!r}")
     cands = np.unique(np.concatenate([np.quantile(u, np.linspace(0, 1, grid)), [-np.inf, np.inf]]))
     best, best_tau = np.inf, np.inf
     for t in cands[::-1]:
         p, _ = route(p_crop, p_full, u, t)
-        a = aurc(p.max(1), p.argmax(1) == y)
+        if objective == "aurc":
+            a = aurc(p.max(1), p.argmax(1) == y)
+        else:
+            a = -_balanced_accuracy(p.argmax(1), y)
         if a < best - 1e-12:
             best, best_tau = a, t
     return float(best_tau)
