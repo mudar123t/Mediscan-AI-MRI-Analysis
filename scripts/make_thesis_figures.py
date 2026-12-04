@@ -60,30 +60,33 @@ def fig_pipeline() -> None:
     box(ax, 0.1, 3.3, 1.6, h, "MRI slice\n(T1-CE)")
     box(ax, 2.2, 3.3, 1.9, h, "Preprocessing\n256 × 256, intensity\nnormalization")
     box(ax, 4.6, 3.3, 2.6, h, "Segmentation: 3 × U-Net\n(ResNet-34 encoder) → mask\n(threshold 0.5 + largest\nconnected component)", size=8.8)
-    box(ax, 7.7, 3.3, 3.1, h, "Mask-quality score u\n= disagreement between the\n3 U-Net masks", edge=ORANGE, lw=1.6)
+    box(ax, 7.7, 3.3, 3.1, h, "Mask-quality score u\n= disagreement of the 3 U-Nets\n(shown to the user; routing by u\nstudied in Chapter 5)", edge=GREY, lw=1.1, size=8.8)
+    ax.patches[-1].set_linestyle((0, (4, 3)))
     arrow(ax, (1.7, 3.78), (2.2, 3.78))
     arrow(ax, (4.1, 3.78), (4.6, 3.78))
     arrow(ax, (7.2, 3.78), (7.7, 3.78))
-    # row 2: router
-    box(ax, 7.7, 1.85, 3.1, 0.95, "Router\nis the mask trustworthy?\nu ≤ τ₁ (τ₁ fitted on validation)", edge=ORANGE, lw=1.6, bold=False)
-    arrow(ax, (9.25, 3.3), (9.25, 2.8))
+    # row 2: two classifiers on every slice
     box(ax, 4.0, 2.25, 3.0, 0.85, "Classifier A: ResNet-18 on a\ncrop around the mask (+32 px)", edge=BLUE, lw=1.4)
     box(ax, 4.0, 1.15, 3.0, 0.85, "Classifier B: ResNet-18 on the\nfull image", edge=GREY, lw=1.4)
-    arrow(ax, (7.7, 2.5), (7.0, 2.62), "yes", toff=(0, 0.04))
-    arrow(ax, (7.7, 2.15), (7.0, 1.6), "no", toff=(0.05, -0.28))
-    # row 3: calibration -> conformal -> output
-    box(ax, 0.1, 1.15, 3.3, 1.95, "Temperature-scaled\nprobabilities\n↓\nConformal prediction set\n(risk level α, fitted on validation)")
-    arrow(ax, (4.0, 2.67), (3.4, 2.4))
-    arrow(ax, (4.0, 1.57), (3.4, 1.85))
+    arrow(ax, (5.5, 3.3), (5.5, 3.1))
+    box(ax, 7.7, 1.55, 3.1, 1.2, "Average of the two\ntemperature-scaled\nprobability vectors", edge=ORANGE, lw=1.6)
+    arrow(ax, (7.0, 2.67), (7.7, 2.3))
+    arrow(ax, (7.0, 1.57), (7.7, 1.95))
+    # row 3: conformal -> output
+    box(ax, 0.1, 1.15, 3.3, 1.95, "Conformal prediction set\nfrom the averaged probabilities\n(risk level α, threshold fitted\non validation)")
+    ax.add_patch(FancyArrowPatch((9.25, 1.55), (3.4, 1.35), connectionstyle="arc3,rad=-0.25", arrowstyle="-|>",
+                                 mutation_scale=11, lw=1.2, color=INK2))
     box(ax, 0.1, 0.1, 1.55, 0.75, "1 class:\nreport the\ntumor type", face=PANEL, size=9)
     box(ax, 1.85, 0.1, 1.55, 0.75, "0 or ≥ 2 classes:\nREFER to a\nradiologist", face=PANEL, size=9)
     arrow(ax, (0.88, 1.15), (0.88, 0.85))
     arrow(ax, (2.62, 1.15), (2.62, 0.85))
-    # legend for the outline roles
+    # legend
     ax.add_patch(Rectangle((4.0, 0.33), 0.32, 0.2, ec=ORANGE, fc="white", lw=1.6))
-    ax.text(4.42, 0.43, "new: segmentation-quality-aware routing", va="center", fontsize=8.5, color=INK2)
-    ax.add_patch(Rectangle((8.0, 0.33), 0.32, 0.2, ec=RULE, fc="white", lw=1.0))
-    ax.text(8.42, 0.43, "established techniques", va="center", fontsize=8.5, color=INK2)
+    ax.text(4.42, 0.43, "final decision step", va="center", fontsize=8.5, color=INK2)
+    r = Rectangle((6.6, 0.33), 0.32, 0.2, ec=GREY, fc="white", lw=1.1)
+    r.set_linestyle((0, (4, 3)))
+    ax.add_patch(r)
+    ax.text(7.02, 0.43, "information only (alternative studied)", va="center", fontsize=8.5, color=INK2)
     save(fig, "fig_pipeline")
 
 
@@ -273,18 +276,18 @@ def fig_sequence() -> None:
     ax.set_xlim(0, 11)
     ax.set_ylim(0, 6.0)
     ax.axis("off")
-    lanes = [("Radiologist", 0.8), ("Demo app", 2.6), ("FoldModels", 4.5), ("3 × U-Net", 6.3), ("Router", 8.0), ("Classifiers", 9.8)]
+    lanes = [("Radiologist", 0.8), ("Demo app", 2.6), ("FoldModels", 4.5), ("3 × U-Net", 6.3), ("Classifiers", 8.0), ("Averaging", 9.8)]
     for name, x in lanes:
         ax.add_patch(Rectangle((x - 0.7, 5.45), 1.4, 0.4, ec=INK, fc="white", lw=1.1))
         ax.text(x, 5.65, name, ha="center", va="center", fontsize=9, color=INK)
         ax.plot([x, x], [0.2, 5.45], color=RULE, lw=1, linestyle=(0, (4, 3)))
     msgs = [(0.8, 2.6, 5.05, "upload slice"), (2.6, 4.5, 4.65, "analyse(image)"), (4.5, 6.3, 4.25, "segment"),
-            (6.3, 4.5, 3.85, "masks B₁–B₃, mask M"), (4.5, 8.0, 3.45, "u = disagreement"), (8.0, 9.8, 3.05, "crop if u ≤ τ, else full"),
-            (9.8, 8.0, 2.65, "calibrated probabilities"), (8.0, 4.5, 2.25, "conformal set C(x)"),
-            (4.5, 2.6, 1.85, "result (mask, u, view, p, set)"), (2.6, 0.8, 1.2, "tumor type or REFER + reason")]
+            (6.3, 4.5, 3.85, "masks B₁–B₃, mask M, score u"), (4.5, 8.0, 3.45, "crop and full image"),
+            (8.0, 9.8, 3.05, "two calibrated probability vectors"), (9.8, 4.5, 2.65, "average p, conformal set C(x)"),
+            (4.5, 2.6, 1.85, "result (mask, u, crop, p, set)"), (2.6, 0.8, 1.2, "tumor type or REFER + reason")]
     for x0, x1, y, t in msgs:
         ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>", mutation_scale=10, lw=1.1,
-                                     color=ORANGE if t.startswith(("u =", "crop")) else INK2,
+                                     color=ORANGE if t.startswith(("two", "average")) else INK2,
                                      linestyle="-" if x1 > x0 else (0, (4, 2))))
         ax.text((x0 + x1) / 2, y + 0.08, t, ha="center", va="bottom", fontsize=8.5, color=INK)
     save(fig, "fig_sequence")

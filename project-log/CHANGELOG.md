@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Third review; EXP-014 averaging baseline; ADR-0011 (deliver the average); thesis revision 3
+- Third blind review: about 86 % (`9373077` triage). EXP-014 pre-spec `3ff8b97`; results `73365c0`: averaging the crop and full classifiers ≥ the router (clean 0.949 vs 0.935, +0.013 [+0.005, +0.022]; best mean under shift and mean AURC; external 0.841 vs 0.821). Referral rises under shift but coverage is lost.
+- ADR-0011 (Kareem): deliver the average. `546f148`: `policy_eval` average policy and conformal threshold; the demo shows the averaged prediction (u as a note); tests updated (80 pass); `app/params_fold3.json` re-exported; `fig_demo_cases` from the real code path.
+- Thesis revision 3 (local, 90 pages): routing reframed as a research question with a negative answer against averaging; the final system is the average; all review-3 points applied (oracle as a loose bound, the random-router range labelled, F4 restored, F1 partly passed, plan commit `5471d94` in Appendix A, coverage hypotheses, Deepak/Nguyen comparison, per-fold external table, bold removed from body text, "review" wording replaced by "added during revision"). New title. Pipeline and sequence diagrams redrawn. README updated.
+
 ## 2026-12-04 — Thesis revision 2 (second-review fixes)
 - All second-review points applied in `docs/thesis/` (local; 84 pages):
   - the router's external result (0.821) is headlined; robustness is limited to synthetic shift and split into mixing vs signal (EXP-013);

@@ -20,3 +20,6 @@
 | 12 | External per-fold wording (3 folds route mostly to full; fold 0 = full); 5,154 − 1,682 ≠ 3,030 | yes | Per-fold external table; fix wording; mention the 442 in §5.8 |
 | 13 | "Review 1/2" — who are the reviewers? Assistance tools | yes | **Kareem to decide**: the reviews were AI-agent reviews; either describe them truthfully or drop the "review" wording and call the checks "added during the final revision" |
 | minor | Layout gaps; bold in body text; Fig 4.3/5.3 legibility; Fig 3.2 column labels; Fig 5.6 spelling; terminology of the masked view; "one exception" + 2 items; MedSAM VRAM; MS ambiguity; ADNI/LCC/README undefined; UML unused?; symbol s; HD95 note in Table 5.2; Table 7.2 responsible column; references; score-selection tie 0.625 vs 0.623; total GPU time; "if/otherwise" upright | mostly yes | Fix in revision 3 |
+
+## Status 2026-12-04 (late)
+Kareem: "go with your recommendations" (reviewer wording replaced by "added during revision"; the semester-1 masked pipeline is not re-run, only re-worded). EXP-014 run; ADR-0011 (deliver the average); all points applied in thesis revision 3.
