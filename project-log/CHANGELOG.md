@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis chapters 1–3 drafted
+- `docs/thesis/` (local, git-ignored): Markdown sources + `build/build.js` (docx-js) → guideline-formatted Word draft (35 pages, 50 numbered references from references.bib). Semester-1 text reused with corrections; figures replaced. Bib: Preetha 2025 authors corrected. Poster language English (Kareem).
+
 ## 2026-12-04 — Thesis outline and poster template
 - thesis-plan.md §4 outline (Scope & Requirements doc + Writing Guideline), §5 poster rules (70×100 cm colour, template analysed; source is the Computer Engineering announcement of spring 2025). Pushed `chore/thesis-figures`, `main` = `86b5c78`.
 

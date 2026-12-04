@@ -95,3 +95,30 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
   - 3 columns, 2 logos at the top, footer "FSMVÜ Bilgisayar Mühendisliği Bölümü Bitirme Projesi Posteri, 2024–2025" (to be changed to Software Engineering, 2025–2026).
   - Example sections (in Turkish): GİRİŞ, AMAÇ, ÖN İŞLEME, METOT, SONUÇ (with a table), TARTIŞMA.
 - Poster language: **English** (Kareem, 2026-12-04). The template section names will be translated (INTRODUCTION, AIM, ...).
+
+## 6. Writing setup and status
+- **Where:** `docs/thesis/` (git-ignored, local only).
+  - Chapter sources: `src/front.md`, `src/ch1.md` … (simple Markdown).
+  - Cover data: `meta.json`.
+  - Builder: `build/build.js` (docx 9.5.1, installed locally in `build/node_modules`).
+  - Output: `Mediscan_AI_Thesis_DRAFT.docx`.
+  - Rebuild: `cd docs/thesis/build && node build.js`.
+- **What the builder does:**
+  - **Formatting (Writing Guideline):**
+    - A4; margins 4 cm on the binding side and 2.5 cm on the other three (from the guideline's Figure 2.1).
+    - Times New Roman 12, 1.5 line spacing, justified, 6 pt before and after paragraphs.
+    - Chapters start on a new page; headings use the Word heading styles, so the table of contents updates in Word.
+  - **Page numbering:** none on the covers, Roman in the front matter, Arabic from Chapter 1, bottom centre at 11 pt.
+  - **Captions:** "Figure 1.1" below figures, "Table 3.1" above tables.
+  - **Citations:** `[@key]` from `project-log/research/references.bib`, numbered in order of first use. Only verified bib entries can be cited; an unknown key stops the build.
+- **Checked visually:** exported to PDF with Word (COM) and rendered with PyMuPDF (scratchpad). 35 pages, 50 references.
+- **Status 2026-12-04:** chapters 1–3 drafted.
+  - The front matter has placeholders: preface, abstracts, abbreviations, and the lists of tables and figures (to be inserted in Word).
+  - Changes from the semester-1 text:
+    - wrong claims fixed ("no tumor" class, "prevents data leakage", "ROI reduces noise");
+    - the "MRI machine" photo dropped (it appears to be a CT scanner [I]), replaced by the Figshare example slices (EXP-001 `samples.png`);
+    - the old workflow figure (it has a "No Tumor" output) replaced by `images/fig_pipeline`;
+    - the semester-1 literature review kept with corrected citations;
+    - [11] "YOLObb" dropped (not found); [12] replaced by Abdusalomov 2023.
+  - Bib fix: Preetha 2025 author list corrected (it was "R, Preetha and others").
+- **Next:** chapters 4–8, then the abstracts (English, then a Turkish ÖZET draft), abbreviations, preface, appendices (CLAIM checklist) and CVs.

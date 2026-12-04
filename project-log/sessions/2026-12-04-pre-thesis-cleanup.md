@@ -16,5 +16,7 @@ Kareem asked for a plain-language summary of the project, then chose items 1–4
 - Item 5 figures: `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (`scripts/make_thesis_figures.py`).
 - Read the official Design II documents and the semester-1 thesis → `thesis-plan.md`. Decisions → ADR-0010.
 
+- Thesis: chapters 1–3 drafted with a Word builder (`docs/thesis/`); see thesis-plan.md §6.
+
 ## Outcome
 Logged on `research/refs-novelty-recheck`. Push waits for Kareem.
