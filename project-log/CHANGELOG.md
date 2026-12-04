@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis: AI statement removed; schedule grid; second review
+- §7.4 AI statement removed (Kareem). Git-derived dates removed from Table 7.1; month grid Table 7.2 added for the authors to fill in with the actual months (no invented dates). Second blind supervisor review of the full draft started. Commit `a75a5e7`.
+
 ## 2026-12-04 — Thesis full first draft
 - Review fixes applied to Ch. 1–3; Ch. 4–8, appendices A/B, preface, abbreviations, symbols, SUMMARY, ÖZET draft written (local `docs/thesis/`, 75 pages). Builder: odd-page chapter sections, OMML equations, front matter in the TOC, tables kept together. Figures: `fig_examples`, `fig_usecases`; American spelling in the figures. Contribution split confirmed by Kareem.
 
