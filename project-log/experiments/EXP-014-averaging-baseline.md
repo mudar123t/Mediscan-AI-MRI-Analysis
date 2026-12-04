@@ -85,3 +85,15 @@
    - the quality signal adds a little over random mixing (EXP-013);
    - but averaging uses both views on every slice and does better.
 3. Referral does respond to shift (referral rises with severity), but the coverage guarantee breaks under shift.
+
+## Follow-up (ADR-0011) — conformal referral of the delivered average [V results_conformal_average.json]
+- Post-hoc reporting for the chosen policy. Same LAC procedure, q fitted on each fold's validation set (`policy_eval` now fits `average@α`).
+- **Clean test:**
+  - α = 0.1: coverage 0.886 (meningioma 0.781 / glioma 0.914 / pituitary 0.923), referred 10.0 % (all empty sets), accuracy on the answered slices **0.984** vs 0.958 on all slices.
+  - α = 0.05: coverage 0.944 (0.871 / 0.964 / 0.968), referred 3.0 %, accuracy on answered 0.971 vs 0.958.
+- **Shift (α = 0.1):**
+  - coverage falls to 0.29 (blur s3) and 0.35 (noise s3);
+  - the referral rate rises to 66 % / 59 %;
+  - the accuracy on the answered slices stays 8–19 points above the accuracy on all slices;
+  - bias field: coverage ≈ 0.88, referred ≈ 11 %.
+- **Demo:** `src/mediscan/demo.py` and `app/demo_app.py` now show the averaged prediction and its conformal decision; u is shown as a mask-quality note. `tests/test_demo.py` was updated (80 tests pass). `app/params_fold3.json` was re-exported (τ unchanged 0.2540; it adds `average@α`). The new thesis figure `images/fig_demo_cases` comes from the real code path (`scripts/make_demo_case_figure.py`); the referred-meningioma example is still referred.

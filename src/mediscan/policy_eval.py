@@ -66,6 +66,11 @@ def _combined_features(p: np.ndarray, u: np.ndarray, used: np.ndarray) -> np.nda
     return np.column_stack([-np.log1p(-np.clip(p.max(1), 0, 1 - 1e-7)), u, used.astype(float)])
 
 
+def average_probs(P: dict[str, np.ndarray]) -> np.ndarray:
+    """ADR-0011 delivered policy: mean of the calibrated crop32 and full-image probabilities."""
+    return 0.5 * (P["crop32"] + P["full"])
+
+
 def fit_params(va: pd.DataFrame, score: str, tau1: float | None = None) -> dict[str, Any]:
     """Fit every policy parameter on one fold's validation frame.
 
@@ -84,7 +89,7 @@ def fit_params(va: pd.DataFrame, score: str, tau1: float | None = None) -> dict[
     lr.fit(_combined_features(p_r, u, used), (p_r.argmax(1) == y).astype(int))
     q = {}
     for alpha in ALPHAS:
-        for name, p in (("router", p_r), ("crop32", P["crop32"]), ("full", P["full"])):
+        for name, p in (("router", p_r), ("crop32", P["crop32"]), ("full", P["full"]), ("average", average_probs(P))):
             q[f"{name}@{alpha}"] = conformal_threshold(p, y, alpha)
     return {"score": score, "fill": fill, "temps": temps, "tau1": tau1, "lr": lr, "q": q,
             "frac_crop_val": float(used.mean())}
@@ -118,13 +123,17 @@ def apply_params(params: dict[str, Any], df: pd.DataFrame) -> pd.DataFrame:
     p_r, used = route(P["crop32"], P["full"], u, params["tau1"])
     df["u"], df["used_crop"] = u, used
     df["pred_router"], df["conf_router"] = p_r.argmax(1), p_r.max(1)
+    p_avg = average_probs(P)
+    df["pred_average"], df["conf_average"] = p_avg.argmax(1), p_avg.max(1)
     df["conf_combined"] = params["lr"].predict_proba(_combined_features(p_r, u, used))[:, 1]
     y = df.y.to_numpy()
     crop_ok, full_ok = P["crop32"].argmax(1) == y, P["full"].argmax(1) == y
     p_or = np.where((crop_ok | ~full_ok)[:, None], P["crop32"], P["full"])
     df["pred_oracle"], df["conf_oracle"] = p_or.argmax(1), p_or.max(1)
     for alpha in ALPHAS:
-        for name, p in (("router", p_r), ("crop32", P["crop32"]), ("full", P["full"])):
+        for name, p in (("router", p_r), ("crop32", P["crop32"]), ("full", P["full"]), ("average", p_avg)):
+            if f"{name}@{alpha}" not in params["q"]:
+                continue
             sets = prediction_sets(p, params["q"][f"{name}@{alpha}"])
             df[f"cp{alpha}_{name}_size"] = sets.sum(1)
             df[f"cp{alpha}_{name}_covered"] = sets[np.arange(len(df)), y]

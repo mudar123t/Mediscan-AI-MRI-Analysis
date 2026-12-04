@@ -51,7 +51,7 @@ class DemoResult:
     u: float                          # image-level score (frozen EXP-006 score); NaN-filled
     tau1: float
     used_crop: bool
-    probs: dict[str, np.ndarray]      # calibrated class probabilities per view, and "routed"
+    probs: dict[str, np.ndarray]      # calibrated class probabilities per view, and "average"
     pred: int
     confidence: float
     conformal_set: list[int]
@@ -68,7 +68,12 @@ def _entropy_bits(p: np.ndarray) -> np.ndarray:
 
 
 def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
-    """Routing + calibrated probabilities + conformal referral for one record of ``FoldModels.infer``."""
+    """Final decision for one record of ``FoldModels.infer`` (ADR-0011).
+
+    The prediction averages the calibrated probabilities of the crop32 and full-image classifiers;
+    the conformal referral uses the averaged probabilities. The mask-quality score u and the
+    router's choice (u <= tau1 -> crop) are reported as information only.
+    """
     score = params["score"]
     u_raw = rec.get(score, float("nan"))
     u = float(params["fill"]) if u_raw is None or not np.isfinite(u_raw) else float(u_raw)
@@ -77,19 +82,16 @@ def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
     for v in ("crop32", "full"):
         lg = np.array([rec[f"l_{v}_{c}"] for c in range(3)], dtype=float)
         probs[v] = softmax(lg[None] / float(params["temps"][v]))[0]
+    probs["average"] = 0.5 * (probs["crop32"] + probs["full"])
     used_crop = bool(u <= tau1)
-    probs["routed"] = probs["crop32"] if used_crop else probs["full"]
-    q = float(params["q"][f"router@{alpha}"])
-    cset = [int(c) for c in np.flatnonzero(1.0 - probs["routed"] <= q)]
-    pred = int(np.argmax(probs["routed"]))
-    if used_crop:
-        route = (f"Segmentation uncertainty u = {u:.3f} ≤ τ1 = {tau1:.3f}: the mask is trusted, "
-                 f"so the **32 px context crop** around it is classified.")
-    else:
-        route = (f"Segmentation uncertainty u = {u:.3f} > τ1 = {tau1:.3f}: the mask is not trusted, "
-                 f"so the **full image** is classified instead.")
+    q = float(params["q"][f"average@{alpha}"])
+    cset = [int(c) for c in np.flatnonzero(1.0 - probs["average"] <= q)]
+    pred = int(np.argmax(probs["average"]))
+    quality = "trusted" if used_crop else "doubtful"
+    route = (f"Mask-quality score u = {u:.3f} (threshold {tau1:.3f}): the mask looks {quality}. "
+             "The prediction averages the 32 px context-crop and full-image classifiers.")
     if rec.get("pred_area", 1) == 0:
-        route = "The segmenter found no tumour region (u set to the most suspicious value). " + route
+        route = "The segmenter found no tumor region, so the crop classifier also sees the full image. " + route
     if len(cset) == 1:
         refer, why = False, f"Conformal set at α = {alpha} is a single class ({CLASS_NAMES[cset[0]]}): no referral."
     elif len(cset) == 0:
@@ -99,7 +101,7 @@ def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
         names = " / ".join(CLASS_NAMES[c] for c in cset)
         refer, why = True, f"The conformal set at α = {alpha} is ambiguous ({names}): **refer to a radiologist**."
     return {"u": u, "tau1": tau1, "used_crop": used_crop, "probs": probs, "pred": pred,
-            "confidence": float(probs["routed"][pred]), "conformal_set": cset, "refer": refer,
+            "confidence": float(probs["average"][pred]), "conformal_set": cset, "refer": refer,
             "reason_route": route, "reason_refer": why}
 
 

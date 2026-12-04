@@ -1,4 +1,4 @@
-"""M2 demo logic: routing/referral decisions and preprocessing (no models needed)."""
+"""Demo logic: averaged prediction, conformal referral, mask-quality note, preprocessing (no models needed)."""
 
 import cv2
 import numpy as np
@@ -8,7 +8,7 @@ from mediscan.data.figshare import normalize_intensity, to_uint8
 from mediscan.demo import decide, overlay_mask, overlay_uncertainty, preprocess_upload
 
 PARAMS = {"score": "ens:disagree", "fill": 0.9, "tau1": 0.2, "temps": {"crop32": 1.0, "full": 1.0},
-          "q": {"router@0.1": 0.6, "router@0.05": 0.9}}
+          "q": {"average@0.1": 0.6, "average@0.05": 0.9}}
 
 
 def _rec(u, crop, full, area=100):
@@ -18,25 +18,27 @@ def _rec(u, crop, full, area=100):
     return r
 
 
-def test_routes_to_crop_when_u_at_or_below_tau1():
-    d = decide(_rec(0.2, [5, 0, 0], [0, 5, 0]), PARAMS, 0.1)
-    assert d["used_crop"] and d["pred"] == 0
+def test_prediction_averages_both_views():
+    d = decide(_rec(0.2, [6, 0, 0], [0, 3, 0]), PARAMS, 0.1)
+    assert np.allclose(d["probs"]["average"], 0.5 * (d["probs"]["crop32"] + d["probs"]["full"]))
+    assert d["pred"] == 0 and d["confidence"] == pytest.approx(d["probs"]["average"][0])
 
 
-def test_routes_to_full_when_u_above_tau1_or_missing():
-    assert decide(_rec(0.21, [5, 0, 0], [0, 5, 0]), PARAMS, 0.1)["pred"] == 1
+def test_mask_quality_note_and_missing_u():
+    assert decide(_rec(0.2, [5, 0, 0], [0, 5, 0]), PARAMS, 0.1)["used_crop"]
+    assert "trusted" in decide(_rec(0.1, [5, 0, 0], [5, 0, 0]), PARAMS, 0.1)["reason_route"]
     d = decide(_rec(float("nan"), [5, 0, 0], [0, 5, 0], area=0), PARAMS, 0.1)  # empty mask -> fill (0.9) > tau1
-    assert not d["used_crop"] and d["u"] == 0.9 and "no tumour region" in d["reason_route"]
+    assert not d["used_crop"] and d["u"] == 0.9 and "no tumor region" in d["reason_route"]
 
 
 def test_conformal_referral_cases():
-    single = decide(_rec(0.0, [8, 0, 0], [0, 0, 0]), PARAMS, 0.1)          # p ~ 1 -> set {0}
+    single = decide(_rec(0.0, [8, 0, 0], [8, 0, 0]), PARAMS, 0.1)          # p ~ 1 -> set {0}
     assert single["conformal_set"] == [0] and not single["refer"]
-    ambiguous = decide(_rec(0.0, [3, 3, -5], [0, 0, 0]), PARAMS, 0.1)     # two classes ~0.5, 1 - p <= 0.6 -> both in set
+    ambiguous = decide(_rec(0.0, [3, 3, -5], [3, 3, -5]), PARAMS, 0.1)    # two classes ~0.5 -> both in set
     assert len(ambiguous["conformal_set"]) == 2 and ambiguous["refer"]
-    empty = decide(_rec(0.0, [1, 0.9, 0.8], [0, 0, 0]), PARAMS, 0.1)      # all 1 - p > 0.6 -> empty set
+    empty = decide(_rec(0.0, [1, 0.9, 0.8], [1, 0.9, 0.8]), PARAMS, 0.1)  # all 1 - p > 0.6 -> empty set
     assert empty["conformal_set"] == [] and empty["refer"]
-    assert decide(_rec(0.0, [1, 0.9, 0.8], [0, 0, 0]), PARAMS, 0.05)["refer"]  # alpha 0.05 uses its own q
+    assert decide(_rec(0.0, [1, 0.9, 0.8], [1, 0.9, 0.8]), PARAMS, 0.05)["refer"]  # alpha 0.05 uses its own q
 
 
 def test_preprocess_matches_data_pipeline():

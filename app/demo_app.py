@@ -25,8 +25,8 @@ from mediscan.pipeline import FoldModels
 from mediscan.utils.repro import load_config
 
 DISCLAIMER = ("**Research prototype — not a medical device.** Outputs must not be used for diagnosis. "
-              "Trained on the public Figshare brain-tumour set (Cheng et al., CC BY 4.0); "
-              "expects one T1 contrast-enhanced slice showing a glioma, meningioma or pituitary tumour.")
+              "Trained on the public Figshare brain-tumor set (Cheng et al., CC BY 4.0); "
+              "expects one T1 contrast-enhanced slice showing a glioma, meningioma or pituitary tumor.")
 
 
 def build_app(models: FoldModels, params: dict, alpha_default: float, examples: list[Path]) -> gr.Blocks:
@@ -35,23 +35,23 @@ def build_app(models: FoldModels, params: dict, alpha_default: float, examples: 
             raise gr.Error("Upload a slice first.")
         x = preprocess_upload(image) if normalise else _as_256_gray(image)
         r = analyse(x, models, params, float(alpha))
-        view = crop_box_view(x, r.mask) if r.used_crop else x
-        label = {CLASS_NAMES[c]: float(r.probs["routed"][c]) for c in range(3)}
+        view = crop_box_view(x, r.mask) if int(r.mask.sum()) > 0 else x
+        label = {CLASS_NAMES[c]: float(r.probs["average"][c]) for c in range(3)}
         flag = "🔴 **REFER to a radiologist**" if r.refer else "🟢 **No referral**"
         cset = ", ".join(CLASS_NAMES[c] for c in r.conformal_set) or "∅ (empty)"
         md = (f"### Prediction: {CLASS_NAMES[r.pred]} (calibrated confidence {r.confidence:.2f})\n"
               f"{flag}\n\n"
-              f"**Routing.** {r.reason_route}\n\n"
+              f"**Mask quality.** {r.reason_route}\n\n"
               f"**Referral.** {r.reason_refer} Conformal set: {{{cset}}}.\n\n"
               f"<small>Crop-view probabilities: "
               + ", ".join(f"{CLASS_NAMES[c]} {r.probs['crop32'][c]:.2f}" for c in range(3))
               + " · full-image probabilities: "
               + ", ".join(f"{CLASS_NAMES[c]} {r.probs['full'][c]:.2f}" for c in range(3))
-              + f" · predicted tumour area {int(r.mask.sum())} px · fold {params['fold']} models.</small>")
+              + f" · predicted tumor area {int(r.mask.sum())} px · fold {params['fold']} models.</small>")
         return overlay_mask(x, r.mask), overlay_uncertainty(x, r.uncertainty), view, label, md
 
     with gr.Blocks(title="Mediscan AI demo") as demo:
-        gr.Markdown("# Mediscan AI — segmentation-quality-aware routing\n" + DISCLAIMER)
+        gr.Markdown("# Mediscan AI — brain tumor classification with referral\n" + DISCLAIMER)
         with gr.Row():
             with gr.Column(scale=1):
                 inp = gr.Image(label="MRI slice", type="numpy", image_mode="L", height=300)
@@ -65,10 +65,10 @@ def build_app(models: FoldModels, params: dict, alpha_default: float, examples: 
                                 inputs=[inp, norm, alpha], label="Examples (test fold, never seen by these models)")
             with gr.Column(scale=2):
                 with gr.Row():
-                    out_mask = gr.Image(label="Predicted tumour mask", height=256)
+                    out_mask = gr.Image(label="Predicted tumor mask", height=256)
                     out_unc = gr.Image(label="Segmentation uncertainty (ensemble entropy)", height=256)
-                    out_view = gr.Image(label="What the classifier saw", height=256)
-                out_label = gr.Label(label="Class probabilities (calibrated, routed view)", num_top_classes=3)
+                    out_view = gr.Image(label="Context crop (input of the crop classifier)", height=256)
+                out_label = gr.Label(label="Class probabilities (calibrated average of crop and full image)", num_top_classes=3)
                 out_md = gr.Markdown()
         btn.click(run, inputs=[inp, norm, alpha], outputs=[out_mask, out_unc, out_view, out_label, out_md])
     return demo
