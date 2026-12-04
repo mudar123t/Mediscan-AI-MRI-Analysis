@@ -152,3 +152,11 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
   - a native check of the ÖZET;
   - the ÖZET is about 1.5 pages, while the guideline asks for 3–5 pages → extend after the review;
   - insert the lists of tables and figures in Word (References → Table of Figures).
+
+## 8. Changes 2026-12-04 (late)
+- AI-assistance statement removed from §7.4 (Kareem).
+- Kareem asked to "distribute the dates on the whole semester". Claude did not invent completion dates. Instead:
+  - the git-derived completion dates were removed from Table 7.1;
+  - a month grid (Table 7.2, Scope-document format) was added for the authors to fill in with the months each WP was actually worked on;
+  - Appendix A keeps the real commit dates, which are public in the repository.
+- A second independent supervisor review was started on the full draft.
