@@ -30,6 +30,7 @@ The strongest results, figures and "wow" points for the final presentation, coll
 20. **"A foundation model is not a better second opinion than a cheap ensemble."** MedSAM prompted with the U-Net's box segments worse (Dice 0.593 vs 0.785) and its disagreement flags broken masks less well (AUROC 0.717 vs 0.899). As a routing signal it ties in distribution and is worse in the worst shift case (−0.0125 [−0.022, −0.003]). Pre-specified negative result. Source: EXP-011.
 
 ## Figures to make
+- **Done 2026-12-04** (`scripts/make_thesis_figures.py`, numbers read from EXP-002/003 results.json; PNG 300 dpi + PDF in `images/`): `fig_pipeline` (semester-2 system; orange = new routing, conformal shown as an established technique), `fig_leakage` (split by image vs by patient, schematic), `fig_sem1_vs_now` (Dice 0.508 / 0.759 / 0.786; bal. acc 0.733 / 0.849 / 0.928 / 0.941 with 95 % CIs).
 - EXP-001 sample grid (`experiments/EXP-001-data-pipeline/samples.png`): 3 classes × 4 slices with mask contours.
 - Bar chart: accuracy on contaminated vs clean test, for each of the 3 inputs (data in EXP-000 `results.json`).
 - Diagram: image-level split vs patient-wise split (leakage illustration).

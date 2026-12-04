@@ -68,7 +68,7 @@
 - Environment [V 2026-11-19]: driver CUDA 13.3, 15.2 GB RAM, 12 threads, **only 37 GB free disk** (the 47 GB pituitary dataset is infeasible).
 
 ## Next steps
-1. **Pre-thesis cleanup (2026-12-04, Kareem chose items 1+2):** README results/roadmap rewritten on `chore/readme-semester2`; tag `v2.0-semester2` — **pushed**. Items 3+4 done (see Open questions). Remaining: figures (with the presentation), official requirements (`thesis requirement/` folder, untracked — Kareem says keep it for later, he will say what is needed).
+1. **Pre-thesis cleanup (2026-12-04, Kareem chose items 1+2):** README results/roadmap rewritten on `chore/readme-semester2`; tag `v2.0-semester2` — **pushed**. Items 3+4 done (see Open questions). Figures done (item 5): `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (branch `chore/thesis-figures`). Thesis requirements read 2026-12-04 (see session log); open questions to Kareem pending. Remaining: official requirements (`thesis requirement/` folder, untracked — Kareem says keep it for later, he will say what is needed).
 2. Next: M3 is complete (R4, R2 negative; R5 skipped) → thesis & presentation work (CLAIM checklist, references, replace ref [12] with Abdusalomov 2023).
 3. Thesis & presentation (continuous).
 

@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis figures
+- `scripts/make_thesis_figures.py` → `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (.png/.pdf). Numbers read from EXP-002/003 results.json. Branch `chore/thesis-figures`, not pushed.
+
 ## 2026-12-04 — README novelty claim narrowed; pushed
 - README: novelty sentence now "for brain-tumour MRI", cites Nguyen et al. 2026 and Janouskova et al. Branch `research/refs-novelty-recheck` pushed, `main` fast-forwarded (Kareem: "yes do both").
 
