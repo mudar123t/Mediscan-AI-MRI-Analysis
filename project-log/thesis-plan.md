@@ -94,4 +94,4 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
   - Title 66 pt; student(s) and advisor 54 pt; section headers 60 pt; body 32 pt.
   - 3 columns, 2 logos at the top, footer "FSMVÜ Bilgisayar Mühendisliği Bölümü Bitirme Projesi Posteri, 2024–2025" (to be changed to Software Engineering, 2025–2026).
   - Example sections (in Turkish): GİRİŞ, AMAÇ, ÖN İŞLEME, METOT, SONUÇ (with a table), TARTIŞMA.
-- Open: the poster language (the template is Turkish, the thesis is English).
+- Poster language: **English** (Kareem, 2026-12-04). The template section names will be translated (INTRODUCTION, AIM, ...).
