@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — README for semester 2 + release tag
+- `chore/readme-semester2`: README "Results (Pilot Study)" replaced with semester-2 results (fair baselines vs now, router contribution, robustness, external test, negative extras; all numbers from results-summary), overview corrected (masked ROI hurt, −0.079), roadmap marks semester 2 completed. Annotated tag `v2.0-semester2` on the result. Not pushed until Kareem confirms.
+
 ## 2026-11-21 — R2 pushed
 - Kareem approved: pushed `research/m3-r2-medsam` (`a397cc2`, `4604c1f`, `ad61d4b`); `main` fast-forwarded to `ad61d4b` and pushed. M3 complete; STOP until Kareem resumes.
 

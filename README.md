@@ -3,7 +3,7 @@
 
 ## 📌 Project Overview
 Mediscan AI is an intelligent medical imaging system developed to assist in the early diagnosis of brain tumors. This project implements a sophisticated two-stage pipeline: a U-Net architecture for pixel-level segmentation to localize the tumor, followed by a CNN to classify the detected tumor into specific categories.
-By isolating the Region of Interest (ROI) from the segmented mask, the system effectively reduces background noise and focuses the classification model on the most relevant diagnostic features.
+In semester 2, the segmentation is used to **route** the classifier. When the predicted mask is trustworthy, the classifier sees a context crop around the tumour; otherwise it sees the full image. Uncertain cases are flagged for referral. Masking the tumour out completely, the semester-1 approach, removed useful context and lowered accuracy (−0.079 vs the full image; see Results).
 
 ## 🚀 Key Features
 **Standardized Preprocessing:** Full pipeline including grayscale conversion, intensity normalization (0 to 1), resizing to 256 × 256, and noise reduction via Gaussian filtering.
@@ -59,23 +59,51 @@ python app/demo_app.py                     # open http://127.0.0.1:7860 (add --d
 For the provided examples, untick "Apply intensity normalisation", because they are already preprocessed. If you trained the models yourself, `python scripts/export_demo_params.py --config configs/demo.yaml` refits the policy parameters and re-exports the examples.
 The demo uses the models of one cross-validation fold (`configs/demo.yaml`). Its example slices come from that fold's test patients. Example images: Figshare brain tumour dataset (Cheng et al., CC BY 4.0).
 
-## Results (Pilot Study)
-### Visual Validation: The U-Net model demonstrated successful pixel-level localization, effectively distinguishing tumor tissue from healthy brain structures.
+## 📊 Results (semester 2)
+All numbers come from **patient-disjoint 5-fold cross-validation** (3,064 slices, 233 patients; no patient appears in both training and test). Brackets are 95 % patient-bootstrap confidence intervals. Classification is reported as balanced accuracy, the mean recall over the three classes.
+
+| | Semester-1 recipe, re-evaluated fairly | Semester 2 |
+|---|---|---|
+| Segmentation Dice | 0.508 [0.475, 0.541] | **0.786 [0.766, 0.806]** (ResNet-34 U-Net) |
+| Classification, balanced accuracy | 0.733 [0.703, 0.765] | **0.941 [0.916, 0.961]** (ResNet-18, 32 px context crop from predicted masks) |
+| External test (BDNeuro-MRI, 3,030 non-duplicate images) | — | **0.931** |
+
+The semester-1 results reported earlier were inflated: images were split by image, not by patient, so the same patients appeared in training and test, and the test folder contained training images. The left column re-runs the semester-1 recipe on the fair split.
+
+### Contribution: segmentation-quality-aware routing
+- **What it does:** an ensemble of 3 U-Nets estimates how much the predicted mask can be trusted.
+  - If the mask is trusted, the classifier sees a context crop around the tumour; otherwise it sees the full image.
+  - A conformal-prediction rule flags uncertain cases for referral to a radiologist.
+- **Novelty:** in our literature search (November 2026) we did not find prior work that chooses the classifier input from segmentation quality.
+- **Findings:**
+  - **On clean in-distribution data**, the router ties the best single view (0.935 vs 0.941, not significant). It lowers the referral risk compared with the full image: AURC −0.0115 [−0.0327, −0.0006].
+  - **Under 12 synthetic image corruptions** (noise, blur, gamma, bias field; 13 conditions including clean data), it is the most robust policy. Its worst-case balanced accuracy is **0.607**, against 0.535 for the crop and 0.581 for the full image. Worst case vs the crop: +0.072 [+0.051, +0.110]. Heavy blur vs the crop: +0.145 [+0.103, +0.186].
+  - **Oracle routing** would reach 0.974. The limiting factor is the routing signal.
+- **Data-quality finding:** 1,682 BDNeuro-MRI images duplicate Figshare slices. We removed them before the external test.
+- **Pre-specified extras** (both negative, both reported). Neither beats the 3-U-Net ensemble as a routing signal:
+  - **Grad-CAM explainability:** the crop classifier puts about 70 % of its attribution on the tumour and its border, against 22 % for the full image.
+  - **MedSAM second opinion.**
+
+Full experiment logs, configurations and per-class results are in [`project-log/experiments/`](project-log/experiments/results-summary.md).
+
+### Semester 1 (pilot study)
+Qualitative segmentation examples from the semester-1 U-Net:
 ![Segmentation Comparison](images/segmentation_results1.png)
 
 ![Segmentation Comparison](images/segmentation_results2.png)
 
 ## 🗺️ Project Roadmap (2-Semester Research)
-### Phase 1: Foundation (Semester 1 - Completed)
+### Phase 1: Foundation (Semester 1 - Completed, tag `v1.0-semester1`)
 - Established a functional Phase 1 system with a pilot dataset.
 - Implemented core U-Net and CNN architectures.
 - Validated the feasibility of the segmentation-classification pipeline.
 
-### Phase 2: Optimization (Semester 2 - In Progress)
-- **Data Augmentation:** Implementing elastic deformations and intensity shifts to improve robustness.
-- **Advanced Metrics:** Transitioning to Hausdorff Distance (HD95) for stricter boundary evaluation.
-- **Architectural Upgrades:** Exploring Attention U-Net and Residual U-Net enhancements.
-- **Backbone Optimization:** Replacing the SimpleCNN baseline with ResNet or EfficientNet.
+### Phase 2: Contribution and rigorous evaluation (Semester 2 - Completed, tag `v2.0-semester2`)
+- Patient-disjoint 5-fold cross-validation, bootstrap confidence intervals, external test set, and synthetic distribution shift.
+- Stronger models: ResNet-34 U-Net segmenter, ResNet-18 classifier, temperature-scaled probabilities.
+- Segmentation-quality-aware routing with conformal referral (main contribution).
+- Pre-specified extra studies: Grad-CAM diagnostic, MedSAM second opinion.
+- Local Gradio demo with released model weights.
 
 ## 📄 License
 - **Code:** [MIT](LICENSE) © 2026 mudar123t.
