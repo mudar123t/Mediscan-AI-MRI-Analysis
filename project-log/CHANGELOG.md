@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis full first draft
+- Review fixes applied to Ch. 1–3; Ch. 4–8, appendices A/B, preface, abbreviations, symbols, SUMMARY, ÖZET draft written (local `docs/thesis/`, 75 pages). Builder: odd-page chapter sections, OMML equations, front matter in the TOC, tables kept together. Figures: `fig_examples`, `fig_usecases`; American spelling in the figures. Contribution split confirmed by Kareem.
+
 ## 2026-12-04 — Nguyen 2026 full text read
 - PDF supplied by Kareem (CC BY). Confirmed: always crop (whole image only on an empty mask), no quality-based routing; patient-level metrics; separate calibration set; their localisation-quality referral signals failed; slice- vs patient-level conformal (27 % vs 84 %). Notes in novelty-recheck §3; bib author fixed; thesis §2.6 rewritten from the full text.
 

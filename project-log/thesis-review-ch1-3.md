@@ -19,6 +19,9 @@
 | minor | backticks in ".mat"; abbreviations used before definition; British spelling in figures; small labels in Fig 1.1; Fig 1.2 text size; Fig 3.1 placement; vague wording; GT-trained/pred-deployed mismatch; reference consistency ([45] DOI, arXiv vs venue, et al. style, [49], [22] translation, [23] grey literature); student numbers under names; τ₁ subscript; commit-hash appendix for pre-registration | mostly yes | Fix all in the next draft (verify any DOI before adding) |
 | Q10 | "Which parts did each of you do individually?" | open | **Kareem must decide how to answer**; the thesis may need a contributions statement |
 
+## Status 2026-12-04 (evening)
+All content and format points above were applied in the full draft (thesis-plan.md §7). Contribution split confirmed by Kareem.
+
 ## Follow-up (2026-12-04, Kareem: "lets go through 1, 2 and 3")
 1. **[DONE 2026-12-04: full text read, see novelty-recheck §3]** **Nguyen 2026 full text:** the article is gold open access (CC BY, per the Semantic Scholar and OpenAlex APIs), but IEEE Xplore refuses automated fetches (HTTP 418/202, empty body). Kareem to download the PDF in a browser. New facts from the abstract [V, S2 API]:
    - **Patient-level conformal calibration:** slice-level calibration met the intended per-patient coverage in only 27 % of resampled splits, against 84 % with patient-level calibration.

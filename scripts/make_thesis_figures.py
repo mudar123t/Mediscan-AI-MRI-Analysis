@@ -58,7 +58,7 @@ def fig_pipeline() -> None:
     h = 0.95
     # row 1: input -> preprocessing -> segmentation ensemble
     box(ax, 0.1, 3.3, 1.6, h, "MRI slice\n(T1-CE)")
-    box(ax, 2.2, 3.3, 1.9, h, "Preprocessing\n256 × 256, intensity\nnormalisation")
+    box(ax, 2.2, 3.3, 1.9, h, "Preprocessing\n256 × 256, intensity\nnormalization")
     box(ax, 4.6, 3.3, 2.6, h, "Segmentation: 3 × U-Net\n(ResNet-34 encoder) → mask\n(threshold 0.5 + largest\nconnected component)", size=8.8)
     box(ax, 7.7, 3.3, 3.1, h, "Mask-quality score u\n= disagreement between the\n3 U-Net masks", edge=ORANGE, lw=1.6)
     arrow(ax, (1.7, 3.78), (2.2, 3.78))
@@ -75,7 +75,7 @@ def fig_pipeline() -> None:
     box(ax, 0.1, 1.15, 3.3, 1.95, "Temperature-scaled\nprobabilities\n↓\nConformal prediction set\n(risk level α, fitted on validation)")
     arrow(ax, (4.0, 2.67), (3.4, 2.4))
     arrow(ax, (4.0, 1.57), (3.4, 1.85))
-    box(ax, 0.1, 0.1, 1.55, 0.75, "1 class:\nreport the\ntumour type", face=PANEL, size=9)
+    box(ax, 0.1, 0.1, 1.55, 0.75, "1 class:\nreport the\ntumor type", face=PANEL, size=9)
     box(ax, 1.85, 0.1, 1.55, 0.75, "0 or ≥ 2 classes:\nREFER to a\nradiologist", face=PANEL, size=9)
     arrow(ax, (0.88, 1.15), (0.88, 0.85))
     arrow(ax, (2.62, 1.15), (2.62, 0.85))
@@ -137,7 +137,7 @@ def fig_sem1_vs_now() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [1, 1]})
     for ax, rows, title, xlabel in [
             (axes[0], seg_rows, "Segmentation", "Dice (pooled 5-fold, 95 % patient-bootstrap CI)"),
-            (axes[1], cls_rows, "Tumour-type classification", "Balanced accuracy (5-fold, 95 % CI)")]:
+            (axes[1], cls_rows, "Tumor-type classification", "Balanced accuracy (5-fold, 95 % CI)")]:
         ys = np.arange(len(rows))[::-1]
         for y, (label, m, color) in zip(ys, rows):
             ax.barh(y, m["estimate"], height=0.56, color=color, lw=0)
@@ -161,7 +161,81 @@ def fig_sem1_vs_now() -> None:
     save(fig, "fig_sem1_vs_now")
 
 
+# ---------------------------------------------------------------- 4. example slices (needs local data)
+def fig_examples() -> None:
+    """Three slices per class with the expert outline; same rows as EXP-001 samples.png, no per-panel labels."""
+    proc = Path("data/processed/figshare_256")
+    if not (proc / "images.npy").exists():
+        print("skip fig_examples: processed data not found")
+        return
+    import cv2
+    import pandas as pd
+
+    imgs, masks = np.load(proc / "images.npy"), np.load(proc / "masks.npy")
+    rows = {"Meningioma": [193, 365, 453], "Glioma": [736, 2794, 2562], "Pituitary": [1587, 1810, 1416]}
+    meta = pd.read_csv(proc / "metadata.csv")
+    fig, axes = plt.subplots(3, 3, figsize=(7.2, 7.4))
+    for r, (name, files) in enumerate(rows.items()):
+        for c, f in enumerate(files):
+            i = int(meta.index[meta.file == f][0])
+            rgb = np.repeat(imgs[i][..., None], 3, axis=2).copy()
+            cnts, _ = cv2.findContours(masks[i].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(rgb, cnts, -1, (235, 104, 52), 1)
+            ax = axes[r, c]
+            ax.imshow(rgb)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+            if c == 0:
+                ax.set_ylabel(name, fontsize=12, fontweight="bold", color=INK)
+    fig.subplots_adjust(wspace=0.03, hspace=0.03)
+    save(fig, "fig_examples")
+
+
+# ---------------------------------------------------------------- 5. use-case diagram
+def fig_usecases() -> None:
+    fig, ax = plt.subplots(figsize=(10, 5.4))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 5.4)
+    ax.axis("off")
+
+    def actor(x, y, name):
+        ax.add_patch(plt.Circle((x, y + 0.55), 0.17, fill=False, lw=1.4, color=INK))
+        ax.plot([x, x], [y + 0.38, y - 0.05], color=INK, lw=1.4)
+        ax.plot([x - 0.28, x + 0.28], [y + 0.25, y + 0.25], color=INK, lw=1.4)
+        ax.plot([x, x - 0.22], [y - 0.05, y - 0.4], color=INK, lw=1.4)
+        ax.plot([x, x + 0.22], [y - 0.05, y - 0.4], color=INK, lw=1.4)
+        ax.text(x, y - 0.65, name, ha="center", va="top", fontsize=10, color=INK)
+
+    ax.add_patch(FancyBboxPatch((2.1, 0.25), 5.8, 4.9, boxstyle="round,pad=0.02,rounding_size=0.1", ec=RULE, fc="white", lw=1.2))
+    ax.text(5.0, 4.95, "Mediscan AI (research prototype)", ha="center", fontsize=10.5, fontweight="bold", color=INK2)
+    ucs = [(5.0, 4.2, "UC1 Analyze an MRI slice"), (5.0, 3.35, "UC2 Inspect mask, uncertainty\nand routing decision"),
+           (5.0, 2.45, "UC3 Receive referral when uncertain"), (5.0, 1.55, "UC4 Train and evaluate models\n(5-fold, patient-disjoint)"),
+           (5.0, 0.75, "UC5 Reproduce a reported result")]
+    for x, y, t in ucs:
+        ax.add_patch(matplotlib_ellipse(x, y))
+        ax.text(x, y, t, ha="center", va="center", fontsize=9, color=INK, linespacing=1.2)
+    actor(0.9, 3.2, "Radiologist\n(end user)")
+    actor(9.1, 3.2, "Researcher /\ndeveloper")
+    actor(9.1, 0.9, "Examiner /\nreviewer")
+    for y in (4.2, 3.35, 2.45):
+        ax.plot([1.25, 3.25], [3.4, y], color=INK2, lw=0.9)
+    for y in (4.2, 1.55, 0.75):
+        ax.plot([8.75, 6.75], [3.4, y], color=INK2, lw=0.9)
+    ax.plot([8.75, 6.75], [1.1, 0.75], color=INK2, lw=0.9)
+    save(fig, "fig_usecases")
+
+
+def matplotlib_ellipse(x, y):
+    from matplotlib.patches import Ellipse
+
+    return Ellipse((x, y), 3.5, 0.72, ec=BLUE, fc="white", lw=1.3)
+
+
 if __name__ == "__main__":
     fig_pipeline()
     fig_leakage()
     fig_sem1_vs_now()
+    fig_examples()
+    fig_usecases()

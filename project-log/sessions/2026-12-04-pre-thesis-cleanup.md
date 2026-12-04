@@ -18,5 +18,7 @@ Kareem asked for a plain-language summary of the project, then chose items 1–4
 
 - Thesis: chapters 1–3 drafted with a Word builder (`docs/thesis/`); see thesis-plan.md §6.
 
+- Thesis: EXP-012 checks; Nguyen full text; review fixes; full draft of all chapters (thesis-plan.md §7).
+
 ## Outcome
 Logged on `research/refs-novelty-recheck`. Push waits for Kareem.

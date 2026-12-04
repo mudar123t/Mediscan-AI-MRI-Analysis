@@ -122,3 +122,33 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
     - [11] "YOLObb" dropped (not found); [12] replaced by Abdusalomov 2023.
   - Bib fix: Preetha 2025 author list corrected (it was "R, Preetha and others").
 - **Next:** chapters 4–8, then the abstracts (English, then a Turkish ÖZET draft), abbreviations, preface, appendices (CLAIM checklist) and CVs.
+
+## 7. Status 2026-12-04 (evening): full first draft
+- **Review fixes (thesis-review-ch1-3.md) applied:**
+  - **Content:**
+    - Eq. 3.3 now defined exactly as implemented (the B₁–B₃ raw masks vs the LCC reference M; empty-mask rule);
+    - the headline robustness numbers carry CIs, plus a multiple-comparisons note;
+    - Table 2.1 lists the published Figshare results with split, metric and mask source;
+    - §1.2 gives the semester-1 numbers with their settings;
+    - Ch. 3 adds stakeholders, a use-case diagram (`images/fig_usecases`) and requirements with acceptance criteria and verification;
+    - the conformal limitations are stated (shared validation fold; slice- vs patient-level), and the τ objective is justified together with the EXP-012 A check;
+    - the GT-train/pred-test mismatch is stated;
+    - the external data is "described by its authors as independent"; mirrored copies are reported.
+  - **Format:**
+    - chapters start on odd pages (one section per chapter);
+    - equations are Word OMML;
+    - list of symbols; front matter in the TOC (outline level); TOC single-spaced;
+    - small tables kept on one page; abbreviations as a list;
+    - student numbers under the names; backticks stripped;
+    - American spelling in the figures; new example-slice figure without labels (`images/fig_examples`).
+- **New chapters 4–8 + appendices A (pre-spec commits) and B (reproduction), resume placeholders, preface, abbreviations, symbols, SUMMARY, Turkish ÖZET draft.**
+  - Rendered via Word → PDF: 75 pages, 51 references.
+  - Pages 28, 40, 72 and 74 are intentionally blank (odd-page chapter starts for double-sided printing).
+- **Contribution split:** Kareem confirmed the split on 2026-12-04. It is used in the preface and in Ch. 7 Table 7.1.
+- **Ch. 7 states real completion dates** from the git history (semester-2 work 19 Nov – 4 Dec 2026).
+- **Ch. 7 §7.4 contains an AI-assistance statement.** Kareem should check it against the university policy.
+- **Still open for Kareem / İbrahim:**
+  - the date on the covers ("[Month 2026]") and the CVs (`src/resume.md`);
+  - a native check of the ÖZET;
+  - the ÖZET is about 1.5 pages, while the guideline asks for 3–5 pages → extend after the review;
+  - insert the lists of tables and figures in Word (References → Table of Figures).
