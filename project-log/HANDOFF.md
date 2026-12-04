@@ -68,7 +68,7 @@
 - Environment [V 2026-11-19]: driver CUDA 13.3, 15.2 GB RAM, 12 threads, **only 37 GB free disk** (the 47 GB pituitary dataset is infeasible).
 
 ## Next steps
-1. **Pre-thesis cleanup (2026-12-04, Kareem chose items 1+2):** README results/roadmap rewritten on `chore/readme-semester2`; tag `v2.0-semester2` — **pushed**. Items 3+4 done (see Open questions). Figures done (item 5): `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (branch `chore/thesis-figures`). Thesis requirements read 2026-12-04 (see session log); open questions to Kareem pending. Remaining: official requirements (`thesis requirement/` folder, untracked — Kareem says keep it for later, he will say what is needed).
+1. **Pre-thesis cleanup (2026-12-04, Kareem chose items 1+2):** README results/roadmap rewritten on `chore/readme-semester2`; tag `v2.0-semester2` — **pushed**. Items 3+4 done (see Open questions). Figures done (item 5): `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (branch `chore/thesis-figures`). Thesis requirements read 2026-12-04 ([thesis-plan.md](thesis-plan.md)); decisions in ADR-0010 (both authors, Word on `docs/final report.docx`, Claude drafts the Turkish ÖZET, dates unknown). Next: agree on the chapter outline, then write. Remaining: official requirements (`thesis requirement/` folder, untracked — Kareem says keep it for later, he will say what is needed).
 2. Next: M3 is complete (R4, R2 negative; R5 skipped) → thesis & presentation work (CLAIM checklist, references, replace ref [12] with Abdusalomov 2023).
 3. Thesis & presentation (continuous).
 
@@ -80,4 +80,4 @@
 - Cheng 2015 correction read (funding only). Badža 2020 verified from the PDF Kareem supplied: subject-wise 10-fold acc 84.45 % / 88.48 % (orig/aug), avg recall 82.72 / 87.82 %; record-wise 96.56 %. BraTS licence not needed (BraTS not used).
 
 ## Key decisions
-ADR-0001 history rewrite · ADR-0002 docs local · ADR-0003 git workflow · ADR-0004 logging + hooks · ADR-0005 drop B6, groundwork vs contribution, time not binding · ADR-0006 Option C, "B first" · **ADR-0007 Phase 6 plan approved** · **ADR-0008 M1 gate: (b)+(d)** · **ADR-0009 M2 approved; weights released**.
+ADR-0001 history rewrite · ADR-0002 docs local · ADR-0003 git workflow · ADR-0004 logging + hooks · ADR-0005 drop B6, groundwork vs contribution, time not binding · ADR-0006 Option C, "B first" · **ADR-0007 Phase 6 plan approved** · **ADR-0008 M1 gate: (b)+(d)** · **ADR-0009 M2 approved; weights released** · **ADR-0010 thesis: both authors, Word, Turkish ÖZET drafted by Claude**.

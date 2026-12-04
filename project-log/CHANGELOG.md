@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis decisions (ADR-0010)
+- Official requirements analysed in `thesis-plan.md`, `university-requirements.md` R4–R6. Kareem: both authors, Word on the semester-1 docx, Claude drafts the Turkish ÖZET, dates unknown.
+
 ## 2026-12-04 — Thesis figures
 - `scripts/make_thesis_figures.py` → `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (.png/.pdf). Numbers read from EXP-002/003 results.json. Branch `chore/thesis-figures`, not pushed.
 

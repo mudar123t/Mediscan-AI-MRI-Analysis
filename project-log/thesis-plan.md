@@ -66,5 +66,8 @@ Sources read 2026-12-04 [V]:
 - Discussion: limits, negative results, threats to validity.
 - Figures: `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now`, plus the EXP figures.
 
-## 3. Open questions for Kareem (asked 2026-12-04)
-Authors and names on the cover; document format (Word on the semester-1 docx vs another tool); who writes and checks the Turkish ÖZET; dates (poster day, report deadline); poster size or template.
+## 3. Decisions (2026-12-04, [ADR-0010](decisions/ADR-0010-thesis-format.md))
+- Authors: both (Mudar Shawakh, İbrahim Gökdemir), same supervisor.
+- Word, built on `docs/final report.docx`.
+- Turkish ÖZET: Claude drafts, a Turkish speaker checks.
+- Dates unknown. Poster size or template: still unknown (ask the supervisor).

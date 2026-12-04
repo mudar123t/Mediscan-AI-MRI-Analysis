@@ -12,5 +12,9 @@ Kareem asked for a plain-language summary of the project, then chose items 1–4
 - Janouskova et al. (arXiv 2411.15933): full-image fallback on segmentation failure in natural images.
 - Cheng correction: funding only. Badža subject-wise accuracy: not verified.
 
+## Later the same day
+- Item 5 figures: `images/fig_pipeline`, `fig_leakage`, `fig_sem1_vs_now` (`scripts/make_thesis_figures.py`).
+- Read the official Design II documents and the semester-1 thesis → `thesis-plan.md`. Decisions → ADR-0010.
+
 ## Outcome
 Logged on `research/refs-novelty-recheck`. Push waits for Kareem.
