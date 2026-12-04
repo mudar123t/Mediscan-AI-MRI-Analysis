@@ -21,3 +21,9 @@
 | M10 | "Different hospital" not shown for the 733 | yes | "Not copies of Figshare"; add per-fold CIs to Table 5.8 (in results_b_ci.json) |
 | M11 | Guideline/scope: Fig 1.2 caption split; no appendices cover; App. B numbering 7–11; the schedule should cover both semesters | yes | Builder/text fixes; add semester-1 WPs to the grid |
 | minor | Fig 5.4 "router+combined" unexplained; Fig 5.2 colour vs caption; print readability; "tumour" in Fig 5.6; p = 0.74 method; acc vs bal. acc in referral; abbreviations/symbols missing; preface date layout; 6.3 citation; uncited basics/tools; reference consistency; layout gaps; 5.8 wording; 6.2 argument; 1.5 multiplicity sentence | mostly yes | Fix in the revision |
+
+## Follow-up 2026-12-04 — [EXP-013](experiments/EXP-013-review2-controls.md) (Kareem: "go with a, b and c, add pytest-cov")
+- **(a) Random router with a matched crop share:** the router beats the 97.5th percentile for worst case and mean (pre-stated test passed). But a random mixture already reaches a worst case of 0.600, so **most of the robustness comes from combining the views**. The signal adds about +0.007 (worst case) and +0.009 (mean), and +0.006 externally. **The thesis claim must be reworded accordingly.**
+- **(b) Per class:** router − crop32 meningioma recall −0.025 [−0.049, −0.002]; meningioma is the weakest class for every policy.
+- **(c) Validation-only selection picks crop32** (0.963 vs full 0.951).
+- **pytest-cov 6.0.0 added** (dev dependency, requirements, lock). Coverage of `mediscan` with data + GPU present: **66 %** (1,346 statements). Untested: `pipeline.py` (0 %), `policy_eval.py` (45 %), and the legacy-style modules `dataset_cls`, `dataset_seg`, `preprocessing`, `segmentation/losses`, `segmentation/metrics`, `utils/optim`, `classification/metrics` (0 %).

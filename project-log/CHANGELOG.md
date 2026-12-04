@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Second review triage; EXP-013 controls; pytest-cov
+- Second blind review of the full draft: about 84–90 now, AA realistic after fixes; triage in `thesis-review-full-draft.md` (`16d4b1f`).
+- EXP-013 pre-spec `c42bdc5`, then `scripts/eval_exp013.py`:
+  - (a) the random router with a matched crop share reaches worst 0.600 / mean 0.804 vs the router's 0.607 / 0.813 (p 0.017 / < 0.001). The signal helps beyond mixing, but most of the robustness comes from combining the views.
+  - (b) per-class recall; router meningioma −0.025 vs crop.
+  - (c) validation-only selection picks crop32.
+- pytest-cov 6.0.0 added (pyproject dev, requirements, lock); coverage 66 %. `.coverage` git-ignored.
+
 ## 2026-12-04 — Thesis: AI statement removed; schedule grid; second review
 - §7.4 AI statement removed (Kareem). Git-derived dates removed from Table 7.1; month grid Table 7.2 added for the authors to fill in with the actual months (no invented dates). Second blind supervisor review of the full draft started. Commit `a75a5e7`.
 
