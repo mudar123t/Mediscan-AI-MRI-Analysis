@@ -77,7 +77,7 @@
 - Segmentation below target (0.786): Kareem decided 2026-11-20 to keep EXP-002c (no tuning).
 - Ref [12] resolved: Kareem does not know the source → replace it with Abdusalomov et al. 2023 (thesis-map).
 - **Novelty re-check 2026-12-04** ([research/novelty-recheck-2026-12-04.md](research/novelty-recheck-2026-12-04.md)): routing still not found, but **Nguyen et al. 2026 (IEEE Access)** already does seg-guided crop + calibration + conformal deferral + shift on Figshare with patient CV → our claim narrows to the routing step + findings; Janouskova 2024 (arXiv 2411.15933) has full-image fallback in natural images. Both must be cited. N1 full text not read yet.
-- Cheng 2015 correction read (funding only). Badža 2020 subject-wise number still unverified (MDPI 403) → Kareem to download the PDF. BraTS licence not needed (BraTS not used).
+- Cheng 2015 correction read (funding only). Badža 2020 verified from the PDF Kareem supplied: subject-wise 10-fold acc 84.45 % / 88.48 % (orig/aug), avg recall 82.72 / 87.82 %; record-wise 96.56 %. BraTS licence not needed (BraTS not used).
 
 ## Key decisions
 ADR-0001 history rewrite · ADR-0002 docs local · ADR-0003 git workflow · ADR-0004 logging + hooks · ADR-0005 drop B6, groundwork vs contribution, time not binding · ADR-0006 Option C, "B first" · **ADR-0007 Phase 6 plan approved** · **ADR-0008 M1 gate: (b)+(d)** · **ADR-0009 M2 approved; weights released**.
