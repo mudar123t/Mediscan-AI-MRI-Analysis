@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Independent review of chapters 1–3
+- A supervisor agent (blind: draft + guideline + evaluation form only) reviewed Ch. 1–3; triage in `thesis-review-ch1-3.md`. Pushed `docs/thesis-ch1-3`, `main` = `c802a05`; thesis kept out of the repo (Kareem).
+
 ## 2026-12-04 — Thesis chapters 1–3 drafted
 - `docs/thesis/` (local, git-ignored): Markdown sources + `build/build.js` (docx-js) → guideline-formatted Word draft (35 pages, 50 numbered references from references.bib). Semester-1 text reused with corrections; figures replaced. Bib: Preetha 2025 authors corrected. Poster language English (Kareem).
 
