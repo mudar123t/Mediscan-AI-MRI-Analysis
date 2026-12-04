@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — README novelty claim narrowed; pushed
+- README: novelty sentence now "for brain-tumour MRI", cites Nguyen et al. 2026 and Janouskova et al. Branch `research/refs-novelty-recheck` pushed, `main` fast-forwarded (Kareem: "yes do both").
+
 ## 2026-12-04 — Reference checks and novelty re-check
 - `research/novelty-recheck-2026-12-04.md`. Closest prior work: Nguyen et al. 2026 IEEE Access (Figshare, seg-guided crop, conformal deferral, shift; no routing in the abstract) and Janouskova et al. arXiv 2411.15933 (full-image fallback, natural images) → novelty narrowed to the routing step. Cheng correction = funding only. Badža verified from the full PDF (Kareem): subject-wise 84.45 / 88.48 % acc, 82.72 / 87.82 % avg recall; record-wise 96.56 %. Abdusalomov 2023 confirmed. 4 bib entries and 2 matrix rows added. Branch `research/refs-novelty-recheck`.
 

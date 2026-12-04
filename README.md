@@ -74,7 +74,9 @@ The semester-1 results reported earlier were inflated: images were split by imag
 - **What it does:** an ensemble of 3 U-Nets estimates how much the predicted mask can be trusted.
   - If the mask is trusted, the classifier sees a context crop around the tumour; otherwise it sees the full image.
   - A conformal-prediction rule flags uncertain cases for referral to a radiologist.
-- **Novelty:** in our literature search (November 2026) we did not find prior work that chooses the classifier input from segmentation quality.
+- **Novelty:** in our literature searches (November and December 2026) we found no prior work on brain-tumour MRI that chooses the classifier's input from segmentation quality.
+  - The closest work, [Nguyen et al. 2026](https://doi.org/10.1109/ACCESS.2026.3729887), uses the same dataset with a segmentation-guided crop, conformal prediction and abstention, but it always classifies the crop.
+  - Falling back to the full image when segmentation fails has been proposed for natural images ([Janouskova et al.](https://arxiv.org/abs/2411.15933)).
 - **Findings:**
   - **On clean in-distribution data**, the router ties the best single view (0.935 vs 0.941, not significant). It lowers the referral risk compared with the full image: AURC −0.0115 [−0.0327, −0.0006].
   - **Under 12 synthetic image corruptions** (noise, blur, gamma, bias field; 13 conditions including clean data), it is the most robust policy. Its worst-case balanced accuracy is **0.607**, against 0.535 for the crop and 0.581 for the full image. Worst case vs the crop: +0.072 [+0.051, +0.110]. Heavy blur vs the crop: +0.145 [+0.103, +0.186].
