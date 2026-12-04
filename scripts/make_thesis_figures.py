@@ -227,6 +227,69 @@ def fig_usecases() -> None:
     save(fig, "fig_usecases")
 
 
+# ---------------------------------------------------------------- 6. UML component diagram
+def fig_components() -> None:
+    fig, ax = plt.subplots(figsize=(11, 6.2))
+    ax.set_xlim(0, 11)
+    ax.set_ylim(0, 6.2)
+    ax.axis("off")
+
+    def comp(x, y, w, h, title, body, edge=RULE):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="square,pad=0", ec=edge, fc="white", lw=1.3))
+        ax.add_patch(Rectangle((x + w - 0.42, y + h - 0.32), 0.26, 0.18, ec=INK2, fc="white", lw=0.8))
+        ax.text(x + 0.12, y + h - 0.22, title, fontsize=9.5, fontweight="bold", color=INK, va="center")
+        ax.text(x + 0.12, y + h - 0.42, body, fontsize=8, color=INK2, va="top", linespacing=1.3)
+
+    def dep(p, q):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=10, lw=1, color=INK2, linestyle=(0, (4, 3))))
+
+    ax.text(0.1, 6.0, "Applications", fontsize=9, color=INK2, style="italic")
+    comp(0.1, 4.55, 3.0, 1.3, "Demo app (Gradio)", "app/demo_app.py\nupload → result view")
+    comp(3.5, 4.55, 3.6, 1.3, "Experiment scripts (25)", "prepare, train, evaluate,\none analysis script per EXP")
+    comp(7.5, 4.55, 3.4, 1.3, "Configuration", "configs/*.yaml, split files,\nrun folders (config + env)")
+    ax.text(0.1, 4.25, "mediscan library", fontsize=9, color=INK2, style="italic")
+    comp(0.1, 2.5, 2.5, 1.55, "pipeline / demo", "FoldModels: 3 U-Nets,\nviews, classifiers;\nanalyse, decide", edge=ORANGE)
+    comp(2.8, 2.5, 2.5, 1.55, "router / policy_eval", "route, fit τ, conformal\nsets; fit and apply\nall policy parameters", edge=ORANGE)
+    comp(5.5, 2.5, 2.5, 1.55, "uncertainty", "ensemble, MC dropout,\nTTA scores (u);\ncalibration (temperature)")
+    comp(8.2, 2.5, 2.7, 1.55, "models / views", "U-Net (ResNet-34),\nResNet-18; full image,\nmasked, context crops")
+    comp(0.1, 0.35, 2.5, 1.7, "data", "Figshare reader,\npatient-disjoint splits\n(+ leakage check),\ndatasets, augmentation")
+    comp(2.8, 0.35, 2.5, 1.7, "metrics / stats", "Dice, IoU, HD95, NSD;\nbalanced acc., ECE;\nAURC; patient\nbootstrap CIs")
+    comp(5.5, 0.35, 2.5, 1.7, "corrupt / degrade", "synthetic shifts;\ncontrolled mask\ndegradation")
+    comp(8.2, 0.35, 2.7, 1.7, "xai / medsam", "Grad-CAM shares;\nMedSAM second\nopinion (studies)")
+    dep((1.6, 4.55), (1.4, 4.05))
+    dep((5.3, 4.55), (4.05, 4.05))
+    dep((6.75, 4.55), (6.75, 4.05))
+    dep((2.6, 3.25), (2.8, 3.25))
+    dep((1.35, 2.5), (1.35, 2.05))
+    dep((5.3, 3.0), (5.5, 3.0))
+    dep((4.05, 2.5), (4.05, 2.05))
+    dep((9.55, 4.55), (9.55, 4.05))
+    save(fig, "fig_components")
+
+
+# ---------------------------------------------------------------- 7. UML sequence diagram (one slice)
+def fig_sequence() -> None:
+    fig, ax = plt.subplots(figsize=(11, 6.0))
+    ax.set_xlim(0, 11)
+    ax.set_ylim(0, 6.0)
+    ax.axis("off")
+    lanes = [("Radiologist", 0.8), ("Demo app", 2.6), ("FoldModels", 4.5), ("3 × U-Net", 6.3), ("Router", 8.0), ("Classifiers", 9.8)]
+    for name, x in lanes:
+        ax.add_patch(Rectangle((x - 0.7, 5.45), 1.4, 0.4, ec=INK, fc="white", lw=1.1))
+        ax.text(x, 5.65, name, ha="center", va="center", fontsize=9, color=INK)
+        ax.plot([x, x], [0.2, 5.45], color=RULE, lw=1, linestyle=(0, (4, 3)))
+    msgs = [(0.8, 2.6, 5.05, "upload slice"), (2.6, 4.5, 4.65, "analyse(image)"), (4.5, 6.3, 4.25, "segment"),
+            (6.3, 4.5, 3.85, "masks B₁–B₃, mask M"), (4.5, 8.0, 3.45, "u = disagreement"), (8.0, 9.8, 3.05, "crop if u ≤ τ, else full"),
+            (9.8, 8.0, 2.65, "calibrated probabilities"), (8.0, 4.5, 2.25, "conformal set C(x)"),
+            (4.5, 2.6, 1.85, "result (mask, u, view, p, set)"), (2.6, 0.8, 1.2, "tumor type or REFER + reason")]
+    for x0, x1, y, t in msgs:
+        ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>", mutation_scale=10, lw=1.1,
+                                     color=ORANGE if t.startswith(("u =", "crop")) else INK2,
+                                     linestyle="-" if x1 > x0 else (0, (4, 2))))
+        ax.text((x0 + x1) / 2, y + 0.08, t, ha="center", va="bottom", fontsize=8.5, color=INK)
+    save(fig, "fig_sequence")
+
+
 def matplotlib_ellipse(x, y):
     from matplotlib.patches import Ellipse
 
@@ -239,3 +302,5 @@ if __name__ == "__main__":
     fig_sem1_vs_now()
     fig_examples()
     fig_usecases()
+    fig_components()
+    fig_sequence()

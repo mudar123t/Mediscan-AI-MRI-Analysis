@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis revision 2 (second-review fixes)
+- All second-review points applied in `docs/thesis/` (local; 84 pages):
+  - the router's external result (0.821) is headlined; robustness is limited to synthetic shift and split into mixing vs signal (EXP-013);
+  - the inconsistent numbers are fixed (11–25 points; coverage 1.3–2.0; 733 = 3,030 − 2,296 − 1; Dice target 0.85 throughout; GPU resets; VRAM; pre-spec list);
+  - "first-semester U-Net / classifier" wording;
+  - Ch. 4 adds a component diagram, a sequence diagram, the test plan and 66 % coverage;
+  - Ch. 5 adds per-class recall, the random-router control, the per-fold table and a requirements-outcome table; F4 is now measurable;
+  - the Grad-CAM claim is softened; "not copies of Figshare" instead of "different hospital";
+  - design choices informed by test folds are listed as a limitation;
+  - the schedule grid covers both semesters; abbreviations and symbols are completed; the preface date line, the appendices cover page and the list-numbering restart are fixed.
+- Figures: `fig_components`, `fig_sequence`.
+
 ## 2026-12-04 — Second review triage; EXP-013 controls; pytest-cov
 - Second blind review of the full draft: about 84–90 now, AA realistic after fixes; triage in `thesis-review-full-draft.md` (`16d4b1f`).
 - EXP-013 pre-spec `c42bdc5`, then `scripts/eval_exp013.py`:

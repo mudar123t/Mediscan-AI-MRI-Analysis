@@ -27,3 +27,6 @@
 - **(b) Per class:** router − crop32 meningioma recall −0.025 [−0.049, −0.002]; meningioma is the weakest class for every policy.
 - **(c) Validation-only selection picks crop32** (0.963 vs full 0.951).
 - **pytest-cov 6.0.0 added** (dev dependency, requirements, lock). Coverage of `mediscan` with data + GPU present: **66 %** (1,346 statements). Untested: `pipeline.py` (0 %), `policy_eval.py` (45 %), and the legacy-style modules `dataset_cls`, `dataset_seg`, `preprocessing`, `segmentation/losses`, `segmentation/metrics`, `utils/optim`, `classification/metrics` (0 %).
+
+## Status 2026-12-04 (late)
+All major and most minor points applied in thesis revision 2 (see CHANGELOG). Not done: re-rendering Fig. 5.6 with American spelling (EXP-010 script output); reference-list style harmonisation beyond the corrected entries; the citation of software libraries.
