@@ -19,7 +19,7 @@
 | Sharma 2026, arXiv 2607.16317 | ✅ Title, single author (M. Sharma), 15 Jul 2026. Abstract confirms MC-dropout entropy deferral to a radiologist, 4-class MRI, ECE 0.016–0.020, ~0.98 acc at 95 % coverage, AURC 0.010–0.011. **No segmentation stage in the abstract.** |
 | Vangala 2026, arXiv 2610.00421 | ✅ Title, 4 authors, 30 Sep 2026; 28.8 % near-twins, 95.5 % patient overlap of traceable test images. ⚠ The abstract does **not** name Figshare/Kaggle. That mapping comes from the full HTML text as read by T1/T4 and was not re-checked here. |
 | Figshare dataset API record 1512427 | ✅ "brain tumor dataset", Jun Cheng, **CC BY 4.0**, v8 published 2024-12-21. ⚠ The API also shows "firstOnline 2017-04-02", while T4 reports v1 as 2015-08-17 (from the versions endpoint). Cite the version actually downloaded. |
-| Cheng 2015, PLOS ONE e0140381 | ✅ Title, J. Cheng, 2015. Methods: "Partitioning according to patients …" (patient-wise 5-fold). Best 91.28 % (BoW + augmentation + ring). ⚠ A correction notice exists (e0144479), not yet read. |
+| Cheng 2015, PLOS ONE e0140381 | ✅ Title, J. Cheng, 2015. Methods: "Partitioning according to patients …" (patient-wise 5-fold). Best 91.28 % (BoW + augmentation + ring). Correction notice e0144479 (2 Dec 2015) read 2026-12-04: **funding section only**, no change to results. |
 
 ## Core table
 | # | Short name | Year | Venue | Method | Dataset | Split | Key metrics (as reported) | Key idea | Relevance to Mediscan | Verified URL |
@@ -50,4 +50,6 @@
 | 24 | BTReport | 2026 | MIDL | Deterministic features + LLM only for wording | BraTS (3D) | — | n/e | Grounded reports cut hallucination | Template for a 2D grounded report | https://arxiv.org/abs/2602.16006 |
 | 25 | MetricsReloaded | 2024 | Nature Methods | Metric selection framework | — | — | — | Dice + boundary metric (NSD); per-image → per-patient; balanced acc / MCC + AUROC + calibration; CIs | Our reporting standard | see T4 §5 |
 | 26 | CLAIM 2024 | 2024 | Radiology: AI | 44-item checklist | — | — | — | Patient-disjoint partitions, external test, 95 % CIs, code availability | Thesis appendix checklist | see T4 §5 |
+| 28 | Nguyen et al. (N1) | 2026 | IEEE Access | U-Net crop → classifier, calibration, conformal set, deferral, shift | **Figshare**, patient-level CV | — | bal. 93.8 → 96.1 % with ROI | Same pipeline parts as ours, **no routing** (abstract) | **Closest prior work; narrows our novelty to the routing step** | doi:10.1109/ACCESS.2026.3729887 (abstract only) |
+| 29 | Janouskova et al. (N2) | 2024–25 | arXiv | Crop to segmented object, full-image fallback when segmentation confidence is low | natural images | — | n/e | Fallback routing concept | Conceptual prior art for routing (non-medical) | https://arxiv.org/abs/2411.15933 |
 | 27 | BDNeuro-MRI | 2026 | Mendeley Data | Dataset, 5,941 T1-CE, different hospital | — | — | — | Independent external test set | **External classification test** | https://data.mendeley.com/datasets/zwr4ntf94j/7 |

@@ -2,7 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
-## 2026-12-04 — README for semester 2 + release tag
+## 2026-12-04 — Reference checks and novelty re-check
+- `research/novelty-recheck-2026-12-04.md`. Closest prior work: Nguyen et al. 2026 IEEE Access (Figshare, seg-guided crop, conformal deferral, shift; no routing in the abstract) and Janouskova et al. arXiv 2411.15933 (full-image fallback, natural images) → novelty narrowed to the routing step. Cheng correction = funding only. Badža subject-wise unverified (403). Abdusalomov 2023 confirmed. 4 bib entries and 2 matrix rows added. Branch `research/refs-novelty-recheck`.
+
+## 2026-12-04 — README for semester 2 + release tag (pushed)
 - `chore/readme-semester2`: README "Results (Pilot Study)" replaced with semester-2 results (fair baselines vs now, router contribution, robustness, external test, negative extras; all numbers from results-summary), overview corrected (masked ROI hurt, −0.079), roadmap marks semester 2 completed. Annotated tag `v2.0-semester2` on the result. Not pushed until Kareem confirms.
 
 ## 2026-11-21 — R2 pushed
