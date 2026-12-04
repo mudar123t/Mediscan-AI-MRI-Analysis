@@ -97,7 +97,7 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
 - Poster language: **English** (Kareem, 2026-12-04). The template section names will be translated (INTRODUCTION, AIM, ...).
 
 ## 6. Writing setup and status
-- **Where:** `docs/thesis/` (git-ignored, local only).
+- **Where:** `docs/thesis/` (git-ignored, local only). **Kareem 2026-12-04: keep the thesis out of the (public) repo**; a private backup is his choice.
   - Chapter sources: `src/front.md`, `src/ch1.md` … (simple Markdown).
   - Cover data: `meta.json`.
   - Builder: `build/build.js` (docx 9.5.1, installed locally in `build/node_modules`).
