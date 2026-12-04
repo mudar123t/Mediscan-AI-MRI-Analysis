@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Thesis outline and poster template
+- thesis-plan.md §4 outline (Scope & Requirements doc + Writing Guideline), §5 poster rules (70×100 cm colour, template analysed; source is the Computer Engineering announcement of spring 2025). Pushed `chore/thesis-figures`, `main` = `86b5c78`.
+
 ## 2026-12-04 — Thesis decisions (ADR-0010)
 - Official requirements analysed in `thesis-plan.md`, `university-requirements.md` R4–R6. Kareem: both authors, Word on the semester-1 docx, Claude drafts the Turkish ÖZET, dates unknown.
 

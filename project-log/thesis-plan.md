@@ -71,3 +71,27 @@ Sources read 2026-12-04 [V]:
 - Word, built on `docs/final report.docx`.
 - Turkish ÖZET: Claude drafts, a Turkish speaker checks.
 - Dates unknown. Poster size or template: still unknown (ask the supervisor).
+
+## 4. Chapter outline (decided 2026-12-04; Kareem: "do what you find suitable")
+The university gives the outline in two documents. The **Scope & Requirements Document** ("Solution Design and Technical Analysis Document") lists Introduction (problem, motivation, scope), Related Work, Project Requirements, System Design and Tasks Accomplished. The semester-1 report followed it. The **Writing Guideline** requires Introduction, at least 3 further chapters (e.g. Materials and Methods, Results and Discussion) and Conclusions and Recommendations. The Scope document also asks for project management (schedule + risk table) and impact. The final outline keeps the semester-1 chapter names, so semester-1 text can be reused, and adds the missing parts:
+
+0. Front matter: outer and inner covers, approval page, preface, contents, abbreviations, tables, figures, symbols, English SUMMARY (1–3 pages), Turkish ÖZET (3–5 pages).
+1. INTRODUCTION: background (MRI, tumours), problem definition and motivation, main purpose and objectives, project scope, contributions, report organisation.
+2. LITERATURE REVIEW: the semester-1 review with corrected references, plus patient-wise evaluation, uncertainty and referral, foundation models (MedSAM), closest work (Nguyen 2026, Janouskova 2024), gap.
+3. PROJECT REQUIREMENTS (METHODOLOGY): data and patient-wise CV, metrics, segmentation and classification models, mask-quality score, router, calibration and conformal referral, shift and external protocol, pre-specification.
+4. SYSTEM DESIGN AND IMPLEMENTATION: architecture (`fig_pipeline`), `mediscan` package, configs and reproducibility, tests, Gradio demo, released weights.
+5. TASKS ACCOMPLISHED AND RESULTS: semester-1 audit (EXP-000), EXP-002 to EXP-011.
+6. DISCUSSION: findings vs objectives, negative results, limitations and threats to validity, impact (health, society, economy, sustainability, environment).
+7. PROJECT MANAGEMENT: work packages and schedule, risk table (including the GPU-crash mitigation).
+8. CONCLUSIONS AND RECOMMENDATIONS: conclusions, future work.
+REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both authors).
+
+## 5. Poster (Graduation Project II) [V]
+- **Source:** announcement https://bm.fsm.edu.tr/duyuru/Bitirme-Projesi-II-Dersi-Poster-Sunumlari2025-05-14-10-20-09am (dated 14 May 2025).
+  - **Colour print, 70 × 100 cm, using the sample template.** The poster session was on 30 May 2025, 10:00–12:00, in the H-Block exhibition area.
+  - **Caveat:** this is the **Computer Engineering** department's announcement for **spring 2025**. Software Engineering's current-term rules and date are unknown.
+- **Template:** `~/Downloads/FSMVU_bitirme_poster_taslagi.pptx`. Portrait, 70 × 100 cm, Times New Roman.
+  - Title 66 pt; student(s) and advisor 54 pt; section headers 60 pt; body 32 pt.
+  - 3 columns, 2 logos at the top, footer "FSMVÜ Bilgisayar Mühendisliği Bölümü Bitirme Projesi Posteri, 2024–2025" (to be changed to Software Engineering, 2025–2026).
+  - Example sections (in Turkish): GİRİŞ, AMAÇ, ÖN İŞLEME, METOT, SONUÇ (with a table), TARTIŞMA.
+- Open: the poster language (the template is Turkish, the thesis is English).
