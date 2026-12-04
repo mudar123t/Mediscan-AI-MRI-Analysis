@@ -36,3 +36,22 @@ Queries covered:
 | Abdusalomov et al. 2023, *Cancers* 15(16):4172, doi:10.3390/cancers15164172 (replaces semester-1 ref [12]) | Confirmed: YOLOv7 + CBAM/SPPF+/BiFPN **detection**; Kaggle set 10,288 images (4 classes incl. no tumour), 80/20 split; 99.5 % accuracy. Note: a different dataset and task from ours, so not a like-for-like comparison. | pmc.ncbi.nlm.nih.gov/articles/PMC10453020 [V] |
 
 Badža: resolved with the PDF Kareem supplied (2026-12-04).
+
+## 3. Nguyen et al. 2026: full text read (2026-12-04, PDF supplied by Kareem; CC BY) [V]
+- **Authors:** Ngan V. T. Nguyen, Tuan Van Huynh, Liet Van Dang (HCMUS / Dong Nai University). Published 2 Sep 2026. The bib entry is corrected (first author was wrongly "N. L.").
+- **Setup (§III):**
+  - **Data and splits:** Figshare 3,064 slices / 233 patients; 5-fold patient-level CV with a **separate patient-disjoint calibration set per fold** (e.g. fold 0: 159 / 29 / 45 patients); images 224².
+  - **Metric:** results are reported as **patient-level balanced accuracy (majority vote)**, not per slice.
+  - **Models:** BasicUNet localiser, Dice 0.76 (median 0.86); classifier ConvNeXt-Tiny (also ResNet-50, EfficientNet-B0).
+- **Input (§III-B):** the LCC bounding box + 16 px margin is cropped. "When the segmenter returns an empty mask, the whole image is used as a fallback." **No quality-based switching between crop and full image** → our routing claim stands.
+- **The 93.8 % arm** = whole-image ConvNeXt-Tiny (Table 1): 93.75 → 96.12 (predicted mask) → 96.95 (oracle), patient-level.
+- **Directly relevant findings:**
+  1. §IV-C: confidence + localisation-quality features (mask area, #components, emptiness) did **not** improve selective risk (AUGRC 0.023 vs 0.018; |r| < 0.13 with error). Consistent with our EXP-005 (segmentation uncertainty does not predict classifier errors). Our router uses the quality signal for *input choice*, not referral.
+  2. The predicted-mask ROI **raises AUGRC** (0.0175 vs whole image 0.0113): mislocalised crops give confident errors. This is exactly the failure mode our router targets.
+  3. Fig. 5: ROI is more reliable than the whole image up to moderate shift and **worse at extreme severity**. That matches our crop collapse under heavy blur (EXP-008) and is the regime where our router helps.
+  4. §IV-E: slice-level conformal calibration meets the per-patient target in 27 % of 1,000 resamples (mean coverage 0.81); patient-level calibration in 84 % (0.95). **Our conformal calibration is slice-level → state as a limitation; patient-level calibration is future work.**
+  5. BRISC tumour classes overlap Figshare by 84–99 %; "the public datasets for this task belong to a single source family". This independently supports our BDNeuro contamination finding (EXP-009/012); they had **no genuine external test**, whereas we have 733 truly new images.
+- **Positioning for the thesis:**
+  - They: always-crop + reliability layer, patient-level metrics, a separate calibration set.
+  - We: **choose the input by mask quality**, worst-case robustness over 13 shifts, a truly external test after a dihedral duplicate audit, and pre-specified negative signal studies.
+  - Our metrics are per slice, so the numbers are **not directly comparable** with their patient-level majority vote.

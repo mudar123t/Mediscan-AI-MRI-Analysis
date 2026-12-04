@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-04 — Nguyen 2026 full text read
+- PDF supplied by Kareem (CC BY). Confirmed: always crop (whole image only on an empty mask), no quality-based routing; patient-level metrics; separate calibration set; their localisation-quality referral signals failed; slice- vs patient-level conformal (27 % vs 84 %). Notes in novelty-recheck §3; bib author fixed; thesis §2.6 rewritten from the full text.
+
 ## 2026-12-04 — EXP-012 review checks; external result corrected
 - Pre-spec `a68f5aa`. A: τ₁ by val bal. acc → worst case − crop32 +0.064 [+0.038, +0.099] (robustness holds). B: 2,296 of 3,030 "clean" BDNeuro images are mirrored Figshare copies (median corr 0.9999, 229/233 patients); on the 733 left: crop32 0.845, router 0.821, full 0.779. `router.fit_tau1(objective=)` + 2 tests (80 pass); scripts `eval_exp012a.py`, `eval_exp012b.py`, `eval_exp012b_ci.py`. README, results-summary, presentation-bank, EXP-009/011 notes and thesis Ch. 1/3 corrected. Contribution statement drafted (local).
 

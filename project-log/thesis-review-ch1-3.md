@@ -20,7 +20,7 @@
 | Q10 | "Which parts did each of you do individually?" | open | **Kareem must decide how to answer**; the thesis may need a contributions statement |
 
 ## Follow-up (2026-12-04, Kareem: "lets go through 1, 2 and 3")
-1. **Nguyen 2026 full text:** the article is gold open access (CC BY, per the Semantic Scholar and OpenAlex APIs), but IEEE Xplore refuses automated fetches (HTTP 418/202, empty body). Kareem to download the PDF in a browser. New facts from the abstract [V, S2 API]:
+1. **[DONE 2026-12-04: full text read, see novelty-recheck §3]** **Nguyen 2026 full text:** the article is gold open access (CC BY, per the Semantic Scholar and OpenAlex APIs), but IEEE Xplore refuses automated fetches (HTTP 418/202, empty body). Kareem to download the PDF in a browser. New facts from the abstract [V, S2 API]:
    - **Patient-level conformal calibration:** slice-level calibration met the intended per-patient coverage in only 27 % of resampled splits, against 84 % with patient-level calibration.
    - Under bias-field, blur and gamma corruption, coverage degraded and was restored by recalibration.
    - Relevant to our limitation (our conformal calibration is slice-level).
