@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — Session plan for proposals A and B (draft)
+- [plan-A-B.md](plan-A-B.md): session T (thesis v0.6 correction), Track A sessions A0–A7 (EXP-016 to EXP-019), and Track B sessions B1–B3 (EXP-020/021). Each session is self-contained with inputs, outputs and a STOP gate; the plan also says which parts can run on another computer. Awaiting Kareem's approval (it will become ADR-0012).
+
 ## 2026-12-05 — MedSAM trained on Figshare (verified); Parampottupadam not relevant
 - MedSAM supplementary Table 2 lists the Figshare brain tumour dataset (233 patients) as internal development data. EXP-011 gets an exposure note; the thesis should mention it.
 - Parampottupadam et al. 2026 covers fine-tuning privacy memorization, not benchmark contamination, so it does not affect A.
