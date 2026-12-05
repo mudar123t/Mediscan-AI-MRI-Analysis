@@ -1,0 +1,237 @@
+{
+  "groups": {
+    "direct": 1682,
+    "mirrored": 2296,
+    "clean": 733,
+    "ambiguous": 442,
+    "flip_ambiguous": 1
+  },
+  "params": {
+    "hamming_primary": 6,
+    "ncc": 0.95,
+    "thumb": 56
+  },
+  "direct": {
+    "n": 1682,
+    "S1_pHash<=4": {
+      "k": 1605,
+      "rate": 0.9542,
+      "wilson95": [
+        0.9432,
+        0.9632
+      ]
+    },
+    "S1_pHash<=6": {
+      "k": 1649,
+      "rate": 0.9804,
+      "wilson95": [
+        0.9726,
+        0.986
+      ]
+    },
+    "S1_pHash<=8": {
+      "k": 1676,
+      "rate": 0.9964,
+      "wilson95": [
+        0.9922,
+        0.9984
+      ]
+    },
+    "S1_pHash<=10": {
+      "k": 1681,
+      "rate": 0.9994,
+      "wilson95": [
+        0.9966,
+        0.9999
+      ]
+    },
+    "S2_two_stage": {
+      "k": 1642,
+      "rate": 0.9762,
+      "wilson95": [
+        0.9678,
+        0.9825
+      ]
+    },
+    "S3_two_stage_flip_aware": {
+      "k": 1645,
+      "rate": 0.978,
+      "wilson95": [
+        0.9698,
+        0.984
+      ]
+    },
+    "S3_detections_by_transform": {
+      "identity": 1642,
+      "flip_lr": 3
+    },
+    "median_min_hamming_flip_blind": 0.0
+  },
+  "mirrored": {
+    "n": 2296,
+    "S1_pHash<=4": {
+      "k": 7,
+      "rate": 0.003,
+      "wilson95": [
+        0.0015,
+        0.0063
+      ]
+    },
+    "S1_pHash<=6": {
+      "k": 75,
+      "rate": 0.0327,
+      "wilson95": [
+        0.0261,
+        0.0408
+      ]
+    },
+    "S1_pHash<=8": {
+      "k": 346,
+      "rate": 0.1507,
+      "wilson95": [
+        0.1366,
+        0.1659
+      ]
+    },
+    "S1_pHash<=10": {
+      "k": 990,
+      "rate": 0.4312,
+      "wilson95": [
+        0.4111,
+        0.4515
+      ]
+    },
+    "S2_two_stage": {
+      "k": 0,
+      "rate": 0.0,
+      "wilson95": [
+        -0.0,
+        0.0017
+      ]
+    },
+    "S3_two_stage_flip_aware": {
+      "k": 2296,
+      "rate": 1.0,
+      "wilson95": [
+        0.9983,
+        1.0
+      ]
+    },
+    "S3_detections_by_transform": {
+      "flip_lr": 1928,
+      "flip_ud": 368
+    },
+    "median_min_hamming_flip_blind": 12.0
+  },
+  "clean": {
+    "n": 733,
+    "S1_pHash<=4": {
+      "k": 4,
+      "rate": 0.0055,
+      "wilson95": [
+        0.0021,
+        0.0139
+      ]
+    },
+    "S1_pHash<=6": {
+      "k": 18,
+      "rate": 0.0246,
+      "wilson95": [
+        0.0156,
+        0.0385
+      ]
+    },
+    "S1_pHash<=8": {
+      "k": 63,
+      "rate": 0.0859,
+      "wilson95": [
+        0.0678,
+        0.1085
+      ]
+    },
+    "S1_pHash<=10": {
+      "k": 183,
+      "rate": 0.2497,
+      "wilson95": [
+        0.2197,
+        0.2822
+      ]
+    },
+    "S2_two_stage": {
+      "k": 0,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.0052
+      ]
+    },
+    "S3_two_stage_flip_aware": {
+      "k": 0,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.0052
+      ]
+    },
+    "S3_detections_by_transform": {},
+    "median_min_hamming_flip_blind": 12.0
+  },
+  "ambiguous": {
+    "n": 442,
+    "S1_pHash<=4": {
+      "k": 21,
+      "rate": 0.0475,
+      "wilson95": [
+        0.0313,
+        0.0715
+      ]
+    },
+    "S1_pHash<=6": {
+      "k": 117,
+      "rate": 0.2647,
+      "wilson95": [
+        0.2257,
+        0.3077
+      ]
+    },
+    "S1_pHash<=8": {
+      "k": 215,
+      "rate": 0.4864,
+      "wilson95": [
+        0.4401,
+        0.5329
+      ]
+    },
+    "S1_pHash<=10": {
+      "k": 318,
+      "rate": 0.7195,
+      "wilson95": [
+        0.6758,
+        0.7593
+      ]
+    },
+    "S2_two_stage": {
+      "k": 39,
+      "rate": 0.0882,
+      "wilson95": [
+        0.0652,
+        0.1183
+      ]
+    },
+    "S3_two_stage_flip_aware": {
+      "k": 256,
+      "rate": 0.5792,
+      "wilson95": [
+        0.5327,
+        0.6243
+      ]
+    },
+    "S3_detections_by_transform": {
+      "flip_lr": 212,
+      "identity": 39,
+      "flip_ud": 5
+    },
+    "median_min_hamming_flip_blind": 10.0
+  },
+  "decision": "claim supported: flip-blind two-stage screen misses most mirrored copies"
+}

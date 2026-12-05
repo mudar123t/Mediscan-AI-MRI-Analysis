@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — EXP-015 (flip-blind duplicate screens) and thesis v0.5
+- **EXP-015** (pre-spec `20d0958`): the published two-stage screen (pHash ≤ 6, then NCC ≥ 0.95) finds 97.6 % of the direct BDNeuro→Figshare copies but **0 of the 2,296 mirrored copies** (95 % CI 0–0.2 %). Made flip-aware, it finds 100 %, with no false alarms on the 733 clean images.
+- **Thesis v0.5** (local, `docs/thesis/versions/Mediscan_AI_Thesis_v0.5.docx`):
+  - Asare 2026 is credited as the earlier BDNeuro duplication report (Ch. 1, 3, 5, 6, 8, Summary, ÖZET). The paper was already in our references and literature matrix since 19 Nov, but its BDNeuro finding had been missed.
+  - The EXP-015 result is added to §5.8 and §8.1, and its row to Appendix A.
+
+## 2026-12-05 — Novelty check for a data-integrity audit (Kareem: "go for 1", no nnU-Net)
+- Result: mostly done already. Asare (arXiv 2611.11793, 9 Nov 2026) reports that about 72 % of BDNeuro duplicates the Kaggle composite; several Kaggle-composite audits exist (Vangala 2610.00421 and others).
+- Still ours [I]: the mirrored copies (2,296) and the traceability to Figshare patients.
+- The thesis must cite Asare for the BDNeuro finding.
+- Details: [research/2026-12-05-data-integrity-novelty-check.md](research/2026-12-05-data-integrity-novelty-check.md).
+
 ## 2026-12-05 — Thesis v0.4 (one agent per chapter + communication agent + final approver)
 - Text simplified to bachelor level, chapter by chapter. All numbers and citation keys are kept; this was checked automatically against `versions/src_v0.3`.
 - EXP-006 log copy error fixed: full-image meningioma coverage at α = 0.1 is 0.753, not 0.849.

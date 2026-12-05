@@ -164,3 +164,4 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
 ## 9. Version v0.4 (2026-12-05)
 - Per-chapter revision with coordinated agents; process, error found, figure changes and checks in [thesis-review-v0.4.md](thesis-review-v0.4.md).
 - Versions are kept in `docs/thesis/versions/` (v0.3 and v0.4 docx + Markdown sources).
+- v0.5 (2026-12-05): Asare 2026 credited for the BDNeuro duplication; EXP-015 flip-blind screen result in 5.8/8.1/App. A.
