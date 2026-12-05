@@ -1,0 +1,104 @@
+# EXP-016: Validate a transformation- and panel-aware copy detector (synthetic injected copies in PMC-OA)
+
+**Status:** PRE-SPECIFICATION, drafted 2026-12-06 in session A0 ([plan-A-B.md](../plan-A-B.md)). Nothing has been run. It is frozen by a commit before A1 writes any code. Any later change is logged below as a dated amendment, with the reason, before results are seen.
+**Track / RQ:** proposal A, RQ3 (tool). It also gates EXP-017 (the PMC-OA scan).
+**Branch:** `research/a-fm-exposure`. **Seed:** 16 (all sampling and random transforms).
+
+## Question
+Can a two-stage detector find copies of brain-tumour benchmark slices inside a literature-figure corpus (PMC-OA)? It must find them when the copies are flipped, rotated, cropped, rescaled, recompressed, re-windowed, annotated or placed inside a multi-panel figure. It must not flag different patients' slices that only look alike (the trap that Xu, Wu & Ryu 2026 report: most embedding flags were "same-view images of different patients").
+
+## Data
+- **Query database (DB) for this experiment:**
+  - Figshare (3,064 slices, 233 patients; native 512 px from `dataset/dataset/data/*.mat`; PIDs and classes from `data/processed/figshare_256/metadata.csv`), minus the hard-negative patients below;
+  - the 733 clean BDNeuro images (EXP-012: the rows of `data/processed/bdneuro_256/metadata.csv` not flagged as direct, mirrored, ambiguous or flip-ambiguous), as native JPEGs.
+  - Every DB image is embedded in all 8 dihedral orientations, so the corpus side is embedded once.
+  - BRISC and Nickparvar are not needed to validate the detector; they join the DB in EXP-017.
+- **Patient halves:** Figshare patients are split into a **dev** half and a **test** half (stratified by majority class, seed 16). All thresholds and choices are made on dev only. Every reported number comes from test.
+- **Hard-negative patients (P_HN):** 20 Figshare patients per half, all their slices removed from the DB and placed in the corpus. A match from one of their slices to the DB is a **false match**: a different patient, scanned with the same protocol and showing the same view. This is the hardest realistic trap. Each HN slice enters the corpus twice: as stored, and after the realistic chain F9.
+- **Positive sources:** per half, 300 Figshare slices (100 per class, from patients not in P_HN) and 100 BDNeuro clean images (the dev and test BDNeuro samples are disjoint) = 400 sources per half.
+- **Background:** 20,000 PMC-OA images (`axiong/pmc_oa`, revision `1d2296e9c022a24e82a47e524d53f0915b98c926`, random zip entries, seed 16), 10,000 per half. Real benchmark copies may exist among them. Every background flag is therefore checked by eye (see Outcomes) and is not assumed to be false.
+
+## Injected copies (one copy per source per family; 9 × 400 = 3,600 positives per half)
+| Family | Transformation |
+|---|---|
+| F1 exact | JPEG re-encode, quality 95, 256 px |
+| F2 dihedral | one of the 7 non-identity flips and rotations (balanced across sources) |
+| F3 crop | keep 90 %, 80 % or 70 % of each side, random position (balanced: one level per source) |
+| F4 rescale | shorter side 128 or 192 px, then JPEG quality 75 |
+| F5 JPEG | quality 30 |
+| F6 intensity | gamma 0.6 or 1.6, or a 5–95 % window stretch |
+| F7 overlay | an arrow plus 1–3 text characters, white or yellow, covering ≤ 10 % of the area |
+| F8 panel | one tile in a 1×2, 1×3 or 2×2 grid; the other tiles are random background images; white gutters; total width 450–700 px |
+| F9 realistic chain | random dihedral + crop 85–95 % + resize to 224 + gamma U(0.8, 1.25) + JPEG quality 75 + a 50 % chance of an overlay |
+
+The **core** families are F1–F7 and F9. The crop-70 % sub-level and F8 panels are stress tests. They are reported but are not part of the gate.
+
+## Detector (pipeline fixed here; only the listed parameters are tuned, on dev)
+1. **Stage 1, retrieval.** The embedding of a corpus image is compared with all DB embeddings (8 orientations each) by cosine similarity. The image becomes a candidate if the maximum cosine is ≥ τ1; the top 5 DB images (with their orientations) are kept.
+   - **Embedder:** the winner of the pre-specified bake-off (see "Embedder choice" below).
+   - **Panel variant:** V-whole (embed the whole image) vs V-split (also embed the sub-regions found by splitting at gutters: rows or columns that are near-constant for ≥ 4 px). V-split is adopted only if, on dev, F8 recall under V-whole is < 0.80, V-split raises it by ≥ 0.10, and V-split costs ≤ 2× the embeddings per background image.
+2. **Stage 2, pixel verification** of each (corpus image, DB image) candidate pair. A pair is **verified** if (a) or (b) holds:
+   - (a) the global rule from EXP-009/012: Pearson correlation ≥ 0.96 between 64 × 64 versions, maximised over the 8 dihedral transforms;
+   - (b) a local rule for crops, panels and overlays: SIFT keypoints (with the DB image as stored and flipped left–right; SIFT is rotation-invariant), Lowe ratio 0.75, RANSAC similarity transform (`cv2.estimateAffinePartial2D`, reprojection threshold 3 px at 256 scale). The pair passes if the inliers are ≥ m, the NCC over the warped overlap is ≥ ν, and the overlap covers ≥ 40 % of the DB image.
+3. **Parameters tuned on dev:**
+   - τ1: the largest value that gives stage-1 recall ≥ 0.98 on the pooled dev core positives, provided the stage-1 candidate rate on the dev background is ≤ 1 %. If the two conflict, the 1 % budget wins and the recall reached is reported.
+   - (m, ν), from the grid m ∈ {8, 12, 16, 20, 25} × ν ∈ {0.80, 0.85, 0.90, 0.95}: the pair with the highest dev core recall, subject to **zero** verified matches among the dev HN images and ≤ 1 verified background flag per 10,000 that is not confirmed as a real copy. Ties go to the stricter pair.
+
+## Embedder choice (expert review requested by Kareem, A0, 2026-12-06)
+- **Bake-off of 3 models on the dev half. Only the winner scans PMC-OA.**
+  - **SSCD `sscd_disc_mixup`** (Pizzi et al., CVPR 2022; ResNet-50, 512-d; official Meta weights; repository licence MIT). This is the prior favourite. It was trained for copy detection: on DISC2021 it scores 61.5 µAP vs DINO ViT-B/16 32.2, and at 224² it still scores 84.9 mAP on Copydays [V, arXiv 2202.10261, Tables 2, 3 and 9, opened by the review agent]. DINOv2 used SSCD-style copy detection to deduplicate its own training data [V, arXiv 2304.07193].
+  - **DINOv2 ViT-S/14** (384-d): a strong generic retrieval model, but no copy-detection benchmark has been published for it [V, absent from the paper].
+  - **ResNet-50 ImageNet** (2048-d): the model Uddin & Ferdouse 2026 used. It is included so our results compare with prior work; it also serves as baseline B5.
+- SigLIP is not used: it is the embedder behind the Xu et al. trap, whose flags were the same view in different patients [V, arXiv 2606.10066]. BiomedCLIP and PMC-CLIP are excluded because they were trained on PMC figures, i.e. the corpus under audit [I].
+- **Selection rule.** For each model, set τ1 so that exactly 1 % of the dev background becomes a candidate. The winner has the highest stage-1 recall on the pooled dev core positives at that budget. The secondary measure is AUROC of positives against HN images (max cosine). If recall is within 1 point, the faster model wins. Test results are reported once, for all three models.
+- **Input handling (the same for all models):**
+  - convert every image to grayscale, then copy it into 3 channels and use ImageNet mean/std (so coloured arrows do not dominate);
+  - input size: SSCD at 288 px short side (its README's recommendation); DINOv2 and ResNet-50 at 224 px;
+  - learn centring + PCA whitening per model on a **separate** random sample of 10,000 PMC-OA images (disjoint from the background, never fitted on the queries), then L2-normalise.
+- **Renderings.** The DB uses the native-resolution images: Figshare `.mat` with min–max scaling to uint8, BDNeuro as its native JPEG. Positives are generated from a *different* rendering: Figshare with a 1–99 % percentile window; BDNeuro with gamma 0.9, then the family transform. The detector therefore never sees its own rendering at test time; papers render the data with their own windowing.
+- **Candidate rule (refines Stage 1 above):** a candidate is the union of (i) corpus images whose maximum cosine is ≥ τ1 and (ii) each DB image's top 10 corpus neighbours (pooled over its 8 orientations). Rule (ii) keeps the budget per query under control when a benchmark slice appears in many papers.
+- **Panel variant (refines V-split):** gutter splitting plus a 2 × 2 grid of tiles, applied only to corpus images with a longer side ≥ 400 px or an aspect ratio ≥ 1.5. The adoption rule above is unchanged. The extra tile embeddings are counted in the disk and time budget.
+- Licences: SSCD weights are served from `dl.fbaipublicfiles.com` under the repository's MIT licence (the README gives no separate licence for the weights) [V]; the DINOv2 licence (Apache-2.0) is to be confirmed in A1 [U].
+
+## Baselines (run on the same test corpus and DB)
+- B1: pHash Hamming ≤ 6, identity only (Asare 2026, stage 1).
+- B2: B1 + NCC ≥ 0.95 on 56 × 56 thumbnails (Asare's two-stage screen; EXP-015 S2).
+- B3: B2 made flip-aware (EXP-015 S3).
+- B4: the global 64 × 64 dihedral correlation ≥ 0.96 alone, exhaustive over the DB (EXP-012 rule).
+- B5: embedding-only: ResNet-50 ImageNet, 8 orientations, cosine ≥ 0.95, no pixel verification (Uddin & Ferdouse 2026).
+
+## Outcomes (all on the test half)
+- **Primary:**
+  1. end-to-end recall for each family and pooled over the core families (k/n, 95 % Wilson interval);
+  2. the HN false-match rate: share of the 2 × ~260 HN corpus images (raw and F9) verified against any DB image, with a Wilson interval;
+  3. background flags per 10,000 images. Each flag is rendered side by side with its DB match and labelled by Kareem as "real copy", "not a copy" or "unsure". Only "not a copy" counts as false; "unsure" is reported as an upper bound.
+- **Secondary:**
+  - recall by crop level and by rescale size;
+  - stage-1 recall alone;
+  - identity accuracy: for verified positives, whether the best DB match is the source slice itself, another slice of the same patient, or another patient;
+  - the same-patient near-slice rate (reported, not counted as false);
+  - baselines B1–B5 vs the detector: recall per family, with a McNemar test on the paired positives;
+  - runtime per 1,000 images for stage 1 and stage 2, and the projected time for the full 1.85 M PMC-OA scan.
+
+## Decision rule (gate to A2 / EXP-017)
+The detector goes to the PMC-OA scan only if **all** of these hold on test:
+1. pooled core recall ≥ 0.95, with a lower Wilson bound ≥ 0.90;
+2. the upper Wilson bound of the HN false-match rate ≤ 1 %;
+3. ≤ 2 "not a copy" background verifications per 10,000 (so a full scan gives at most about 370 false pairs, which A3's manual review can absorb);
+4. a projected full-scan stage-1 time ≤ 6 h on the RTX 3050.
+
+If a condition fails, there is **one** repair round, tuned on dev only: lower τ1, V-split, or the next (m, ν) pair. It is then re-tested once on test, and both results are reported. If it still fails: STOP and discuss with Kareem; do not scan.
+
+## Compute and run
+- Stream 20,000 background images (~240 MB); embed about 30k DB orientations + 20k background + 7.2k positives + ~1k HN per model: minutes on the GPU. Stage 2 runs on the CPU, on candidates only. **Total ≈ 1 h [I]**, inside the plan's A1 budget.
+- Code (written in A1): `src/mediscan/dedup/` (dihedral transforms, injection, embedding, k-NN, verification), `scripts/run_exp016.py`, tests (`pytest`, data/gpu markers).
+- Outputs: `EXP-016-detector-validation/results.json`, the frozen thresholds (`thresholds.json`), the flag-review sheet, and figures (recall per family; example verified and rejected pairs).
+
+## Limits (stated in advance)
+- Synthetic copies imitate typical figure edits; real papers may use edits outside these families (for example colour maps or 3D renderings).
+- The queries are our processed 256 px images (percentile clip). Papers render from the original data with their own windowing; F6 and F9 only approximate this.
+- BDNeuro clean images have no patient IDs, so they cannot serve as hard negatives.
+- The HN trap uses Figshare patients only (one protocol). Lookalikes from other sources inside the background are covered only through the background flag review.
+
+## Amendments
+*(none yet)*
