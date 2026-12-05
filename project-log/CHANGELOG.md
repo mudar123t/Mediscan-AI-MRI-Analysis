@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Uddin & Ferdouse 2026 full text read
+- The paper uses flip/rotation-aware matching (8 orientations) and already reports that 79.0 % of Figshare images are in BDNeuro. Our mirrored-copy finding is therefore not new. What remains ours: tracing to 229/233 patients, the 0.931 → 0.845 effect, and EXP-015 (hash-only screens miss mirrored copies). No foundation-model corpora are covered, so proposal A is unaffected.
+- `uddin2026leakage` added to references.bib. The thesis wording needs correcting (v0.6, pending Kareem).
+
 ## 2026-12-05 — Proposal A cheap checks
 - Uddin & Ferdouse 2026 (J Imaging Inform Med; doi 10.1007/s10278-026-02489-8; abstract only) audits 7 brain-tumour datasets for leakage and cross-dataset overlap. FM pretraining corpora are not mentioned in the abstract. The thesis should cite it.
 - PMC-OA is public: 1.85 M sub-figures, 22.75 GB. It does not fit on C: (21 GB free), but it streams at 10.4 MB/s. The probe measured ViT-B embedding at 251 img/s, so a full scan takes about 3 h [I].

@@ -26,3 +26,22 @@ Requested by Kareem ("do the cheap checks") before choosing between A and B. No 
 - One full embedding pass over PMC-OA: 1.85 M / 251 ≈ 2.0 h. With DINOv2 ViT-B/14 (256 tokens instead of 196), roughly 2.5–3 h [I].
 - The query side is small: Figshare + BDNeuro + BRISC × 8 dihedral transforms is about 100k images, i.e. minutes [I].
 - **First decisive PMC-OA scan: about 3 h of machine time, streamed with no full download.** This is one run of a few hours, not several nights [I, based on the measured rates].
+
+## 4. Full text of Uddin & Ferdouse 2026 (PDF supplied by Kareem: `docs/s10278-026-02489-8.pdf`, 17 pages; read 2026-12-05)
+- Received 22 Sep 2026, accepted 26 Oct 2026. Seven datasets: Figshare (anchor), Nickparvar, BRISC, Sartaj, Br35H, Rahman, BDNeuro-MRI (5,941 images) [V].
+- **Flips are handled.**
+  - Internal leakage: SSIM over "eight geometric orientations ... (rotations of 0°, 90°, 180°, and 270°, each with and without a horizontal flip)".
+  - Across datasets: ResNet-50 embeddings "in eight orientations", maximum cosine similarity, threshold s ≥ 0.95.
+  - Fig. 3 shows matches that "required geometric realignment (rotation or reflection)" [V].
+- **Figshare inside BDNeuro is already reported:** "79.0% [of Figshare images] matched BDNeuro-MRI". BDNeuro overlaps 71.5 % with Nickparvar and 60.1 % with BRISC. Internal BDNeuro train/test leakage is about 0 % [V].
+- Also reported: Figshare → Nickparvar 99.1 %, Figshare → BRISC 93.8 %, Figshare → Sartaj 75.2 %. Patient-level vs image-level split on Figshare: 91.82 ± 2.77 % vs 97.10 ± 0.69 % (ResNet-50, 5 folds) [V].
+- **Not in the paper:**
+  - per-patient tracing of the BDNeuro copies (our 229 of 233 patients);
+  - the effect on a classifier's external score (our 0.931 → 0.845);
+  - a measured miss rate of hash-only screens (our EXP-015);
+  - any foundation-model or pretraining-corpus analysis. "Pretrained" appears only for the ImageNet backbones, and the limitations and future work do not mention FMs [V].
+- **Consequences:**
+  - (a) Thesis v0.5 overstates our novelty. It presents the mirrored copies as ours and implies that published screens are flip-blind. Uddin used flip-aware matching and found Figshare in BDNeuro before us, so it must be cited and the wording corrected (pending Kareem).
+  - (b) EXP-015 remains valid only as a statement about hash-only screens such as Asare's.
+  - (c) The Ch. 8 publication candidate ("mirrored copies") is no longer novel.
+  - (d) Proposal A is untouched by this paper.
