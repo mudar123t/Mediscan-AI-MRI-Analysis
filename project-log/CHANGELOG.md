@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Gemini Deep Research report for A received and checked
+- Gemini's verdict is "NOT DONE (high)". We rate it medium: only 24 searches and 7 sources opened, and it missed the Farhan repository.
+- Our checks found:
+  - the "MedSAM dataset list" is a general public-dataset list, not MedSAM's training list, so Figshare in MedSAM training is UNKNOWN;
+  - the Xu et al. title in the report is wrong;
+  - Parampottupadam et al. 2026 could not be verified (OpenReview bot check).
+- Details: [research/2026-12-05-gemini-report-A-check.md](research/2026-12-05-gemini-report-A-check.md).
+
 ## 2026-12-05 — Advanced competitors logged; Gemini Deep Research prompt for A
 - literature-matrix: added row 30 (Farhan et al. 2026) and row 31 (Uddin & Ferdouse 2026), updated the row 12 note (Asare), and added an "Advanced competitors to track" section (Kareem's request).
 - [research/2026-12-05-gemini-deep-research-prompt-A.md](research/2026-12-05-gemini-deep-research-prompt-A.md): prompt for an independent novelty check of proposal A. Kareem runs it in Gemini; the result goes to research/.
