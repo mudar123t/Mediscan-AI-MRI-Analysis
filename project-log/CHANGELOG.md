@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — MedSAM trained on Figshare (verified); Parampottupadam not relevant
+- MedSAM supplementary Table 2 lists the Figshare brain tumour dataset (233 patients) as internal development data. EXP-011 gets an exposure note; the thesis should mention it.
+- Parampottupadam et al. 2026 covers fine-tuning privacy memorization, not benchmark contamination, so it does not affect A.
+
 ## 2026-12-05 — Gemini Deep Research report for A received and checked
 - Gemini's verdict is "NOT DONE (high)". We rate it medium: only 24 searches and 7 sources opened, and it missed the Farhan repository.
 - Our checks found:

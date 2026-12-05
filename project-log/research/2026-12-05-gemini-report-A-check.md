@@ -27,3 +27,10 @@ Report: [novelty_audit_report_for_proposal_a.md](novelty_audit_report_for_propos
   - read Xu et al. in full (does any part touch brain MRI?);
   - open the Parampottupadam paper in a browser;
   - find MedSAM's Supplementary Table 1 (Nature supplementary file).
+
+## Follow-up (same day)
+- **Parampottupadam et al. 2026** (Kareem opened the OpenReview page; screenshot): "Rare, Distinctive, Memorized: Auditing Memorization in Fine-Tuned Medical Foundation Models", ICML 2026 Workshop MemFM poster, published 04 Jun 2026. It studies privacy memorization of canaries during **fine-tuning** (loss-difference score, DP-LoRA). It does not study pretraining contamination of benchmarks, so it is **not relevant to A's novelty** [V].
+- **MedSAM training data:** the Nature Communications supplementary PDF is open access (https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-44824-z/MediaObjects/41467_2024_44824_MOESM1_ESM.pdf; local copy `docs/MedSAM_NatCommun2024_supplementary.pdf`). Table 2 lists "Brain Tumor Dataset Figshare [32], [33] | MR-T1ce | Brain tumor | 233" and BraTS (1251) as **internal** datasets, i.e. used for development with a random 80/10/10 split [V]. Gemini's conclusion was therefore right, but its source was wrong.
+- **Consequences:**
+  - (1) Figshare is openly inside MedSAM's training data. For A, MedSAM is a *documented* exposed model, which is usable as a positive control or as the exposed arm of the effect study [I].
+  - (2) Our own EXP-011 used MedSAM on Figshare test slices. A note has been added to EXP-011, and the thesis should mention it.
