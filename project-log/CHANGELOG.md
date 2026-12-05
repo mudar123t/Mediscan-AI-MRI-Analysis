@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Proposal A cheap checks
+- Uddin & Ferdouse 2026 (J Imaging Inform Med; doi 10.1007/s10278-026-02489-8; abstract only) audits 7 brain-tumour datasets for leakage and cross-dataset overlap. FM pretraining corpora are not mentioned in the abstract. The thesis should cite it.
+- PMC-OA is public: 1.85 M sub-figures, 22.75 GB. It does not fit on C: (21 GB free), but it streams at 10.4 MB/s. The probe measured ViT-B embedding at 251 img/s, so a full scan takes about 3 h [I].
+- Details: [research/2026-12-05-proposal-A-cheap-checks.md](research/2026-12-05-proposal-A-cheap-checks.md).
+
 ## 2026-12-05 — Open brainstorm (option c) received
 - Agent report: [ideas/2026-12-05-open-brainstorm.md](ideas/2026-12-05-open-brainstorm.md). It has 27 ideas and 5 proposals. The ranking is A upstream leakage into foundation-model pretraining corpora, B clustered/segmentation-aware conformal referral, C a provenance-certified clinical cohort, D a cross-modality mirror test, and E where vs what.
 - Side finding, verified by opening the README: the Farhan et al. 2026 repository (manuscript submitted, not peer-reviewed) overlaps crop32 (an ROI with a context margin), the shortcut analysis and the BDNeuro duplicates. It does not mention mirrored copies. The thesis should cite it; this is pending Kareem's decision.
