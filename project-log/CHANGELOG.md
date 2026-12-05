@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Advanced competitors logged; Gemini Deep Research prompt for A
+- literature-matrix: added row 30 (Farhan et al. 2026) and row 31 (Uddin & Ferdouse 2026), updated the row 12 note (Asare), and added an "Advanced competitors to track" section (Kareem's request).
+- [research/2026-12-05-gemini-deep-research-prompt-A.md](research/2026-12-05-gemini-deep-research-prompt-A.md): prompt for an independent novelty check of proposal A. Kareem runs it in Gemini; the result goes to research/.
+
 ## 2026-12-05 — Uddin & Ferdouse 2026 full text read
 - The paper uses flip/rotation-aware matching (8 orientations) and already reports that 79.0 % of Figshare images are in BDNeuro. Our mirrored-copy finding is therefore not new. What remains ours: tracing to 229/233 patients, the 0.931 → 0.845 effect, and EXP-015 (hash-only screens miss mirrored copies). No foundation-model corpora are covered, so proposal A is unaffected.
 - `uddin2026leakage` added to references.bib. The thesis wording needs correcting (v0.6, pending Kareem).

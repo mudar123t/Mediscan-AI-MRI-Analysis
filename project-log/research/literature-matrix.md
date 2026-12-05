@@ -1,6 +1,6 @@
 # Literature Matrix
 
-- **Last updated:** 2026-11-19 (Phase 4).
+- **Last updated:** 2026-12-05 (rows 30–31 and the advanced-competitor list added; row 12 note updated).
 - **Rule:** a paper is listed only after its DOI / arXiv / publisher page was opened and checked. Otherwise it is marked `[UNVERIFIED]` or left out.
 
 ## How this is organised
@@ -35,7 +35,7 @@
 | 9 | Alqudah2019-CropCmp | 2019 | IJATCSE | CNN on uncropped / cropped / lesion-only | Figshare (3,064) | not stated | 99.0 / 98.93 / **97.62 %** | Lesion-only input is worst | Supports the context finding | https://arxiv.org/abs/2001.08844 |
 | 10 | Yagis2021-Leakage | 2021 | Sci Rep | Slice- vs subject-level CV | OASIS, ADNI, PPMI, local | both | 29–55 % inflation; random labels ~96 % vs ~50 % | Slice-level splits inflate accuracy | Justifies patient-disjoint folds | see T1 R18 |
 | 11 | Vangala2026-Leak | 2026 | arXiv | 3-layer contamination audit | Kaggle merges incl. Figshare | audit | 28.8 % near-twins; 95.5 % patient overlap | Benchmarks leak | Audits but never retrains patient-disjoint, which leaves an opening | https://arxiv.org/abs/2610.00421 |
-| 12 | Asare2026-BTBenchmark | 2026 | arXiv (under review) | 6 models, calibration, decision analysis, external test | 7,216 public 4-class + BDNeuro-MRI | dedup + patient | 94.5–95.6 % → 90.3–91.7 % after dedup; external 77.6–95.0 %; attributions localise tumors poorly | Rigorous re-benchmark + external test | Closest "rigour" competitor; template | https://arxiv.org/abs/2611.11793 |
+| 12 | Asare2026-BTBenchmark | 2026 | arXiv (under review) | 6 models, calibration, decision analysis, external test | 7,216 public 4-class + BDNeuro-MRI | dedup + patient | 94.5–95.6 % → 90.3–91.7 % after dedup; external 77.6–95.0 %; attributions localise tumors poorly | Rigorous re-benchmark + external test | Closest "rigour" competitor; template. **Also first to report BDNeuro duplication (71.8 % pixel-verified vs Kaggle; hash screen without flips)**, found 2026-12-05 | https://arxiv.org/abs/2611.11793 |
 | 13 | Sharma2026-BTTriage | 2026 | arXiv | MC-dropout entropy deferral + TS | 7,200 4-class | pHash cluster | acc 0.962; ECE 0.016–0.020; ~0.98 @95 % cov; AURC 0.010 | Selective prediction for brain-tumor type | **Direct competitor for the classifier-referral part of E13** (no segmentation) | https://arxiv.org/abs/2607.16317 |
 | 14 | Mehta2022-CascadeUQ | 2022 | IEEE TMI | Upstream uncertainty maps as input to the downstream network | MS, BraTS-2018, ADNI | — | n/e | Uncertainty propagation in cascades | Closest prior art for seg-uncertainty → next stage (input, not gate) | https://api.crossref.org/works/10.1109/TMI.2021.3114097 |
 | 15 | DeVries2018-SegQuality | 2018 | arXiv | Uncertainty map → image-level segmentation-quality prediction | n/e | — | n/e | Predict segmentation failure | Ancestor of the "is this mask trustworthy?" gate | https://arxiv.org/abs/1807.00502 |
@@ -53,3 +53,13 @@
 | 28 | Nguyen et al. (N1) | 2026 | IEEE Access | U-Net crop → classifier, calibration, conformal set, deferral, shift | **Figshare**, patient-level CV | — | bal. 93.8 → 96.1 % with ROI | Same pipeline parts as ours, **no routing** (abstract) | **Closest prior work; narrows our novelty to the routing step** | doi:10.1109/ACCESS.2026.3729887 (abstract only) |
 | 29 | Janouskova et al. (N2) | 2024–25 | arXiv | Crop to segmented object, full-image fallback when segmentation confidence is low | natural images | — | n/e | Fallback routing concept | Conceptual prior art for routing (non-medical) | https://arxiv.org/abs/2411.15933 |
 | 27 | BDNeuro-MRI | 2026 | Mendeley Data | Dataset, 5,941 T1-CE, different hospital | — | — | — | Independent external test set | **External classification test** | https://data.mendeley.com/datasets/zwr4ntf94j/7 |
+| 30 | Farhan2026-Shortcut (Shahriar, Rhidi, Jibon, Haque; IUBAT) | 2026 | GitHub + manuscript submitted to J Neurosci Methods (not peer-reviewed) | Tumour-reliance score; ROI-m input restriction (context margin 0.2/0.6/1.5) with abstention; tumour transplantation | Figshare, 5 patient-level folds + 35-patient hold-out; external BraTS 2023, BDNeuro v8, Mendeley | patient | baseline reliance ρ = 0.35; head outline alone up to 58 % bal. acc.; BraTS AUC up to 0.971; "47% to 100%" of public collections are near-duplicates of Figshare | Shortcut learning + ROI restriction + duplicate-screened external test | **Overlaps crop32, the context margin, the shortcut analysis and the BDNeuro audit; must be cited** (README opened 2026-12-05) | https://github.com/Farhan191091/Reducing-tumor-independent-shortcut- |
+| 31 | Uddin2026-ProvenanceAudit (Uddin, Ferdouse; IUBAT) | 2026 | J Imaging Inform Med (peer-reviewed) | 7-dataset leakage and provenance audit; pHash+dHash and 8-orientation SSIM within datasets; 8-orientation ResNet-50 embeddings across datasets; blinded two-rater review | Figshare, Nickparvar, BRISC, Sartaj, Br35H, Rahman, BDNeuro (34,525 images) | patient (Figshare) | Figshare → BDNeuro 79.0 %; BDNeuro → Nickparvar 71.5 %; patient vs image split 91.82 vs 97.10 % | Flip-aware cross-dataset overlap; provenance checklist | **Already reports Figshare inside BDNeuro with flip-aware matching; our mirrored-copy finding is not novel. No FM-corpus analysis.** Full text read 2026-12-05 | https://doi.org/10.1007/s10278-026-02489-8 |
+
+
+## Advanced competitors to track (Kareem, 2026-12-05)
+These three are the most advanced 2026 works on our exact data and questions. Check every future claim of novelty against them first.
+- **Asare 2026** (row 12): rigorous re-benchmark plus the first report of BDNeuro duplication (hash-based, flip-blind).
+- **Farhan et al. 2026** (row 30): shortcut learning, ROI restriction with a context margin, and duplicate-screened external tests (BraTS, BDNeuro).
+- **Uddin & Ferdouse 2026** (row 31): a peer-reviewed, flip-aware audit of 7 datasets; Figshare is in BDNeuro (79.0 %).
+- None of them studies foundation-model pretraining corpora (proposal A), as checked 2026-12-05.
