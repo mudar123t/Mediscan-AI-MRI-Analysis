@@ -1,6 +1,6 @@
 # Plan: proposal A (FM pretraining exposure) and proposal B (conditional conformal referral)
 
-- **Status:** DRAFT, 2026-12-06. Waiting for Kareem's approval. Once approved, record the approval as ADR-0012.
+- **Status:** APPROVED 2026-12-06 ([ADR-0012](decisions/ADR-0012-plan-A-B-approval.md)). Thesis writing is deferred: session T is merged into the final write-up (A6/B3), and the pending changes are listed in [thesis-plan.md](thesis-plan.md) §10.
 - **Background:**
   - [ideas/2026-12-05-open-brainstorm.md](ideas/2026-12-05-open-brainstorm.md) (proposals A and B);
   - [research/2026-12-05-proposal-A-cheap-checks.md](research/2026-12-05-proposal-A-cheap-checks.md) (PMC-OA access and speed probe);
@@ -19,12 +19,12 @@
 5. Each session lists its **inputs** (files that must exist) and **outputs** (files it leaves behind), so the next session never depends on chat memory.
 
 ## Suggested order
-`T` → `A0` → `A1` → `B1` → `A2` (overnight) → `B2` → `A3` → `A4` → `A5` → `B3` → `A6` (and `A7` optional).
+`A0` → `A1` → `B1` → `A2` (overnight) → `B2` → `A3` → `A4` → `A5` → `B3` → `A6` + `T` (final write-up) → `A7` (optional).
 B sessions do not depend on A, so either track can pause without blocking the other.
 
 ---
 
-## Session T: thesis v0.6 correction (before the new work)
+## Session T: thesis correction (DEFERRED to the final write-up, ADR-0012; items in thesis-plan §10)
 - **Goal:** remove the overclaim found on 2026-12-05.
 - **Inputs:**
   - `docs/thesis/src/`;
@@ -59,13 +59,12 @@ B sessions do not depend on A, so either track can pause without blocking the ot
   - `scripts/eval_exp015.py` (dihedral helpers);
   - the probe script and results in the cheap-checks note.
 - **Do:**
-  - create the branch;
-  - write ADR-0012 (approval of this plan);
+  - create the branch (ADR-0012 already records the approval);
   - write the pre-specs for EXP-016 (detector validation) and EXP-017 (PMC-OA scan): thresholds, outcomes and decision rules;
   - decide which embedding model to use (DINOv2 ViT-B/14 vs SigLIP vs ResNet-50 as used by Uddin) — Claude proposes, Kareem picks;
   - decide on storage: stream PMC-OA (C: has 21 GB free) or use an external drive;
   - decide whether to add BRISC or Nickparvar as query sets (needs a download or a Kaggle login by Kareem).
-- **Outputs:** ADR-0012, `experiments/EXP-016-*.md`, `experiments/EXP-017-*.md` (pre-specs only).
+- **Outputs:** `experiments/EXP-016-*.md`, `experiments/EXP-017-*.md` (pre-specs only).
 - **Time:** one session.
 - **STOP:** Kareem approves the pre-specs.
 

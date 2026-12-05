@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — Plan A/B approved (ADR-0012); thesis writing deferred
+- Kareem approved plan-A-B.md. The thesis corrections are logged in thesis-plan §10 and applied only in the final write-up. The next session is A0. Branch `docs/thesis-v0.4` pushed on Kareem's go.
+
 ## 2026-12-06 — Session plan for proposals A and B (draft)
 - [plan-A-B.md](plan-A-B.md): session T (thesis v0.6 correction), Track A sessions A0–A7 (EXP-016 to EXP-019), and Track B sessions B1–B3 (EXP-020/021). Each session is self-contained with inputs, outputs and a STOP gate; the plan also says which parts can run on another computer. Awaiting Kareem's approval (it will become ADR-0012).
 

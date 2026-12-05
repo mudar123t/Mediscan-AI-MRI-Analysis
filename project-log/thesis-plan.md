@@ -165,3 +165,13 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
 - Per-chapter revision with coordinated agents; process, error found, figure changes and checks in [thesis-review-v0.4.md](thesis-review-v0.4.md).
 - Versions are kept in `docs/thesis/versions/` (v0.3 and v0.4 docx + Markdown sources).
 - v0.5 (2026-12-05): Asare 2026 credited for the BDNeuro duplication; EXP-015 flip-blind screen result in 5.8/8.1/App. A.
+
+## 10. Pending thesis changes, deferred to the final write-up (ADR-0012, 2026-12-06)
+Do not write these now; apply them in the final session (T merged with A6/B3).
+1. **Cite Uddin & Ferdouse 2026** (`uddin2026leakage`, J Imaging Inform Med). It is a flip-aware audit of 7 datasets that already reports "79.0% [of Figshare images] matched BDNeuro-MRI". Present our BDNeuro audit as **confirming** it (Ch. 1, 3, 5.8, 6, 8, Summary, ÖZET).
+2. **What stays ours:** tracing of the copies to 229/233 Figshare patients; the effect on the crop classifier's external score (0.931 → 0.845); EXP-015 narrowed to "hash-only screens such as Asare's miss all 2,296 mirrored copies".
+3. **Remove** the Ch. 8 publication candidate "mirrored copies" and any wording that implies published screens ignore flips.
+4. **Cite Farhan/Shahriar et al. 2026** (GitHub, manuscript submitted to J Neurosci Methods; needs a bib entry marked "submitted manuscript"). It overlaps crop32 / ROI with a context margin, the shortcut analysis and duplicate-screened BDNeuro. Position our work against it in Ch. 3 and Ch. 6.
+5. **EXP-011 / MedSAM:** MedSAM's Suppl. Table 2 lists the Figshare brain tumour dataset (233) as internal development data, so MedSAM probably saw our test slices. Add this to the EXP-011 discussion (the conclusion is unchanged).
+6. Add the results of Track A and Track B (plan-A-B.md) when they exist.
+7. Still open from before: cover month, CVs, Table 7.2 months, ÖZET native check and length, lists of tables and figures, poster.
