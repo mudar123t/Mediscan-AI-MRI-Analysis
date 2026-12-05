@@ -160,3 +160,7 @@ REFERENCES · APPENDICES (CLAIM checklist, extra tables) · RESUME (CV, both aut
   - a month grid (Table 7.2, Scope-document format) was added for the authors to fill in with the months each WP was actually worked on;
   - Appendix A keeps the real commit dates, which are public in the repository.
 - A second independent supervisor review was started on the full draft.
+
+## 9. Version v0.4 (2026-12-05)
+- Per-chapter revision with coordinated agents; process, error found, figure changes and checks in [thesis-review-v0.4.md](thesis-review-v0.4.md).
+- Versions are kept in `docs/thesis/versions/` (v0.3 and v0.4 docx + Markdown sources).

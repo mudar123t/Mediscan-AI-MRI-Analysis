@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Thesis v0.4 (one agent per chapter + communication agent + final approver)
+- Text simplified to bachelor level, chapter by chapter. All numbers and citation keys are kept; this was checked automatically against `versions/src_v0.3`.
+- EXP-006 log copy error fixed: full-image meningioma coverage at α = 0.1 is 0.753, not 0.849.
+- All thesis figures redrawn for print readability. New `scripts/make_thesis_result_figures.py`; new `fig_router_examples` (real code path); proper UML component and sequence diagrams (sequence matches `demo.decide()`).
+- Output: `docs/thesis/versions/Mediscan_AI_Thesis_v0.4.docx` (local, 101 pages).
+- Details: [thesis-review-v0.4.md](thesis-review-v0.4.md).
+
 ## 2026-12-04 — Third review; EXP-014 averaging baseline; ADR-0011 (deliver the average); thesis revision 3
 - Third blind review: about 86 % (`9373077` triage). EXP-014 pre-spec `3ff8b97`; results `73365c0`: averaging the crop and full classifiers ≥ the router (clean 0.949 vs 0.935, +0.013 [+0.005, +0.022]; best mean under shift and mean AURC; external 0.841 vs 0.821). Referral rises under shift but coverage is lost.
 - ADR-0011 (Kareem): deliver the average. `546f148`: `policy_eval` average policy and conformal threshold; the demo shows the averaged prediction (u as a note); tests updated (80 pass); `app/params_fold3.json` re-exported; `fig_demo_cases` from the real code path.

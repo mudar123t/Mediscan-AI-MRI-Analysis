@@ -75,7 +75,7 @@ Paired differences:
 | full | 0.05 | 0.930 | 0.849 / 0.950 / 0.963 | 0.99 | 0.031 | 0.019 | 0.948 |
 | router | 0.10 | 0.887 | 0.754 / 0.920 / 0.938 | 0.91 | 0.086 | 0.086 | 0.971 |
 | crop32 | 0.10 | 0.902 | 0.811 / 0.927 / 0.932 | 0.93 | 0.074 | 0.074 | 0.974 |
-| full | 0.10 | 0.882 | 0.849 / 0.912 / 0.934 | 0.91 | 0.086 | 0.086 | 0.965 |
+| full | 0.10 | 0.882 | 0.753 / 0.912 / 0.934 | 0.91 | 0.086 | 0.086 | 0.965 |
 
 ## Conclusions
 - **H-B1 is not supported in-distribution.** The router does not beat the best single view: −0.006 vs crop 32, n.s. It is at least not worse than the full image.
