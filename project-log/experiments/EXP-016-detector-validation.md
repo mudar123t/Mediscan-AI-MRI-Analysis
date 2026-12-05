@@ -1,6 +1,6 @@
 # EXP-016: Validate a transformation- and panel-aware copy detector (synthetic injected copies in PMC-OA)
 
-**Status:** PRE-SPECIFICATION, drafted 2026-12-06 in session A0 ([plan-A-B.md](../plan-A-B.md)). Nothing has been run. It is frozen by a commit before A1 writes any code. Any later change is logged below as a dated amendment, with the reason, before results are seen.
+**Status:** PRE-SPECIFICATION, **APPROVED by Kareem 2026-12-06** ("approved") and frozen by the commit that records this line, before any A1 code. Drafted in session A0 ([plan-A-B.md](../plan-A-B.md)); pre-spec commit `a880a53`. Any later change is logged below as a dated amendment, with the reason, before results are seen.
 **Track / RQ:** proposal A, RQ3 (tool). It also gates EXP-017 (the PMC-OA scan).
 **Branch:** `research/a-fm-exposure`. **Seed:** 16 (all sampling and random transforms).
 
@@ -101,4 +101,4 @@ If a condition fails, there is **one** repair round, tuned on dev only: lower τ
 - The HN trap uses Figshare patients only (one protocol). Lookalikes from other sources inside the background are covered only through the background flag review.
 
 ## Amendments
-*(none yet)*
+*(none; approved as written, 2026-12-06)*

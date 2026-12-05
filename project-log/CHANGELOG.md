@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A0 closed: EXP-016/017 approved; BRISC downloaded
+- Kareem approved both pre-specs. EXP-017 amendments (before any data): (1) the A3→A4 cut-off of 20 patients is replaced by a power rule (MDE ≤ 5 points at 80 % power, from our own EXP-003 predictions); (2) single-rater fallback with intra-rater κ; (3) BRISC facts verified.
+- BRISC 2025 v3 downloaded from Mendeley (CC BY 4.0, 6,000 images, SHA-256 matches). Nickparvar: Kareem downloads it from Kaggle.
+
 ## 2026-12-06 — Session A0: pre-specs for EXP-016 and EXP-017
 - Branch `research/a-fm-exposure`. [EXP-016](experiments/EXP-016-detector-validation.md): validation of a transformation- and panel-aware detector on injected copies (dev/test patient halves, hard-negative patients, baselines B1–B5, go/no-go gate for the scan). [EXP-017](experiments/EXP-017-pmcoa-scan.md): PMC-OA prevalence scan (pinned HF revision, canonical-source attribution, blinded two-rater adjudication, Europe PMC tracing).
 - Embedder: an expert-review agent (Kareem's request) recommended a dev-half bake-off of SSCD, DINOv2 ViT-S/14 and ResNet-50, with SSCD as the favourite. Storage: download if >= 35 GB free, else stream. Queries: Figshare, BDNeuro, BRISC, Nickparvar (Kareem).

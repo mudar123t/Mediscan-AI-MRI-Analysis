@@ -1,6 +1,6 @@
 # EXP-017: How many brain-tumour benchmark images are inside PMC-OA? (prevalence scan, RQ1)
 
-**Status:** PRE-SPECIFICATION, drafted 2026-12-06 in session A0 ([plan-A-B.md](../plan-A-B.md)). Nothing has been run. It is frozen by a commit before A2. It runs only if [EXP-016](EXP-016-detector-validation.md) passes its gate. Later changes go in "Amendments", dated, before the results are seen.
+**Status:** PRE-SPECIFICATION, **APPROVED by Kareem 2026-12-06**, with amendments 1–3 below, which were made before any data were seen. Frozen by the commit that records this line. Drafted in session A0 ([plan-A-B.md](../plan-A-B.md)); pre-spec commit `a880a53`. It runs only if [EXP-016](EXP-016-detector-validation.md) passes its gate. Later changes go in "Amendments", dated, before the results are seen.
 **Sessions:** A2 (scan, stage 1) and A3 (verification, adjudication, analysis). **Branch:** `research/a-fm-exposure`. **Seed:** 17.
 
 ## Question
@@ -21,7 +21,7 @@ Which share of the images (and, for Figshare, of the patients) of four public 2D
 |---|---|---|---|
 | Figshare (Cheng) | local `.mat`, DOI 10.6084/m9.figshare.1512427, CC BY 4.0 | 3,064 (233 patients) | ready |
 | BDNeuro-MRI v7 | local zip, DOI 10.17632/zwr4ntf94j.7 | 5,154 tumour images | ready |
-| BRISC 2025 | Mendeley Data DOI 10.17632/c7dj4pwhcv (also Kaggle, Figshare, Zenodo, per arXiv 2506.14318) | ~6,000 (4 classes incl. no tumour) [from search snippets, U until downloaded] | download in A1; **licence to be read before use** |
+| BRISC 2025 v3 | Mendeley Data DOI 10.17632/c7dj4pwhcv.3, CC BY 4.0 [V]; paper Fateh et al. 2026, Sci Data, DOI 10.1038/s41597-026-06753-y | 6,000 classification images (5,000 train / 1,000 test; glioma 1,401, meningioma 1,635, pituitary 1,757, no tumour 1,207) [V, zip listing] | downloaded 2026-12-06 to `dataset/external/brisc2025_v3/brisc2025.zip`; SHA-256 `ce4f4699…f7a6f216` matches Mendeley [V] |
 | Nickparvar "Brain Tumor MRI Dataset" | Kaggle (needs Kareem's login) | 7,023 (4 classes) [secondary sources, U] | Kareem downloads; licence reported as CC0 by secondary sources [U] |
 
 - All images are included, also "no tumour", because a copy of any benchmark image counts as exposure. They are rendered as native-resolution grayscale and embedded in 8 orientations.
@@ -79,4 +79,10 @@ Which share of the images (and, for Figshare, of the patients) of four public 2D
 - Recall below 100 % (EXP-016) means the prevalence is a lower bound.
 
 ## Amendments
-*(none yet)*
+1. **2026-12-06, A3 → A4 rule (Kareem: "do the better for the results").** The fixed cut-off "≥ 20 exposed Figshare patients" is replaced by a power rule. Reason: a fixed count ignores the variance and the size of the unexposed pool.
+   - At the A3 STOP, before any FM is run on exposed images, compute the **minimum detectable effect (MDE)**: 80 % power, two-sided α = 0.05, patient-cluster bootstrap design.
+   - Inputs: the confirmed exposed patients (E) and the class-matched unexposed pool (U). The per-patient variance comes from our own stored EXP-003 out-of-fold predictions (CNN, not FM). This uses no FM result, so no effect data are seen.
+   - The PMC-OA-based exposed-vs-unexposed arm goes to A4 only if the MDE is ≤ 5 points of balanced accuracy (≤ 0.05 Dice for segmentation) [I: a judgment, roughly the size of the gaps that decide FM-vs-CNN rankings].
+   - Otherwise A4 uses only the documented-exposure arm (MedSAM; Figshare in its development data) and the perturbation probe. The MDE is reported either way.
+2. **2026-12-06, raters (Kareem: "we will see if needed").** Two raters stay the plan. If İbrahim is not available, Kareem labels everything alone. He then re-labels a blinded random 20 % sample (at least 50 pairs) at least one day later. Intra-rater κ replaces inter-rater κ, and single-rater adjudication is stated as a limitation.
+3. **2026-12-06, BRISC facts verified** (table above): licence, version, size and checksum read from the Mendeley API and the downloaded zip. Nickparvar is still pending Kareem's Kaggle download.

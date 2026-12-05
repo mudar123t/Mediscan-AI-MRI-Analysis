@@ -40,3 +40,14 @@ Both pre-specs are written and committed. They are not frozen until Kareem appro
 2. Download Nickparvar from Kaggle into `dataset/external/nickparvar/` (zip as downloaded). Should Claude fetch BRISC from Mendeley in A1, after reading its licence?
 3. Is the provisional "≥ 20 exposed Figshare patients" cut-off for the PMC-based effect study acceptable for now (A4 replaces it with a power calculation)?
 4. İbrahim as the second rater in A3: confirm availability (about 2–4 h).
+
+## Kareem's answers (same day) and close-out
+1. "approved" → both pre-specs are marked APPROVED and frozen.
+2. "you can download, and send me a link if you want me to":
+   - BRISC v3 downloaded: its licence read first (CC BY 4.0, Mendeley API), 260,175,408 bytes, SHA-256 matches; 6,000 classification images (glioma 1,401, meningioma 1,635, pituitary 1,757, no tumour 1,207).
+   - The Mendeley description says "balanced" classes, but the counts are not balanced [V].
+   - Nickparvar needs a Kaggle login → link sent to Kareem.
+3. "do the better for the results" → EXP-017 amendment 1: power-based MDE rule instead of a fixed count of 20 patients.
+4. "we will see if needed" → EXP-017 amendment 2: single-rater fallback.
+
+Next: session A1.
