@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — Session A0: pre-specs for EXP-016 and EXP-017
+- Branch `research/a-fm-exposure`. [EXP-016](experiments/EXP-016-detector-validation.md): validation of a transformation- and panel-aware detector on injected copies (dev/test patient halves, hard-negative patients, baselines B1–B5, go/no-go gate for the scan). [EXP-017](experiments/EXP-017-pmcoa-scan.md): PMC-OA prevalence scan (pinned HF revision, canonical-source attribution, blinded two-rater adjudication, Europe PMC tracing).
+- Embedder: an expert-review agent (Kareem's request) recommended a dev-half bake-off of SSCD, DINOv2 ViT-S/14 and ResNet-50, with SSCD as the favourite. Storage: download if >= 35 GB free, else stream. Queries: Figshare, BDNeuro, BRISC, Nickparvar (Kareem).
+- `pizzi2022sscd` added to references.bib. Session log: sessions/2026-12-06-a0-fm-exposure-prespec.md. Awaiting Kareem's approval (STOP).
+
 ## 2026-12-06 — Plan A/B approved (ADR-0012); thesis writing deferred
 - Kareem approved plan-A-B.md. The thesis corrections are logged in thesis-plan §10 and applied only in the final write-up. The next session is A0. Branch `docs/thesis-v0.4` pushed on Kareem's go.
 
