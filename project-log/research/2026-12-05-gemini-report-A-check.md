@@ -34,3 +34,8 @@ Report: [novelty_audit_report_for_proposal_a.md](novelty_audit_report_for_propos
 - **Consequences:**
   - (1) Figshare is openly inside MedSAM's training data. For A, MedSAM is a *documented* exposed model, which is usable as a positive control or as the exposed arm of the effect study [I].
   - (2) Our own EXP-011 used MedSAM on Figshare test slices. A note has been added to EXP-011, and the thesis should mention it.
+- **Xu, Wu & Ryu, full text** (arXiv 2606.10066v2, 28 pp, read 2026-12-05; local copy `docs/Xu2026_2606.10066.pdf`):
+  - 0 mentions of "brain", "tumor", "Figshare", "flip", "rotat", "compound" or "subfigure" [V]. "MRI" appears only as a SLAKE-En modality subgroup (Table 6).
+  - Matching is image-level near-neighbour search (SigLIP) without transformations or panel handling, adjudicated by eye.
+  - Code: https://github.com/brucechanglongxu/medvlm-contamination-audit.
+  - Conclusion: it does not cover A's benchmarks or A's transformation- and panel-aware matching. Its released pipeline and PMC-OA-beta IDs could be reused or compared against [I].
