@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-05 — Open brainstorm (option c) received
+- Agent report: [ideas/2026-12-05-open-brainstorm.md](ideas/2026-12-05-open-brainstorm.md). It has 27 ideas and 5 proposals. The ranking is A upstream leakage into foundation-model pretraining corpora, B clustered/segmentation-aware conformal referral, C a provenance-certified clinical cohort, D a cross-modality mirror test, and E where vs what.
+- Side finding, verified by opening the README: the Farhan et al. 2026 repository (manuscript submitted, not peer-reviewed) overlaps crop32 (an ROI with a context margin), the shortcut analysis and the BDNeuro duplicates. It does not mention mirrored copies. The thesis should cite it; this is pending Kareem's decision.
+- No decision has been taken; Kareem chooses.
+
 ## 2026-12-05 — EXP-015 (flip-blind duplicate screens) and thesis v0.5
 - **EXP-015** (pre-spec `20d0958`): the published two-stage screen (pHash ≤ 6, then NCC ≥ 0.95) finds 97.6 % of the direct BDNeuro→Figshare copies but **0 of the 2,296 mirrored copies** (95 % CI 0–0.2 %). Made flip-aware, it finds 100 %, with no false alarms on the 733 clean images.
 - **Thesis v0.5** (local, `docs/thesis/versions/Mediscan_AI_Thesis_v0.5.docx`):
