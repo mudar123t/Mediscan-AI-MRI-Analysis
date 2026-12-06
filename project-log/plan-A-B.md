@@ -161,7 +161,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
   - compute patient-bootstrap CIs.
 - **Time:** minutes to about 1 h on CPU [I].
 - **Outputs:** EXP-020 results and figures.
-- **STOP:** review. Optional: new shift types (motion, bias field) as EXP-021, about 1–2 h of GPU, announced first.
+- **STOP:** review. Optional: new shift types (motion, bias field) as EXP-021, about 1–2 h of GPU, announced first. **B2 done 2026-12-06 (EXP-020); EXP-021 skipped (ADR-0013).**
 
 ### B3: thesis integration
 - Update §5 (referral), the Ch. 6 discussion and the Ch. 7 limitations. Build a new thesis version, together with or after A6.

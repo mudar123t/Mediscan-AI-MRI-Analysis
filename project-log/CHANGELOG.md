@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — ADR-0013: decisions after EXP-020/022
+- Keep averaging as the delivered system (choosing on the external set would bias it); report the crop's external advantage (0.756 vs 0.721) as a finding.
+- Recommend M1 class-conditional conformal at α 0.05 (data-based, not certified); M4's gain is mostly extra conservatism.
+- EXP-021 skipped; Track B continues only with B3.
+
 ## 2026-12-06 — EXP-022 (two CPU checks), B1 + B2 (EXP-020)
 - EXP-022 (pre-spec `3e5bbbb`, results `5e0481b`): external on the 374 truly clean BDNeuro images average 0.721 / crop32 0.756 / full 0.607 (replaces 0.841/0.845/0.779); cvind leakage 191 slices, classification Δ ≤ 0.005, non-leaky Dice main (0.795 / 0.519). results-summary and thesis-plan §10 updated.
 - B1: inventory OK; EXP-020 pre-spec approved by Kareem at the gate (`714c28c`). B2: `src/mediscan/conformal.py`, tests, `scripts/eval_exp020.py`; results `8acc42b`: no method meets the rule; M1/M4 close most of the meningioma coverage gap at no referral cost; coverage collapses under shift and externally. 116 tests pass.
