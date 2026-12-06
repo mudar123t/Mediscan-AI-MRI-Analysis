@@ -1,0 +1,37 @@
+# EXP-017: PMC-OA prevalence scan, stage 1 (session A2).
+# Pre-specification: project-log/experiments/EXP-017-pmcoa-scan.md (approved 2026-12-06) + amendment 4 (A2).
+# The detector is frozen from EXP-016 (thresholds_repair.json); nothing here is tuned on the scan.
+seed: 17
+paths:
+  figshare_mat: dataset/dataset/data
+  figshare_meta: data/processed/figshare_256/metadata.csv
+  bdneuro_zip: dataset/external/bdneuro_v7/Brain_Tumor_MRI_Dataset_Final.zip
+  bdneuro_meta: data/processed/bdneuro_256/metadata.csv
+  nickparvar_dir: dataset/external/nickparvar          # Training/ and Testing/ class folders, as downloaded
+  brisc_zip: dataset/external/brisc2025_v3/brisc2025.zip
+  brisc_prefix: brisc2025/classification_task/         # the 6,000 classification images
+  exp016_work: outputs/exp016                          # db.csv, SSCD + DINOv2 whitening samples
+  exp016_thresholds: project-log/experiments/EXP-016-detector-validation/thresholds_repair.json
+  pmcoa_zip: dataset/external/pmc_oa/images.zip
+  work: outputs/exp017                                 # git-ignored: embeddings, chunk files, candidates
+  weights: outputs/models
+  results: project-log/experiments/EXP-017-pmcoa-scan
+pmcoa:
+  revision: 1d2296e9c022a24e82a47e524d53f0915b98c926
+  zip_sha256: 2cc531483259e4738824a1db424d06d960e967a60dbb3a349c7211baf1515543
+  n_entries: 1848719
+attribution:              # query-vs-query copy audit (EXP-016 amendment-2 G1 rule)
+  embedder: sscd
+  top_k: 10
+  strong: [50, 0.97]      # inliers, NCC
+  none: [8, 0.80]
+  min_overlap: 0.40
+  workers: 8
+scan:
+  chunk: 10000            # zip entries per chunk (resumable unit)
+  tau_rec_offset: 0.05    # record images with max cosine >= tau1 - 0.05 (sensitivity)
+  top_db: 5               # rule (i)
+  top_corpus_per_db: 10   # rule (ii), running per-DB heaps
+  batch: 64
+  decode_threads: 8
+  score_chunk: 1024       # units per GPU matmul block
