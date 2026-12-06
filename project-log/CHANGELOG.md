@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A2 started: EXP-017 amendment 4, audit and scan code (commit 4043e6d)
+- EXP-017 amendment 4 committed before any audit or scan result: frozen repaired EXP-016 detector (DINOv2, τ1 0.5615, τ_rec 0.5115, gutter-only V-split); query DB = all Figshare + 374 truly clean BDNeuro + Nickparvar/BRISC images that are not copies of an earlier set (G1 rule: strong → attributed, borderline → excluded and reviewed in A3, none → kept); A3 adds 20 random strong pairs per set to the review.
+- C: had 101 GB free → `images.zip` downloaded (not streamed); `pmc_oa.jsonl` downloaded, SHA-256 OK. Nickparvar download holds 7,200 JPEGs [V] (not 7,023).
+- New: `src/mediscan/dedup/querysets.py`, `scripts/audit_exp017_querysets.py`, `scripts/run_exp017_scan.py` (steps db/index/scan/merge, resumable 10k chunks), `scripts/run_exp017_scan.sh` (auto-retry, pipefail), `configs/exp017_scan.yaml`, `tests/test_exp017.py` (5 tests pass).
+
 ## 2026-12-06 — Decisions for A2 (Kareem)
 - A2 next (before B1), and the long run is approved in advance. The three A1 questions were delegated ("do what is better"): use the repaired detector; copy-audit BRISC and Nickparvar automatically before the scan (borderline cases excluded and reviewed in A3); the two thesis-number checks after A2. plan-A-B.md order updated.
 
