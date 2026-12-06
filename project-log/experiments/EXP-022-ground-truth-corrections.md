@@ -24,3 +24,43 @@
 
 ## Outputs
 `EXP-022-ground-truth-corrections/results_c1.json`, `results_c2.json`; script `scripts/eval_exp022.py`.
+
+## Results (run 2026-12-06 after the pre-spec commit `3e5bbbb`; script `scripts/eval_exp022.py`; log `runs/eval_exp022.log`)
+Files: [results_c1.json](EXP-022-ground-truth-corrections/results_c1.json), [results_c2.json](EXP-022-ground-truth-corrections/results_c2.json).
+
+### C1: external test on the truly clean BDNeuro images
+Check passed: R733 reproduces EXP-014 exactly (difference 0.000 for all four policies).
+
+| Set (n) | full | crop32 | router | **average** | average − crop32 (fold mean) |
+|---|---|---|---|---|---|
+| R733 (old, 733) | 0.779 | 0.845 | 0.821 | 0.841 | −0.004 |
+| **R374 (truly clean, 374)** | **0.607** | **0.756** | 0.692 | **0.721** | **−0.034** |
+| R359 (the Figshare copies, 359) | 0.933 | 0.919 | 0.927 | 0.945 | +0.026 |
+
+Balanced accuracy, fold mean of the 5 fold models. AURC on R374: crop32 0.136, average 0.140, router 0.192, full 0.258.
+- Per fold on R374 (image bootstrap, 95 % CI): crop32 0.72–0.78; average 0.67–0.76; full 0.48–0.66. Average − crop32: fold 0 −0.052 [−0.084, −0.023], fold 4 −0.099 [−0.139, −0.059]; folds 1–3 not significant (−0.025 to +0.002).
+- Average policy, recall on R374 (fold mean): meningioma 0.695, glioma 0.579, pituitary 0.890. Classes: 164 meningioma, 103 glioma, 107 pituitary.
+- The 359 copies scored 0.92–0.95 under every policy, so they inflated the old external result by about 9 points (crop32) to 12 points (average).
+- Provenance of the 374 (EXP-017 part 1, automatic): 338 copies of Nickparvar/BRISC images that are not Figshare, 31 borderline, **5 fully new** (4 pituitary, 1 glioma); no metric on 5 images.
+
+**Reading.**
+1. The honest external number for our system is **0.72 (average) / 0.76 (crop32)**, not 0.84. The drop from in-distribution (0.949) to external is about 23 points for the average policy.
+2. On truly new images, **the crop beats the average** (−0.034 fold mean, significant in 2 of 5 folds), and the full-image model is weak (0.61). On the copies the order was the reverse. This **questions ADR-0011** ("the final system averages"), which was based partly on the 733 external set. Not decided here: Kareem decides (open question).
+
+### C2: cvind fold leakage
+- **191 test slices are leaky** (their subject also appears in that fold model's training or validation split). Counting the "unsure" pair as one subject changes nothing (191; both IDs are in the same fold).
+- Pooled 5-fold OOF, all slices vs non-leaky slices (cluster bootstrap over subject groups):
+
+| Metric | All | Non-leaky | All − non-leaky |
+|---|---|---|---|
+| EXP-002c Dice | 0.786 | 0.795 | −0.009 [−0.020, −0.001] |
+| EXP-002a Dice (fair baseline) | 0.508 | 0.519 | **−0.011** [−0.026, −0.000] |
+| SimpleCNN bal. acc | 0.733 | 0.729 | +0.005 [−0.000, +0.012] |
+| ResNet-18 full | 0.928 | 0.927 | +0.002 |
+| crop32 GT masks | 0.954 | 0.954 | +0.001 |
+| crop32 predicted masks | 0.941 | 0.940 | +0.001 |
+| average | 0.949 | 0.948 | +0.000 |
+
+**Reading.** The leakage did not inflate the results. For classification, the changes are ≤ 0.005. For segmentation, the leaky slices are harder than average, so removing them *raises* Dice by about 0.01.
+- Decision rule (pre-specified): one |difference| (EXP-002a Dice, 0.0107) is just above 0.01. So the non-leaky Dice is reported as the main number for segmentation (EXP-002c 0.795, EXP-002a 0.519), with the all-slice numbers next to it.
+- All classification numbers stand, with a footnote giving the leakage count.
