@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A4: EXP-018 draft pre-spec (no runs)
+- New `experiments/EXP-018-medsam-exposure-effect.md` (DRAFT, awaiting approval): MedSAM vs SAM ViT-B; E1 image exposure (BRISC Figshare copies vs 241 non-Figshare BRISC meningioma), E2 annotation exposure (Figshare vs BRISC re-annotation, gate G0), P flip probe; Holm over three DiDs; A5 ≈ 1.5–2.5 h GPU [I].
+- Verified: MedSAM Suppl. Table 2 lists Figshare, not Nickparvar/SARTAJ/Br35H/BRISC; MedSAM Methods: case-level 80/10/10, no augmentation; SAM ViT-B Apache-2.0, not gated; BDNeuro has no masks.
+- Session log `sessions/2026-12-06-a4-effect-prespec.md`; HANDOFF updated.
+
 ## 2026-12-06 — A3 closed: κ, exploratory variant, direction of copying
 - Intra-rater κ 0.959 (106 items; re-label same evening, logged as a deviation from amendment 2).
 - Amendment 6 (`a37da1d`, exploratory affine stage-2 variant): gate failed on labelled pairs (1/6 misses) → not run; miss estimate stands.
