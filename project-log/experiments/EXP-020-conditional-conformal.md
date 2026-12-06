@@ -1,6 +1,6 @@
 # EXP-020: Does conformal referral keep its promised coverage for each class, each mask-quality level and each patient? (proposal B)
 
-**Status:** PRE-SPECIFICATION (session B1, 2026-12-06), **waiting for Kareem's approval** (B1 STOP gate). Nothing below has been computed; only the input inventory was run (counts).
+**Status:** PRE-SPECIFICATION (session B1, 2026-12-06), **APPROVED by Kareem 2026-12-06 ("Approve, run B2")** and frozen by the commit that records this line. Nothing below has been computed; only the input inventory was run (counts).
 **Branch:** `research/b-conditional-conformal` (from `research/a-fm-exposure` at `5e0481b`, so it includes EXP-022). **Seed:** 20. CPU only, from stored outputs; no model is retrained.
 
 ## Background and question
