@@ -192,3 +192,26 @@ Exploratory follow-ups (not pre-specified):
 - The 2 dev background flags look like real PMC-OA copies by eye [I]: `dev_000` is a figure captioned "Predictions: {glioma_tumor: 50}" showing Figshare patient 100820's slice; `dev_001` is a coronal pituitary slice matching a BDNeuro image.
 
 **Status: gate FAILED as pre-specified. STOP. The one allowed repair round has NOT been started**, because the main cause is a ground-truth flaw, not a detector weakness, and fixing it changes the protocol (Kareem decides).
+
+### Amendment 2 (2026-12-06, after the test run, before any repair work): ground-truth audits and the one repair round
+**Decided by Kareem** (answers to the A1 STOP): option A, with a human review of the ground truth (C); check BDNeuro before the repair; check all Figshare IDs precisely; "do the better" for panels. Reason: the diagnosis above shows that the HN trap counted real copies as false matches.
+
+1. **Audit G1: the "clean" BDNeuro images vs all 3,064 Figshare slices.**
+   - Each BDNeuro image is compared with its 10 nearest Figshare slices (SSCD, whitened, 8 orientations).
+   - Each pair is SIFT-verified twice: with the similarity model of the detector, and with a full affine model, so stretched copies are caught.
+   - Classes: *strong* (≥ 50 inliers, NCC ≥ 0.97, overlap ≥ 0.4), *none* (< 8 inliers or NCC < 0.80), *borderline* (the rest).
+   - Kareem reviews every borderline pair, 20 random strong pairs and 20 random none pairs (nearest neighbour).
+   - **A BDNeuro image is a "Figshare copy"** if it is strong (and the strong sample review finds no error) or if it is labelled a copy in the review. Figshare copies are removed from the DB. BDNeuro positives whose source was removed are dropped, and the number dropped is reported.
+2. **Audit G2: Figshare patient IDs.**
+   - Each Figshare slice is compared with its 10 nearest slices of other PIDs (same method).
+   - Every PID pair with at least one pair at ≥ 12 inliers and NCC ≥ 0.85, plus every `MR…` base group, is rendered (best 3 slice pairs) for Kareem.
+   - Kareem labels each PID pair "same subject / different / unsure".
+   - **"Same subject" PIDs are merged into one subject group.** The group is used for the HN outcome and for identity (a match within a group counts as same patient). "Unsure" is reported as a bound.
+3. **Corrected HN outcome.** A verified HN image is a false match only if its best verified DB match is a Figshare slice of another subject group or a BDNeuro image not removed by G1. It is reported for the original frozen detector and for the repaired one.
+4. **The one repair round (dev only), unchanged in kind from the pre-spec:**
+   - re-select (m, ν) with the same rule under the corrected ground truth;
+   - V-split is replaced by a cheaper **gutter-only** V-split (no 2 × 2 grid), under the same adoption rule;
+   - the embedder (DINOv2) and the τ1 rule are unchanged;
+   - then **one** re-test on the test half.
+   - Both the original and the repaired results are reported. If the gate still fails: STOP, no scan.
+5. Background flags `dev_000` and `dev_001` are labelled by Claude at Kareem's request (dev only; not part of the gate). The paper's labels come from the blinded adjudication in EXP-017/A3.
