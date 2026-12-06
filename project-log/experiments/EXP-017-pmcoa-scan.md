@@ -115,6 +115,12 @@ Which share of the images (and, for Figshare, of the patients) of four public 2D
    - **Tracing:** Europe PMC REST API (`/search?query=PMCID:PMC…&resultType=lite`), metadata only (year, journal, title), for each article with a confirmed copy (provisionally: with a verified image). Caption keywords as in the pre-spec, case-insensitive, plus "Kaggle" variants ("kaggle.com") and "Nickparvar".
    - **Transform breakdown** (descriptive, from the best pair): *whole-image* (rule a passes) vs *local only* (rule b only); flipped or not; the dihedral orientation of rule (a); scale of the SIFT fit; overlap < 0.9 (crop) ; corpus image matched through a gutter region in stage 1 (panel).
 
+6. **2026-12-06 23:15, session A3, EXPLORATORY (post hoc, after the review; not part of the frozen primary analysis). Kareem: "if it is better and cheap go for it".** Written and committed before the variant is run on any pair.
+   - **Variant b′:** rule (b) with an **affine** SIFT fit (`local_verify(affine=True)`, as in the G1 audit) instead of a similarity fit, **NCC ≥ 0.75**, inliers ≥ 20, overlap ≥ 0.40. Motivation: two of the six labelled stage-2 misses look stretched along one axis, one intensity-edited [I].
+   - **Gate on labelled pairs only (cheap):** run b′ on the shown pair of the 300 labelled failed candidates, the 46 verified pairs and the 35 decoys. Go on only if b′ passes ≥ 3 of the 6 labelled misses, ≤ 3 of the 294 labelled *different* failed pairs and 0 of the 35 decoys.
+   - **If the gate passes:** run b′ on the top-3 stage-2 pairs (by stage-1 cosine) of every failed candidate image (14,287 images; about 40 min CPU [I]). New hits (images that pass b′ and are not in the 300-sample) go to a second blinded review (all if ≤ 300, else a random 300), with 10 % decoys. Reported as an exploratory upper-side estimate beside the frozen counts; the primary RQ1 numbers stay the frozen, reviewed ones.
+   - If the gate fails, the miss estimate (≈ 286 [131, 613]) is reported as is.
+
 ## Results, part 1: query-set attribution audit (session A2, 2026-12-06; code `4043e6d`)
 Files: [attribution.csv](EXP-017-pmcoa-scan/attribution.csv), [attribution_summary.json](EXP-017-pmcoa-scan/attribution_summary.json), [query_db.csv](EXP-017-pmcoa-scan/query_db.csv). Runtime 34 min (SSCD embedding 18 min; 19,948 verification tasks, 110,652 SIFT fits, 15 min on 8 CPU workers). Automatic classes only; no human review yet (A3 reviews all 88 excluded images plus 20 random strong pairs per set).
 
