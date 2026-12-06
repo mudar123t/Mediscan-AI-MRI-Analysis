@@ -20,3 +20,10 @@
 
 ## Outcome
 First half of A3 done; **STOP: waiting for human labels** and Kareem's decisions (see HANDOFF open questions). Details: [EXP-017](../experiments/EXP-017-pmcoa-scan.md) part 3.
+
+## Second half (same day, after Kareem's labels)
+- Kareem labelled all 529 items alone (İbrahim not involved) → single-rater fallback; answered: merge = recommended "strong", stricter decoys yes, A4 "decide according to what changed" → ADR-0014.
+- CSV bug: labels with a comma were not quoted; re-read by first comma (529/529), page fixed.
+- Reviewed counting (`--step count --final`): 44/46 verified confirmed; Figshare unchanged (20 slices, 18 patients); 20 articles; stage-2 miss 6/300 → ≈ 286 [131, 613] missed copies, mostly tumour-free images (two look stretched [I]).
+- A3 → A4: MDE 0.209 ≫ 0.05 and cannot reach 0.05 even with all 233 patients exposed → documented-exposure arm (MedSAM) + perturbation probe.
+- Intra-rater re-label sheet built (`outputs/exp017/relabel/review.html`, 106 items, new IDs, own storage key); to be done ≥ 1 day later.

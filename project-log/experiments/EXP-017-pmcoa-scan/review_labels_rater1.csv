@@ -1,0 +1,530 @@
+item,label
+R0001,same image (possibly edited)
+R0002,same image (possibly edited)
+R0003,different
+R0004,different
+R0005,different
+R0006,different
+R0007,different
+R0008,same image (possibly edited)
+R0009,different
+R0010,same image (possibly edited)
+R0011,different
+R0012,different
+R0013,same image (possibly edited)
+R0014,different
+R0015,same image (possibly edited)
+R0016,same image (possibly edited)
+R0017,different
+R0018,different
+R0019,different
+R0020,different
+R0021,different
+R0022,different
+R0023,different
+R0024,different
+R0025,same image (possibly edited)
+R0026,same image (possibly edited)
+R0027,same image (possibly edited)
+R0028,different
+R0029,same image (possibly edited)
+R0030,different
+R0031,different
+R0032,same image (possibly edited)
+R0033,different
+R0034,different
+R0035,same image (possibly edited)
+R0036,different
+R0037,same image (possibly edited)
+R0038,different
+R0039,same image (possibly edited)
+R0040,same image (possibly edited)
+R0041,different
+R0042,same image (possibly edited)
+R0043,different
+R0044,different
+R0045,different
+R0046,same image (possibly edited)
+R0047,different
+R0048,different
+R0049,same image (possibly edited)
+R0050,different
+R0051,different
+R0052,same image (possibly edited)
+R0053,different
+R0054,different
+R0055,same image (possibly edited)
+R0056,same image (possibly edited)
+R0057,different
+R0058,different
+R0059,different
+R0060,different
+R0061,same image (possibly edited)
+R0062,different
+R0063,same image (possibly edited)
+R0064,same image (possibly edited)
+R0065,same image (possibly edited)
+R0066,different
+R0067,different
+R0068,different
+R0069,different
+R0070,same image (possibly edited)
+R0071,same image (possibly edited)
+R0072,different
+R0073,different
+R0074,same image (possibly edited)
+R0075,different
+R0076,same image (possibly edited)
+R0077,different
+R0078,same image (possibly edited)
+R0079,different
+R0080,same image (possibly edited)
+R0081,same image (possibly edited)
+R0082,same image (possibly edited)
+R0083,different
+R0084,different
+R0085,different
+R0086,different
+R0087,different
+R0088,different
+R0089,different
+R0090,different
+R0091,same image (possibly edited)
+R0092,same image (possibly edited)
+R0093,different
+R0094,different
+R0095,different
+R0096,different
+R0097,different
+R0098,different
+R0099,same image (possibly edited)
+R0100,same image (possibly edited)
+R0101,same image (possibly edited)
+R0102,same image (possibly edited)
+R0103,same image (possibly edited)
+R0104,same image (possibly edited)
+R0105,same image (possibly edited)
+R0106,different
+R0107,different
+R0108,different
+R0109,different
+R0110,different
+R0111,different
+R0112,same image (possibly edited)
+R0113,different
+R0114,same image (possibly edited)
+R0115,different
+R0116,same image (possibly edited)
+R0117,same image (possibly edited)
+R0118,different
+R0119,different
+R0120,different
+R0121,different
+R0122,different
+R0123,same image (possibly edited)
+R0124,same image (possibly edited)
+R0125,different
+R0126,different
+R0127,same image (possibly edited)
+R0128,different
+R0129,different
+R0130,same image (possibly edited)
+R0131,same image (possibly edited)
+R0132,different
+R0133,same image (possibly edited)
+R0134,different
+R0135,different
+R0136,different
+R0137,different
+R0138,different
+R0139,different
+R0140,different
+R0141,same image (possibly edited)
+R0142,different
+R0143,same image (possibly edited)
+R0144,different
+R0145,different
+R0146,same image (possibly edited)
+R0147,different
+R0148,same image (possibly edited)
+R0149,different
+R0150,same image (possibly edited)
+R0151,different
+R0152,different
+R0153,same image (possibly edited)
+R0154,different
+R0155,different
+R0156,different
+R0157,same image (possibly edited)
+R0158,different
+R0159,same image (possibly edited)
+R0160,different
+R0161,different
+R0162,different
+R0163,different
+R0164,same image (possibly edited)
+R0165,different
+R0166,different
+R0167,different
+R0168,different
+R0169,different
+R0170,different
+R0171,same image (possibly edited)
+R0172,same image (possibly edited)
+R0173,same image (possibly edited)
+R0174,same image (possibly edited)
+R0175,different
+R0176,different
+R0177,same image (possibly edited)
+R0178,same image (possibly edited)
+R0179,different
+R0180,different
+R0181,different
+R0182,different
+R0183,same image (possibly edited)
+R0184,same image (possibly edited)
+R0185,different
+R0186,"same patient, different slice"
+R0187,same image (possibly edited)
+R0188,same image (possibly edited)
+R0189,same image (possibly edited)
+R0190,same image (possibly edited)
+R0191,different
+R0192,same image (possibly edited)
+R0193,different
+R0194,different
+R0195,different
+R0196,different
+R0197,same image (possibly edited)
+R0198,different
+R0199,different
+R0200,same image (possibly edited)
+R0201,same image (possibly edited)
+R0202,different
+R0203,different
+R0204,different
+R0205,same image (possibly edited)
+R0206,same image (possibly edited)
+R0207,different
+R0208,different
+R0209,different
+R0210,different
+R0211,different
+R0212,different
+R0213,different
+R0214,different
+R0215,same image (possibly edited)
+R0216,different
+R0217,different
+R0218,same image (possibly edited)
+R0219,different
+R0220,different
+R0221,different
+R0222,different
+R0223,different
+R0224,different
+R0225,different
+R0226,same image (possibly edited)
+R0227,same image (possibly edited)
+R0228,different
+R0229,different
+R0230,different
+R0231,different
+R0232,different
+R0233,same image (possibly edited)
+R0234,different
+R0235,"same patient, different slice"
+R0236,different
+R0237,different
+R0238,same image (possibly edited)
+R0239,different
+R0240,different
+R0241,different
+R0242,different
+R0243,same image (possibly edited)
+R0244,different
+R0245,different
+R0246,same image (possibly edited)
+R0247,same image (possibly edited)
+R0248,same image (possibly edited)
+R0249,different
+R0250,different
+R0251,different
+R0252,same image (possibly edited)
+R0253,different
+R0254,same image (possibly edited)
+R0255,different
+R0256,same image (possibly edited)
+R0257,different
+R0258,different
+R0259,same image (possibly edited)
+R0260,same image (possibly edited)
+R0261,different
+R0262,different
+R0263,different
+R0264,same image (possibly edited)
+R0265,same image (possibly edited)
+R0266,same image (possibly edited)
+R0267,same image (possibly edited)
+R0268,different
+R0269,same image (possibly edited)
+R0270,same image (possibly edited)
+R0271,same image (possibly edited)
+R0272,different
+R0273,different
+R0274,same image (possibly edited)
+R0275,same image (possibly edited)
+R0276,different
+R0277,different
+R0278,same image (possibly edited)
+R0279,different
+R0280,different
+R0281,different
+R0282,different
+R0283,different
+R0284,different
+R0285,same image (possibly edited)
+R0286,different
+R0287,different
+R0288,same image (possibly edited)
+R0289,different
+R0290,different
+R0291,same image (possibly edited)
+R0292,same image (possibly edited)
+R0293,different
+R0294,same image (possibly edited)
+R0295,different
+R0296,different
+R0297,different
+R0298,different
+R0299,same image (possibly edited)
+R0300,different
+R0301,different
+R0302,same image (possibly edited)
+R0303,different
+R0304,different
+R0305,same image (possibly edited)
+R0306,different
+R0307,different
+R0308,same image (possibly edited)
+R0309,different
+R0310,different
+R0311,different
+R0312,same image (possibly edited)
+R0313,different
+R0314,same image (possibly edited)
+R0315,different
+R0316,different
+R0317,same image (possibly edited)
+R0318,different
+R0319,different
+R0320,different
+R0321,different
+R0322,different
+R0323,same image (possibly edited)
+R0324,different
+R0325,different
+R0326,different
+R0327,same image (possibly edited)
+R0328,different
+R0329,different
+R0330,same image (possibly edited)
+R0331,different
+R0332,different
+R0333,same image (possibly edited)
+R0334,different
+R0335,different
+R0336,same image (possibly edited)
+R0337,same image (possibly edited)
+R0338,different
+R0339,different
+R0340,same image (possibly edited)
+R0341,different
+R0342,same image (possibly edited)
+R0343,different
+R0344,different
+R0345,different
+R0346,same image (possibly edited)
+R0347,same image (possibly edited)
+R0348,same image (possibly edited)
+R0349,different
+R0350,same image (possibly edited)
+R0351,same image (possibly edited)
+R0352,different
+R0353,different
+R0354,same image (possibly edited)
+R0355,different
+R0356,different
+R0357,different
+R0358,different
+R0359,same image (possibly edited)
+R0360,same image (possibly edited)
+R0361,same image (possibly edited)
+R0362,different
+R0363,same image (possibly edited)
+R0364,different
+R0365,same image (possibly edited)
+R0366,different
+R0367,different
+R0368,same image (possibly edited)
+R0369,different
+R0370,same image (possibly edited)
+R0371,same image (possibly edited)
+R0372,different
+R0373,same image (possibly edited)
+R0374,different
+R0375,same image (possibly edited)
+R0376,same image (possibly edited)
+R0377,same image (possibly edited)
+R0378,different
+R0379,different
+R0380,different
+R0381,same image (possibly edited)
+R0382,same image (possibly edited)
+R0383,same image (possibly edited)
+R0384,same image (possibly edited)
+R0385,different
+R0386,different
+R0387,different
+R0388,same image (possibly edited)
+R0389,different
+R0390,different
+R0391,different
+R0392,same image (possibly edited)
+R0393,different
+R0394,different
+R0395,different
+R0396,different
+R0397,different
+R0398,different
+R0399,different
+R0400,different
+R0401,same image (possibly edited)
+R0402,different
+R0403,same image (possibly edited)
+R0404,different
+R0405,different
+R0406,same image (possibly edited)
+R0407,same image (possibly edited)
+R0408,same image (possibly edited)
+R0409,different
+R0410,same image (possibly edited)
+R0411,different
+R0412,different
+R0413,same image (possibly edited)
+R0414,different
+R0415,different
+R0416,different
+R0417,different
+R0418,different
+R0419,different
+R0420,same image (possibly edited)
+R0421,different
+R0422,different
+R0423,different
+R0424,different
+R0425,different
+R0426,different
+R0427,same image (possibly edited)
+R0428,different
+R0429,different
+R0430,different
+R0431,different
+R0432,different
+R0433,different
+R0434,different
+R0435,different
+R0436,same image (possibly edited)
+R0437,different
+R0438,same image (possibly edited)
+R0439,different
+R0440,different
+R0441,same image (possibly edited)
+R0442,different
+R0443,different
+R0444,different
+R0445,different
+R0446,same image (possibly edited)
+R0447,same image (possibly edited)
+R0448,different
+R0449,same image (possibly edited)
+R0450,same image (possibly edited)
+R0451,different
+R0452,same image (possibly edited)
+R0453,same image (possibly edited)
+R0454,different
+R0455,different
+R0456,different
+R0457,different
+R0458,different
+R0459,different
+R0460,different
+R0461,different
+R0462,different
+R0463,different
+R0464,different
+R0465,different
+R0466,different
+R0467,same image (possibly edited)
+R0468,different
+R0469,same image (possibly edited)
+R0470,different
+R0471,different
+R0472,same image (possibly edited)
+R0473,same image (possibly edited)
+R0474,different
+R0475,same image (possibly edited)
+R0476,different
+R0477,same image (possibly edited)
+R0478,same image (possibly edited)
+R0479,same image (possibly edited)
+R0480,different
+R0481,different
+R0482,different
+R0483,same image (possibly edited)
+R0484,"same patient, different slice"
+R0485,different
+R0486,same image (possibly edited)
+R0487,different
+R0488,same image (possibly edited)
+R0489,same image (possibly edited)
+R0490,different
+R0491,same image (possibly edited)
+R0492,different
+R0493,same image (possibly edited)
+R0494,different
+R0495,different
+R0496,same image (possibly edited)
+R0497,same image (possibly edited)
+R0498,different
+R0499,same image (possibly edited)
+R0500,different
+R0501,different
+R0502,same image (possibly edited)
+R0503,different
+R0504,same image (possibly edited)
+R0505,same image (possibly edited)
+R0506,different
+R0507,same image (possibly edited)
+R0508,different
+R0509,different
+R0510,same image (possibly edited)
+R0511,different
+R0512,different
+R0513,different
+R0514,different
+R0515,different
+R0516,different
+R0517,different
+R0518,same image (possibly edited)
+R0519,same image (possibly edited)
+R0520,different
+R0521,same image (possibly edited)
+R0522,different
+R0523,same image (possibly edited)
+R0524,different
+R0525,different
+R0526,different
+R0527,different
+R0528,same image (possibly edited)
+R0529,same image (possibly edited)

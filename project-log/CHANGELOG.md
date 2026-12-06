@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A3 review done: EXP-017 part 4, ADR-0014
+- Single-rater review (529 items): 44 confirmed PMC copies / 20 articles; Figshare 20 slices, 18/233 patients; stage-2 PPV 0.957, miss rate 2.0 % (≈ 286 missed copies) → lower bound.
+- ADR-0014: strong within-set merge; stricter decoys; A4 = MedSAM documented-exposure arm + perturbation probe (MDE 0.209 ≫ 0.05).
+- Review page CSV quoting fixed; `relabel` step added (106-item intra-rater sheet, pending ≥ 1 day).
+
 ## 2026-12-06 — A3 first half: provisional EXP-017 results
 - EXP-017 part 3 (provisional): 46 verified PMC images, 21 articles; Figshare 20 slices / 18 patients; MDE 0.21/0.16. counts_provisional.json, matches_provisional.csv; session log 2026-12-06-a3-verify-trace.md.
 - Deviations logged: decoy subjects by MR base; amendment-5 merge flaw (three modes reported, decision pending). STOP for the human review.

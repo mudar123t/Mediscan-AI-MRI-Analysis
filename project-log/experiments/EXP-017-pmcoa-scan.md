@@ -163,3 +163,32 @@ Automatic matches only; **no human label yet**, so every count below is provisio
 - **Caption credit:** 1/46 captions names a dataset ("Kaggle"/"SARTAJ"); none names Figshare or Cheng.
 - **MDE (amendment 1), provisional E = 18 patients:** ResNet-18 full 0.209 (SE 0.074), crop32 0.164 → far above 0.05. Unless the review changes E a lot, the PMC-OA exposed-vs-unexposed arm is **not** powered; A4 would use the documented-exposure arm (MedSAM) and the perturbation probe.
 - **Still to do (A3 second half):** human labels (Kareem, İbrahim or single-rater fallback), κ, adjudication; reviewed counts (`--step count --final`), stage-2 miss rate, attribution corrections.
+
+## Results, part 4: human review (session A3, 2026-12-06; one rater, Kareem; decisions [ADR-0014](../decisions/ADR-0014-a3-review-decisions.md))
+Files: [review_labels_rater1.csv](EXP-017-pmcoa-scan/review_labels_rater1.csv) (529 items, all labelled), [counts_reviewed.json](EXP-017-pmcoa-scan/counts_reviewed.json), [matches_reviewed.csv](EXP-017-pmcoa-scan/matches_reviewed.csv). İbrahim did not label → **single-rater fallback (amendment 2)**; the intra-rater re-label (106 items, `outputs/exp017/relabel/review.html`, ≥ 1 day later) is pending, so κ is not yet available. The review page did not quote labels containing a comma in its CSV; the file was re-read by splitting on the first comma (no label lost; 529/529) and the page is fixed.
+
+| Review part | n | same image | same patient | different |
+|---|---|---|---|---|
+| Verified (stage 2) | 46 | 44 | 1 | 1 |
+| Failed candidates (random 10 %, capped) | 300 | **6** | 0 | 294 |
+| Decoys (different subjects) | 35 | 0 | 1 | 34 |
+| Excluded query images (88) | 88 | 87 | 0 | 1 |
+| Strong attribution pairs | 60 | 58 | 1 | 1 |
+
+- **PPV of stage 2:** 44/46 = 0.957 [0.855, 0.988]. Decoys called the same image: 0/35 (upper bound 9.9 %).
+- **Stage-2 miss rate:** 6/300 = 2.0 % [0.9, 4.3] of the 14,287 failed candidate images → **about 286 [131, 613] copies missed** (estimate; more than the 44 confirmed). 5 of the 6 are tumour-free Nickparvar/BRISC images and 1 is Figshare. By eye [I, Claude, not a rater]: two look like copies **stretched along one axis** (R0446, R0450), which the similarity-SIFT rule cannot align, one is an intensity-edited copy (R0346: 65 inliers, NCC 0.78 < ν); R0392 and R0174 look different to Claude and R0092 is unclear. The confirmed counts are therefore a **clear lower bound**, mainly for the tumour-free images.
+- **Attribution check:** strong pairs confirmed Nickparvar 20/20, BRISC 20/20, BDNeuro 18/20 (0.90 [0.70, 0.97]; one same patient, one different). Excluded images: 87/88 are copies (BDNeuro 30/31, BRISC 27/27, Nickparvar 30/30), so the borderline class was almost always a copy; `bdneuro:train/pituitary/pituitary_train_00146.jpg` is new (not in the DB, so its PMC exposure is unknown). The "336/374 BDNeuro images are Nickparvar copies" finding holds at about 90 % precision (sample of 20).
+- **Confirmed copies (strong merge, ADR-0014):** 44 PMC images in **20 articles** (2012–2022):
+
+| Source (canonical images) | PMC images | Articles | Exposed canonical images |
+|---|---|---|---|
+| Figshare (3,064) | 21 | 8 | **20 = 0.65 % [0.42, 1.01]**; **18/233 patients = 7.7 % [4.9, 11.9]** (glioma 11, meningioma 6, pituitary 3 slices) |
+| Nickparvar (684 after strong merge; 2,178 without) | 22 | 13 | 18 = 2.6 % [1.7, 4.1] (no merge: 19 = 0.87 % [0.56, 1.36]) |
+| BRISC (771) | 0 | 0 | 0 |
+| BDNeuro, new images (4) | 1 | 1 | 1 |
+
+- Recall-corrected Figshare images (EXP-016 core recall): ≈ 20.8–21.0; the stage-2 miss estimate is the larger correction.
+- Transforms (best pair): all 44 via rule (b); 6 flipped; 8 cropped (overlap < 0.9); SIFT scale 0.76–1.51 (10–90 %); none through a gutter region.
+- Caption credit: 1/44 names a dataset ("Kaggle", "SARTAJ"); none names Figshare or Cheng.
+- **MDE (amendment 1), E = 18 confirmed patients:** 0.209 (ResNet-18 full), 0.164 (crop32) ≫ 0.05 → **A3 → A4: documented-exposure arm (MedSAM) + perturbation probe** (ADR-0014). The PMC-OA arm could not reach 0.05 even if all 233 patients were exposed [I, SE ∝ 1/√n_E].
+- **Pending:** intra-rater κ (re-label ≥ 1 day later). Open (Kareem): whether to run an **exploratory, post-hoc** stage-2 variant (affine SIFT, lower ν) on the failed candidates to recover stretched/edited copies, clearly labelled as not pre-specified, with its new hits reviewed by eye; and checking the direction of copying for the 2012–2015 articles.

@@ -322,7 +322,7 @@ def strong_ref(r: dict[str, Any]) -> str:
     return r[f"{r['via']}_ref"]
 
 
-def write_page(out: Path, items: list[str]) -> None:
+def write_page(out: Path, items: list[str], tag: str = "exp017") -> None:
     """Self-contained page: autosaves to localStorage, downloads labels as CSV (rater name in the file)."""
     import html
     parts = ["<!DOCTYPE html><html><head><meta charset='utf-8'><title>EXP-017 review</title><style>"
@@ -350,7 +350,7 @@ def write_page(out: Path, items: list[str]) -> None:
             parts.append(f"<label><input type='radio' name='{it}' value='{html.escape(o)}'> {o}</label>")
         parts.append("</div>")
     parts.append(
-        "<script>const K='exp017_review_labels';let S=JSON.parse(localStorage.getItem(K)||'{}');"
+        "<script>const K='" + tag + "_review_labels';let S=JSON.parse(localStorage.getItem(K)||'{}');"
         "const N=document.querySelectorAll('div.it').length;"
         "function prog(){document.getElementById('prog').textContent=Object.keys(S).length+' / '+N+' labelled'}"
         "document.querySelectorAll('input[type=radio]').forEach(e=>{if(S[e.name]===e.value)e.checked=true;"
@@ -358,11 +358,32 @@ def write_page(out: Path, items: list[str]) -> None:
         "const R=document.getElementById('rater');R.value=localStorage.getItem(K+'_rater')||'';"
         "R.addEventListener('input',()=>localStorage.setItem(K+'_rater',R.value));prog();"
         "function dl(){let r=['item,label'];document.querySelectorAll('div.it').forEach(d=>{let n=d.querySelector"
-        "('h3').textContent;r.push(n+','+(S[n]||''))});let a=document.createElement('a');"
+        "('h3').textContent;r.push(n+',\"'+(S[n]||'')+'\"')});let a=document.createElement('a');"
         "a.href=URL.createObjectURL(new Blob([r.join('\\n')],{type:'text/csv'}));"
-        "a.download='exp017_labels_'+(R.value||'rater').replace(/\\W+/g,'_')+'.csv';a.click()}</script>"
+        "a.download='" + tag + "_labels_'+(R.value||'rater').replace(/\\W+/g,'_')+'.csv';a.click()}</script>"
         "</body></html>")
     (out / "review.html").write_text("".join(parts), encoding="utf-8")
+
+
+def step_relabel(cfg: dict) -> None:
+    """Single-rater fallback (amendment 2): a blinded, re-shuffled 20 % (>= 50) sample with new item IDs."""
+    import shutil
+    P = paths(cfg)
+    rev, out = P["work"] / "review", P["work"] / "relabel"
+    if (out / "review.html").is_file():
+        print("relabel sheet exists", flush=True)
+        return
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    key = pd.read_csv(rev / "review_key.csv")
+    rng = np.random.default_rng(cfg["seed"] + 1)
+    n = max(50, int(np.ceil(0.20 * len(key))))
+    pick = key.iloc[rng.choice(len(key), n, replace=False)].reset_index(drop=True)
+    pick.insert(0, "relabel_item", [f"Q{i + 1:04d}" for i in range(n)])
+    for x in pick.itertuples():
+        shutil.copyfile(rev / "img" / f"{x.item}.png", out / "img" / f"{x.relabel_item}.png")
+    pick.to_csv(out / "relabel_key.csv", index=False)
+    write_page(out, list(pick.relabel_item), tag="exp017_relabel")
+    print(f"relabel sheet: {n} items", flush=True)
 
 
 # ============================================================================ trace
@@ -507,6 +528,47 @@ def mde(meta: pd.DataFrame, exposed_pids: set[str], arm: str, n_boot: int, rng: 
             "obs_diff_cnn": bal(pat[pat.E]) - bal(pat[~pat.E]), "se": se, "mde": 2.8 * se}
 
 
+SAME = "same image (possibly edited)"
+
+
+def reviewed(cfg: dict, vimg: pd.DataFrame, failed: pd.DataFrame, db: pd.DataFrame,
+             labels_csv: str) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Confirmed copies and review statistics from the adjudicated labels (EXP-017 pre-spec + amendment 5)."""
+    from mediscan.dedup import metrics as M
+    P = paths(cfg)
+    key = pd.read_csv(P["work"] / "review" / "review_key.csv")
+    lab = pd.read_csv(labels_csv)
+    m = key.merge(lab, on="item", how="left")
+    if m.label.isna().any() or (m.label == "").any():
+        raise SystemExit(f"{int(m.label.isna().sum())} items unlabelled")
+    m["same"] = m.label == SAME
+    rv: dict[str, Any] = {"labels_by_part": pd.crosstab(m.part, m.label).to_dict("index")}
+    ver = m[m.part.str.startswith("verified")]
+    if (ver.part != "verified_all").any():
+        raise SystemExit("sampled verified review (> 1,000) not implemented: not needed here")
+    rv["ppv_verified"] = M.rate(int(ver.same.sum()), len(ver))
+    fs = m[m.part == "failed_sample"]
+    miss = M.rate(int(fs.same.sum()), len(fs))
+    nf = len(failed)
+    rv["stage2_miss"] = {**miss, "n_failed_candidate_images": nf,
+                         "estimated_missed_copies": [round(miss["rate"] * nf), round(miss["wilson95"][0] * nf),
+                                                     round(miss["wilson95"][1] * nf)],
+                         "missed_items": fs[fs.same][["item", "a", "b"]].to_dict("records")}
+    dc = m[m.part == "decoy"]
+    rv["decoys_called_same_image"] = M.rate(int(dc.same.sum()), len(dc))
+    rv["decoys_called_same_patient"] = int((dc.label == "same patient, different slice").sum())
+    for part in ("attr_strong", "attr_excluded"):
+        x = m[m.part == part].assign(set=lambda d: d.a.str.split(":").str[0])
+        rv[part] = {s: M.rate(int(g.same.sum()), len(g)) for s, g in x.groupby("set")}
+        rv[part + "_not_same"] = x[~x.same][["item", "a", "b", "label"]].to_dict("records")
+    ok = {int(a[4:]) for a in ver[ver.same].a}
+    conf = vimg[vimg.zip_row.isin(ok)]
+    shown = {(int(a[4:]), b) for a, b in zip(ver.a, ver.b)}
+    if any((int(r.zip_row), db.key[int(r.db_id)]) not in shown for r in conf.itertuples()):
+        raise SystemExit("review key does not match the verified best pairs")
+    return conf, rv
+
+
 def step_count(cfg: dict, final_labels: str | None) -> None:
     from mediscan.dedup import metrics as M
     P = paths(cfg)
@@ -524,7 +586,8 @@ def step_count(cfg: dict, final_labels: str | None) -> None:
     if provisional:
         conf = vimg
     else:
-        raise SystemExit("reviewed counting is written after the labels arrive (A3 second half)")
+        conf, rv = reviewed(cfg, vimg, failed, db, final_labels)
+        res["review"] = rv
     conf = conf.assign(set=db.set.to_numpy()[conf.db_id], cls=db.class_name.to_numpy()[conf.db_id],
                        pmcid=conf.name.map(pmcid))
     res["prevalence_by_merge"] = {}
@@ -585,7 +648,7 @@ def step_count(cfg: dict, final_labels: str | None) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", required=True)
-    ap.add_argument("--step", required=True, choices=["dbprep", "verify", "sheet", "trace", "count"])
+    ap.add_argument("--step", required=True, choices=["dbprep", "verify", "sheet", "relabel", "trace", "count"])
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--final", default=None, help="adjudicated review labels (count step); none = provisional")
     a = ap.parse_args()
@@ -597,6 +660,8 @@ def main() -> None:
         step_verify(cfg, a.workers)
     elif a.step == "sheet":
         step_sheet(cfg)
+    elif a.step == "relabel":
+        step_relabel(cfg)
     elif a.step == "trace":
         step_trace(cfg)
     else:
