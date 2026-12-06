@@ -19,3 +19,6 @@
 
 ## Outcome
 **STOP: the EXP-018 draft waits for Kareem's approval** (choice points 1–4 in the pre-spec). No code or run.
+
+## Close
+- Kareem: "approved" → all four recommended options; EXP-018 status set to APPROVED and frozen by the closing commit. Next: A5.

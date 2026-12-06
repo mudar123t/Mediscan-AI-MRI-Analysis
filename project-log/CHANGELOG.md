@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A4 closed: EXP-018 approved and frozen
+- Kareem: "approved" (all four recommended options). Status line and decided choice points recorded in EXP-018; HANDOFF points to A5; plan-A-B A4 marked done. Draft commit `7d1d4e7`.
+
 ## 2026-12-06 — A4: EXP-018 draft pre-spec (no runs)
 - New `experiments/EXP-018-medsam-exposure-effect.md` (DRAFT, awaiting approval): MedSAM vs SAM ViT-B; E1 image exposure (BRISC Figshare copies vs 241 non-Figshare BRISC meningioma), E2 annotation exposure (Figshare vs BRISC re-annotation, gate G0), P flip probe; Holm over three DiDs; A5 ≈ 1.5–2.5 h GPU [I].
 - Verified: MedSAM Suppl. Table 2 lists Figshare, not Nickparvar/SARTAJ/Br35H/BRISC; MedSAM Methods: case-level 80/10/10, no augmentation; SAM ViT-B Apache-2.0, not gated; BDNeuro has no masks.

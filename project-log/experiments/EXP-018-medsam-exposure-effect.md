@@ -1,6 +1,6 @@
 # EXP-018: Does documented training-data exposure inflate a medical foundation model's scores? (effect study, RQ2)
 
-**Status:** DRAFT PRE-SPECIFICATION (session A4, 2026-12-06), **awaiting Kareem's approval; not frozen.** Choice points are marked **[CHOICE]**; the recommended option is written in. After approval the status line records the approval and the commit freezes it; later changes go in "Amendments", dated, before results are seen. Design basis: [ADR-0014](../decisions/ADR-0014-a3-review-decisions.md) decision 3 (no PMC-OA arm; documented-exposure arm + perturbation probe).
+**Status:** PRE-SPECIFICATION, **APPROVED by Kareem 2026-12-06** ("approved", all four recommended options: arms E1 + E2 + P; unexposed set = BRISC non-Figshare meningioma; control = SAM ViT-B; primary prompt = exact GT box). Drafted in session A4; frozen by the commit that records this line. Later changes go in "Amendments", dated, before results are seen. Design basis: [ADR-0014](../decisions/ADR-0014-a3-review-decisions.md) decision 3, extended in A4 by arm E2.
 **Session that runs it:** A5. **Branch:** `research/a-fm-exposure`. **Seed:** 18.
 
 ## Question
@@ -82,11 +82,11 @@ MedSAM was developed on the Figshare brain-tumour dataset. Does it segment Figsh
 - CPU parts: transform refit for ~2,900 pairs (≈ 10–20 min [I]), G0 overlays, bootstrap.
 - Outputs: `outputs/exp018/` (local), `EXP-018-medsam-exposure-effect/results.json` and figures (tracked).
 
-## Choice points for Kareem
-1. **[CHOICE] Arms:** all three (recommended) / only E1 + P (the ADR-0014 scope; E2 is new in A4) / another subset.
-2. **[CHOICE] Unexposed set:** BRISC non-Figshare meningioma, 241 images (recommended: same files, same annotator, has masks) / the 5 fully new BDNeuro images (no masks → not usable for Dice).
-3. **[CHOICE] Controls:** SAM ViT-B as the unexposed twin (recommended) / our U-Net only (it is itself "domain-exposed" to Figshare, so it cannot separate exposure from domain).
-4. **[CHOICE] Primary prompt:** exact GT box (recommended, MedSAM's protocol) / jittered boxes as primary.
+## Choice points (decided 2026-12-06: Kareem approved the recommended option in each)
+1. **[DECIDED: recommended option] Arms:** all three (recommended) / only E1 + P (the ADR-0014 scope; E2 is new in A4) / another subset.
+2. **[DECIDED: recommended option] Unexposed set:** BRISC non-Figshare meningioma, 241 images (recommended: same files, same annotator, has masks) / the 5 fully new BDNeuro images (no masks → not usable for Dice).
+3. **[DECIDED: recommended option] Controls:** SAM ViT-B as the unexposed twin (recommended) / our U-Net only (it is itself "domain-exposed" to Figshare, so it cannot separate exposure from domain).
+4. **[DECIDED: recommended option] Primary prompt:** exact GT box (recommended, MedSAM's protocol) / jittered boxes as primary.
 
 ## Amendments
 (none yet)

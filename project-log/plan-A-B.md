@@ -104,7 +104,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
   - If there are no or very few matches, A becomes a "clean bill of health" result plus the tool: still publishable, but the effect study shrinks.
   - If there are many, go to A4.
 
-### A4: effect study design (EXP-018 pre-spec, no runs)
+### A4: effect study design (EXP-018 pre-spec, no runs) — DONE 2026-12-06 (EXP-018 approved: MedSAM vs SAM ViT-B, arms E1 image exposure, E2 annotation exposure, P flip probe)
 - **Inputs:** A3 results and MedSAM Supplementary Table 2 (Figshare listed as development data).
 - **Do:** design the exposure → score test. Candidates (Claude proposes, Kareem picks):
   - (i) **PMC-OA-trained models** (for example PMC-CLIP, if its weights are available): zero-shot and linear-probe accuracy on exposed vs unexposed slices, matched by class and patient;
