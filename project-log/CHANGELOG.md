@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — EXP-022 (two CPU checks), B1 + B2 (EXP-020)
+- EXP-022 (pre-spec `3e5bbbb`, results `5e0481b`): external on the 374 truly clean BDNeuro images average 0.721 / crop32 0.756 / full 0.607 (replaces 0.841/0.845/0.779); cvind leakage 191 slices, classification Δ ≤ 0.005, non-leaky Dice main (0.795 / 0.519). results-summary and thesis-plan §10 updated.
+- B1: inventory OK; EXP-020 pre-spec approved by Kareem at the gate (`714c28c`). B2: `src/mediscan/conformal.py`, tests, `scripts/eval_exp020.py`; results `8acc42b`: no method meets the rule; M1/M4 close most of the meningioma coverage gap at no referral cost; coverage collapses under shift and externally. 116 tests pass.
+- `research/a-fm-exposure` fast-forwarded to the B branch head so A3 starts with all logs.
+
 ## 2026-12-06 — A2 follow-up: candidate images extracted; EXP-012 reporting decided
 - All 22,130 PMC-OA images referenced in `candidates.csv.gz` extracted to `outputs/exp017/candidate_images.npz/.csv` (306 MiB, read-back verified), so `images.zip` is no longer needed for A3; **deleted with Kareem's OK** (`pmc_oa.jsonl` kept). A full re-scan or A7 would need the zip again (or HTTP-range streaming).
 - Kareem: "you choose the better" → EXP-012 recompute reports the 374 images (noting 336 are non-Figshare Nickparvar images); the 5 fully new images as a count only.
