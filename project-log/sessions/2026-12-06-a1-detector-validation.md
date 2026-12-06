@@ -42,3 +42,9 @@ Session A1 of [plan-A-B.md](../plan-A-B.md): write the detector (`src/mediscan/d
 3. The finding about BDNeuro's "clean" set affects EXP-012 and the thesis (external result 0.845). Open a separate check (eye-review a sample of the 263) now, or after A2?
 4. Figshare `MR…` suffixes across cvind folds: is it worth checking whether a base is one patient (possible fold leakage in all experiments since EXP-001)?
 5. F8 panels (stress test): V-split works (0.998 on dev) but costs 2.32 > 2.0. Because PMC-OA is already split into sub-figures, leave it as is (recommended), or allow gutter-only splitting as part of the repair?
+
+## Follow-up (same day): Kareem's answers and the ground-truth audits
+- Answers: (1) A, with a review (C) if better; (2) Claude labels the dev flags (both "real copy"); (3) check BDNeuro before the repair; (4) check the Figshare IDs precisely; (5) "do the better" for panels → gutter-only V-split in the repair round.
+- Amendment 2 committed before any repair work (`1dfedaf`); audit and repair scripts committed (`3026984`).
+- Audit results: G1 330 strong / 30 borderline / 373 none of the 733 "clean" BDNeuro images; G2 26 PID pairs to review.
+- **Waiting for Kareem's labels** (review page, 96 items); then the one repair round and the one re-test.

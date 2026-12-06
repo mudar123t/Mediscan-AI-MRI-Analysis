@@ -215,3 +215,9 @@ Exploratory follow-ups (not pre-specified):
    - then **one** re-test on the test half.
    - Both the original and the repaired results are reported. If the gate still fails: STOP, no scan.
 5. Background flags `dev_000` and `dev_001` are labelled by Claude at Kareem's request (dev only; not part of the gate). The paper's labels come from the blinded adjudication in EXP-017/A3.
+
+### Audit results (2026-12-06, automatic; Kareem's review pending)
+Files: [audit_summary.json](EXP-016-detector-validation/audit_summary.json), [audit_g1_bdneuro.csv](EXP-016-detector-validation/audit_g1_bdneuro.csv), [audit_g2_pairs.csv](EXP-016-detector-validation/audit_g2_pairs.csv), [audit_review_sheet.csv](EXP-016-detector-validation/audit_review_sheet.csv). Review page (local): `outputs/exp016/audit/review.html`.
+- **G1:** of the 733 "clean" BDNeuro images, **330 are strong** Figshare matches, 30 borderline and 373 none.
+- **G2:** 287 Figshare slice pairs across different PIDs pass the review rule (≥ 12 inliers, NCC ≥ 0.85). This gives 26 PID pairs to review: 18 from `MR…` base groups and 8 others, including 4 numeric-ID pairs such as 103257 ↔ 103837, with 22 passing slice pairs.
+- Review: 96 items (G1: all 30 borderline + 20 random strong + 20 random none; G2: all 26 pairs), shuffled, with no scores shown.
