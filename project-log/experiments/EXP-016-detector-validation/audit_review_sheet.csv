@@ -1,0 +1,97 @@
+item,audit,bdn_file,fig_row,fig_pid,auto_class,inliers,ncc,label,pid_pair,mr_base_group,n_pairs_pass
+G1_000,G1,test/glioma/glioma_test_00290.jpg,2777.0,MR039473,borderline,54,0.8878,,,,
+G1_001,G1,val/glioma/glioma_val_00321.jpg,2094.0,MR034694,none,17,-1.0,,,,
+G1_002,G1,train/glioma/glioma_train_01055.jpg,2288.0,MR049453B,borderline,85,0.8864,,,,
+G1_003,G1,val/pituitary/pituitary_val_00002.jpg,1493.0,103257,none,5,-0.0015,,,,
+G1_004,G1,val/pituitary/pituitary_val_00075.jpg,447.0,100572,borderline,105,0.9587,,,,
+G1_005,G1,train/glioma/glioma_train_00156.jpg,2231.0,MR033420,borderline,42,0.8844,,,,
+G1_006,G1,val/glioma/glioma_val_00313.jpg,1961.0,MR050135B,none,8,-1.0,,,,
+G1_007,G1,val/meningioma/meningioma_val_00120.jpg,2355.0,MR026175E,none,6,-1.0,,,,
+G1_008,G1,train/meningioma/meningioma_train_00082.jpg,2355.0,MR026175E,none,4,0.2426,,,,
+G1_009,G1,train/meningioma/meningioma_train_00048.jpg,131.0,111532,none,11,-1.0,,,,
+G1_010,G1,train/meningioma/meningioma_train_00212.jpg,217.0,100572,strong,193,0.9943,,,,
+G1_011,G1,test/pituitary/pituitary_test_00135.jpg,928.0,107495,strong,159,0.9917,,,,
+G1_012,G1,train/glioma/glioma_train_00442.jpg,2238.0,MR024780B,borderline,35,0.8868,,,,
+G1_013,G1,train/glioma/glioma_train_01478.jpg,2355.0,MR026175E,borderline,49,0.9905,,,,
+G1_014,G1,test/glioma/glioma_test_00061.jpg,124.0,111077,none,14,-1.0,,,,
+G1_015,G1,train/pituitary/pituitary_train_00836.jpg,2061.0,MR052550,none,5,0.267,,,,
+G1_016,G1,train/glioma/glioma_train_01347.jpg,2210.0,MR040240B,borderline,46,0.9949,,,,
+G1_017,G1,train/glioma/glioma_train_00497.jpg,2230.0,MR033420,borderline,47,0.9929,,,,
+G1_018,G1,train/glioma/glioma_train_00166.jpg,2346.0,MR033389B,borderline,49,0.9964,,,,
+G1_019,G1,train/glioma/glioma_train_00857.jpg,2230.0,MR033420,borderline,36,0.8726,,,,
+G1_020,G1,train/glioma/glioma_train_01059.jpg,2232.0,MR033420,borderline,42,0.8655,,,,
+G1_021,G1,train/pituitary/pituitary_train_00694.jpg,447.0,100572,borderline,148,0.951,,,,
+G1_022,G1,train/meningioma/meningioma_train_00154.jpg,2125.0,MR029209E,none,4,-1.0,,,,
+G1_023,G1,train/glioma/glioma_train_01037.jpg,2976.0,MR052550,borderline,47,0.8453,,,,
+G1_024,G1,train/pituitary/pituitary_train_00251.jpg,1716.0,103837,none,5,0.4392,,,,
+G1_025,G1,train/glioma/glioma_train_01144.jpg,1367.0,104684,none,4,0.1219,,,,
+G1_026,G1,train/meningioma/meningioma_train_00782.jpg,630.0,113554,strong,173,0.995,,,,
+G1_027,G1,val/glioma/glioma_val_00292.jpg,2235.0,MR033420,borderline,45,0.9948,,,,
+G1_028,G1,train/pituitary/pituitary_train_00494.jpg,954.0,108931,strong,236,0.9778,,,,
+G1_029,G1,train/glioma/glioma_train_01373.jpg,2211.0,MR040240B,borderline,32,0.9933,,,,
+G1_030,G1,train/meningioma/meningioma_train_00086.jpg,49.0,104281,none,4,0.2496,,,,
+G1_031,G1,train/glioma/glioma_train_00892.jpg,2351.0,MR026175E,none,39,-1.0,,,,
+G1_032,G1,train/glioma/glioma_train_00626.jpg,2200.0,MR040240,borderline,15,0.881,,,,
+G1_033,G1,train/glioma/glioma_train_00508.jpg,2354.0,MR026175E,borderline,47,0.9907,,,,
+G1_034,G1,train/meningioma/meningioma_train_00809.jpg,103.0,108514,borderline,48,0.993,,,,
+G1_035,G1,train/glioma/glioma_train_01460.jpg,773.0,107747,strong,118,0.9952,,,,
+G1_036,G1,train/pituitary/pituitary_train_00798.jpg,1511.0,103670,strong,241,0.9908,,,,
+G1_037,G1,test/glioma/glioma_test_00210.jpg,2252.0,MR048994B,strong,164,0.9926,,,,
+G1_038,G1,val/glioma/glioma_val_00232.jpg,2236.0,MR024780B,borderline,30,0.8721,,,,
+G1_039,G1,train/pituitary/pituitary_train_00862.jpg,2415.0,MR048294B,none,7,-1.0,,,,
+G1_040,G1,val/glioma/glioma_val_00297.jpg,2979.0,MR052550,borderline,63,0.8427,,,,
+G1_041,G1,train/glioma/glioma_train_01294.jpg,2200.0,MR040240,borderline,42,0.9946,,,,
+G1_042,G1,test/glioma/glioma_test_00229.jpg,2272.0,MR049453,borderline,88,0.8765,,,,
+G1_043,G1,train/glioma/glioma_train_00505.jpg,2203.0,MR040240,borderline,39,0.9961,,,,
+G1_044,G1,train/meningioma/meningioma_train_00583.jpg,417.0,97943,none,6,-1.0,,,,
+G1_045,G1,train/glioma/glioma_train_00933.jpg,2349.0,MR026175E,borderline,47,0.8532,,,,
+G1_046,G1,train/pituitary/pituitary_train_00004.jpg,1596.0,97890,none,7,-1.0,,,,
+G1_047,G1,train/meningioma/meningioma_train_00813.jpg,1140.0,112746,none,5,-1.0,,,,
+G1_048,G1,train/glioma/glioma_train_01166.jpg,2235.0,MR033420,borderline,9,0.8854,,,,
+G1_049,G1,test/glioma/glioma_test_00264.jpg,2978.0,MR052550,borderline,58,0.8279,,,,
+G1_050,G1,train/glioma/glioma_train_01018.jpg,2982.0,MR051644C,borderline,51,0.8358,,,,
+G1_051,G1,train/pituitary/pituitary_train_00736.jpg,1620.0,98992,strong,157,0.9945,,,,
+G1_052,G1,train/meningioma/meningioma_train_00449.jpg,676.0,97943,strong,184,0.9954,,,,
+G1_053,G1,test/meningioma/meningioma_test_00207.jpg,266.0,103925,strong,214,0.993,,,,
+G1_054,G1,test/glioma/glioma_test_00041.jpg,2302.0,MR050135B,strong,138,0.9963,,,,
+G1_055,G1,train/glioma/glioma_train_01291.jpg,2778.0,MR039473,strong,144,0.9911,,,,
+G1_056,G1,train/glioma/glioma_train_01159.jpg,2988.0,MR051644C,borderline,78,0.875,,,,
+G1_057,G1,train/pituitary/pituitary_train_00437.jpg,1645.0,101029,strong,162,0.9923,,,,
+G1_058,G1,test/meningioma/meningioma_test_00057.jpg,631.0,113554,strong,164,0.9928,,,,
+G1_059,G1,train/glioma/glioma_train_01033.jpg,376.0,112552,none,6,0.4257,,,,
+G1_060,G1,train/glioma/glioma_train_01135.jpg,2977.0,MR052550,borderline,52,0.8527,,,,
+G1_061,G1,train/pituitary/pituitary_train_00897.jpg,1637.0,99223,strong,176,0.9919,,,,
+G1_062,G1,train/glioma/glioma_train_00707.jpg,2289.0,MR049453B,strong,166,0.9937,,,,
+G1_063,G1,val/meningioma/meningioma_val_00144.jpg,657.0,114417,strong,150,0.9949,,,,
+G1_064,G1,train/pituitary/pituitary_train_00356.jpg,229.0,101127,none,5,-1.0,,,,
+G1_065,G1,test/pituitary/pituitary_test_00100.jpg,1618.0,98874,none,4,0.1257,,,,
+G1_066,G1,train/glioma/glioma_train_01009.jpg,2800.0,MR029209G,strong,162,0.9957,,,,
+G1_067,G1,train/glioma/glioma_train_00703.jpg,2234.0,MR033420,borderline,27,0.8899,,,,
+G1_068,G1,test/glioma/glioma_test_00130.jpg,2999.0,MR053110B,strong,192,0.9937,,,,
+G1_069,G1,train/pituitary/pituitary_train_00156.jpg,1497.0,103478,strong,220,0.9903,,,,
+G2_000,G2,,,,,42,0.8256,,103257 | 103837,False,22.0
+G2_001,G2,,,,,13,0.8567,,107494 | 108550,False,1.0
+G2_002,G2,,,,,58,0.8998,,111710 | 97793,False,4.0
+G2_003,G2,,,,,25,0.8482,,97607 | 97737,False,5.0
+G2_004,G2,,,,,46,0.7704,,MR024780B | MR024780D,True,10.0
+G2_005,G2,,,,,33,0.6971,,MR024780B | MR024780E,True,2.0
+G2_006,G2,,,,,26,0.6135,,MR024780B | MR024780G,True,0.0
+G2_007,G2,,,,,88,0.8247,,MR024780D | MR024780E,True,12.0
+G2_008,G2,,,,,24,0.7838,,MR024780D | MR024780G,True,0.0
+G2_009,G2,,,,,24,0.7515,,MR024780E | MR024780G,True,0.0
+G2_010,G2,,,,,67,0.9417,,MR026175C | MR026175E,True,22.0
+G2_011,G2,,,,,59,0.8773,,MR029209E | MR029209G,True,57.0
+G2_012,G2,,,,,53,0.7791,,MR029209E | MR029209I,True,29.0
+G2_013,G2,,,,,53,0.9519,,MR029209G | MR029209I,True,30.0
+G2_014,G2,,,,,36,0.8824,,MR037458B | MR037458C,True,8.0
+G2_015,G2,,,,,32,0.86,,MR040240 | MR040240C,False,7.0
+G2_016,G2,,,,,26,0.7178,,MR040240B | MR040240C,True,0.0
+G2_017,G2,,,,,16,0.8562,,MR040240B | MR040240D,True,2.0
+G2_018,G2,,,,,14,0.8371,,MR040240C | MR040240D,True,7.0
+G2_019,G2,,,,,41,0.7179,,MR048294 | MR048294B,False,6.0
+G2_020,G2,,,,,7,0.5307,,MR048294 | MR048297,True,0.0
+G2_021,G2,,,,,37,0.7834,,MR049019C | MR049019G,True,0.0
+G2_022,G2,,,,,50,0.8935,,MR050687 | MR050687C,False,13.0
+G2_023,G2,,,,,77,0.9031,,MR051644 | MR051644C,False,44.0
+G2_024,G2,,,,,24,0.5798,,MR051644B | MR051644C,True,0.0
+G2_025,G2,,,,,35,0.8767,,MR053110B | MR053110E,True,6.0

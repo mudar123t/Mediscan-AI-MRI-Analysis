@@ -89,6 +89,7 @@ class LocalResult:
     overlap: float = 0.0
     flipped: bool = False
     scale: float = 0.0
+    M: np.ndarray | None = None  # 2 x 3 transform from the corpus image into the (oriented) DB frame
 
 
 _MATCHER = None
@@ -113,8 +114,12 @@ def _ncc_masked(a: np.ndarray, b: np.ndarray, mask: np.ndarray) -> float:
 
 
 def local_verify(corpus_gray: np.ndarray, corpus_feats: SiftFeatures, db: DbEntry, ratio: float = 0.75,
-                 reproj: float = 3.0, min_matches: int = 4) -> LocalResult:
-    """Rule (b) evidence for one pair: the better of the stored and the flipped DB image (by inliers)."""
+                 reproj: float = 3.0, min_matches: int = 4, affine: bool = False) -> LocalResult:
+    """Rule (b) evidence for one pair: the better of the stored and the flipped DB image (by inliers).
+
+    ``affine=False`` fits a similarity transform (the detector); ``affine=True`` a full affine transform,
+    which also aligns copies stretched along one axis (used by the EXP-016 ground-truth audits).
+    """
     best = LocalResult()
     if corpus_feats.desc is None or len(corpus_feats.kp) < 2:
         return best
@@ -127,8 +132,8 @@ def local_verify(corpus_gray: np.ndarray, corpus_feats: SiftFeatures, db: DbEntr
             continue
         src = corpus_feats.kp[[m.queryIdx for m in good]]
         dst = f.kp[[m.trainIdx for m in good]]
-        M, inl = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=reproj,
-                                             maxIters=2000, confidence=0.995)
+        fit = cv2.estimateAffine2D if affine else cv2.estimateAffinePartial2D
+        M, inl = fit(src, dst, method=cv2.RANSAC, ransacReprojThreshold=reproj, maxIters=2000, confidence=0.995)
         if M is None or inl is None:
             continue
         n_in = int(inl.sum())
@@ -140,7 +145,7 @@ def local_verify(corpus_gray: np.ndarray, corpus_feats: SiftFeatures, db: DbEntr
                                flags=cv2.INTER_NEAREST)
         valid = cv2.erode(valid, np.ones((5, 5), np.uint8)) > 0
         best = LocalResult(n_in, _ncc_masked(warped, ref, valid), float(valid.mean()), flipped,
-                           float(np.sqrt(abs(np.linalg.det(M[:, :2])))))
+                           float(np.sqrt(abs(np.linalg.det(M[:, :2])))), M)
     return best
 
 

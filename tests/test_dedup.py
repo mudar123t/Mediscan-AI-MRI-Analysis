@@ -194,3 +194,13 @@ def test_wilson_and_mcnemar() -> None:
     assert lo == 0 and 0.007 < hi < 0.0075
     assert M.mcnemar_exact(0, 0) == 1.0
     assert M.mcnemar_exact(10, 0) < 0.01
+
+
+def test_affine_verify_catches_stretched_copy() -> None:
+    src = brain_like(21)
+    db = V.make_db_entry(src)
+    stretched = cv2.resize(src, (256, 180), interpolation=cv2.INTER_AREA)  # squash one axis by 30 %
+    q = V.prepare_corpus(stretched)
+    r = V.local_verify(q, V.sift_features(q), db, affine=True)
+    assert V.local_pass(r, m=12, nu=0.9), r
+    assert r.M is not None and r.M.shape == (2, 3)

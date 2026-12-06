@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A1 follow-up: Kareem's answers; amendment 2; ground-truth audits
+- Kareem chose A with a human review (C), the BDNeuro check before the repair, a precise check of the Figshare IDs, and "do the better" for panels. EXP-016 amendment 2 was committed before any repair work (`1dfedaf`).
+- `verify.local_verify(affine=True)` (stretched copies) now also returns the transform; 26 tests pass. New `scripts/audit_exp016_groundtruth.py` (G1, G2 and an HTML review page) and `scripts/repair_exp016.py` (corrected ground truth, the one repair round, gutter-only V-split); the repair is not run yet.
+- G1 automatic classes for the 733 "clean" BDNeuro images: 330 strong Figshare matches, 30 borderline, 373 none (before Kareem's review). G2 is running.
+- The two dev background flags were labelled "real copy" by Claude at Kareem's request (dev only).
+
 ## 2026-12-06 — Session A1: EXP-016 run; gate FAILED (condition 2), STOP
 - Results: bake-off winner DINOv2 (speed tie-break); test core recall 0.967 [0.960, 0.973]; HN false matches 49/552 (FAIL); 0/10k test background flags; 2.5 h projected scan; all baselines B1–B5 far below the detector (McNemar p < 1e-100).
 - Diagnosis: 43/49 HN matches are real copies that the trap counted as false (hidden Figshare copies in the "clean" BDNeuro set; shared `MR…` IDs). Exploratory: 263/733 "clean" BDNeuro images match Figshare. Repair round not started; protocol decision for Kareem.

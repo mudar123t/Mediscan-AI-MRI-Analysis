@@ -1,0 +1,11 @@
+{
+  "G1": {
+    "none": 373,
+    "strong": 330,
+    "borderline": 30
+  },
+  "G2_slice_pairs_pass": 287,
+  "G2_pid_pairs_review": 26,
+  "G2_mr_pairs": 18,
+  "review_items": 96
+}
