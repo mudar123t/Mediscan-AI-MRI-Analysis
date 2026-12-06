@@ -2,7 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
-## 2026-12-06 — Session A1 (in progress): detector code and EXP-016 runner
+## 2026-12-06 — Session A1: EXP-016 run; gate FAILED (condition 2), STOP
+- Results: bake-off winner DINOv2 (speed tie-break); test core recall 0.967 [0.960, 0.973]; HN false matches 49/552 (FAIL); 0/10k test background flags; 2.5 h projected scan; all baselines B1–B5 far below the detector (McNemar p < 1e-100).
+- Diagnosis: 43/49 HN matches are real copies that the trap counted as false (hidden Figshare copies in the "clean" BDNeuro set; shared `MR…` IDs). Exploratory: 263/733 "clean" BDNeuro images match Figshare. Repair round not started; protocol decision for Kareem.
+
+## 2026-12-06 — Session A1 (part 1): detector code and EXP-016 runner
 - New `src/mediscan/dedup/` (transforms F1–F9, panels, remote PMC-OA zip access, embedders SSCD/DINOv2/ResNet-50 with whitening, cosine search with rules (i)+(ii), SIFT/RANSAC/NCC verification, baselines B1–B5, Wilson and McNemar), `scripts/run_exp016.py`, `configs/exp016_detector.yaml`, `tests/test_dedup.py` (25 tests pass).
 - EXP-016 amendment 1 (implementation notes) committed before any sampling or embedding. Commit `10e5aed`.
 - PMC-OA index cached (1,848,719 entries). DINOv2 weights licence verified as apache-2.0 (HF card). The fetch of 30k PMC-OA entries is running; no results yet.

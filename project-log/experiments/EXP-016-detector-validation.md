@@ -122,3 +122,73 @@ These choices were not fixed by the pre-spec. They are fixed here, before any re
 9. **Models.** ResNet-50 = torchvision `IMAGENET1K_V1`. DINOv2 = timm `vit_small_patch14_dinov2.lvd142m`, CLS token. B5 uses raw (un-whitened) ResNet-50 features, as in Uddin & Ferdouse.
 10. **Speed tie-break and projection.** Throughput is measured on 3,000 raw PMC-OA JPEGs from the whitening sample, including decoding. The download (about 36 min at the measured 10.4 MB/s) runs in parallel and is not added.
 11. **End-to-end recall** = at least one verified pair, as in the pre-spec. The identity breakdown (source / same patient / other) is reported next to it.
+
+## Results (run 2026-12-06, session A1; code `10e5aed` + fetch fix `d5e8afc`; thresholds frozen 12:21:32 before the test half was scored)
+Files: [results.json](EXP-016-detector-validation/results.json), [thresholds.json](EXP-016-detector-validation/thresholds.json), [background_flags.csv](EXP-016-detector-validation/background_flags.csv). Renders (local): `outputs/exp016/flags/`. Corpus per half: 10,000 PMC-OA background (all decodable), 3,600 positives, HN 532 (dev) / 552 (test) from 20 patients each. DB: 3,277 images (2,544 Figshare + 733 BDNeuro).
+
+**Bake-off (dev, rule (i), 1 % budget):**
+
+| Model | Stage-1 core recall | AUROC core vs HN | Throughput (raw PMC-OA, img/s) |
+|---|---|---|---|
+| SSCD | 1.000 (3,067/3,067) | **0.998** | 128 |
+| DINOv2 ViT-S/14 | 0.994 | 0.898 | **203** |
+| ResNet-50 | 0.995 | 0.875 | 181 |
+
+- All three are within 1 recall point, so the pre-specified tie-break (the faster model) chose **DINOv2**.
+- On test (reported once): SSCD 1.000 / AUROC 0.996; DINOv2 0.991 / 0.898; ResNet-50 0.994 / 0.873.
+
+**Tuning (dev).**
+- τ1 = 0.566 (bound by the recall target; rule-(i) background candidate rate 0.18 %).
+- No (m, ν) grid point met the constraints: even the strictest point left 30 HN images verified. The fallback took the highest-recall point, m = 8, ν = 0.80.
+- V-split was **not adopted**: it raised dev F8 recall from 0.07 to 0.998, but cost 2.32 embeddings per background image, above the 2.0 limit.
+
+**Test (frozen detector).**
+- **Core recall 0.967 (2,965/3,067), Wilson [0.960, 0.973].** By family:
+
+| F1 | F2 | F3 (0.9/0.8/0.7) | F4 (192/128) | F5 | F6 | F7 | F9 | F8 (stress) |
+|---|---|---|---|---|---|---|---|---|
+| 1.000 | 1.000 | 0.84 (0.97/0.88/0.66) | 0.91 (1.00/0.82) | 0.988 | 1.000 | 0.993 | 0.908 | 0.080 |
+
+- Stage-1 core recall: 0.976 with rule (i) and 0.976 with the union. Recall with rule (i) alone is 0.966, so rule (ii) does not drive the result (amendment 1, item 2).
+- **HN false-match rate: 49/552 = 8.9 %, Wilson [6.8 %, 11.5 %].**
+- Background verifications: 0/10,000 on test (dev: 2/10,000, labels pending).
+- Identity of verified positives: 97.9 % matched to the source itself, 2.1 % to another DB image.
+- Runtime: stage 1 4.9 s per 1,000 images, so a full scan projects to **2.5 h**; stage 2 10.3 s per 1,000 pairs.
+
+**Baselines (test, core pooled recall; HN false matches; McNemar vs the detector, p < 1e-100 for all):**
+
+| Baseline | Recall | F2 | F3 | HN false matches | Background flags |
+|---|---|---|---|---|---|
+| B1 pHash | 0.614 | 0.03 | 0.02 | 40 | 5 |
+| B2 pHash + NCC | 0.598 | 0.01 | 0.00 | 0 | 0 |
+| B3 B2 flip-aware | 0.728 | 1.00 | 0.00 | 0 | 0 |
+| B4 64² dihedral corr | 0.774 | 1.00 | 0.00 | 0 | 0 |
+| B5 ResNet-50 cos ≥ 0.95 | 0.504 | 0.94 | 0.21 | 71 | 0 |
+
+**Gate:**
+
+| Condition | Result |
+|---|---|
+| 1 Core recall ≥ 0.95, lower bound ≥ 0.90 | PASS |
+| 2 HN false-match upper bound ≤ 1 % | **FAIL** (11.5 %) |
+| 3 ≤ 2 false background flags per 10k | PASS provisionally (0 flags on test) |
+| 4 Scan ≤ 6 h | PASS (2.5 h) |
+
+### Diagnosis of the condition-2 failure (after the run; labels are Claude's by eye [I], not yet Kareem's)
+The HN trap assumes that the DB holds no copy of an HN patient's slices. That assumption is broken in two ways.
+
+The verified test HN images split into three groups:
+
+| Group | Images | What they are |
+|---|---|---|
+| (a) | 21 | Matched a **"clean" BDNeuro DB image** with NCC ≥ 0.97 and 40–230 inliers. By eye (dev examples), these are the same slice, rotated by a small arbitrary angle and/or stretched, so the EXP-012 64² dihedral rule could not catch them. |
+| (b) | 22 | Matched a Figshare image whose PID has the **same `MR…` base and a different final letter** (e.g. `MR049019G` ↔ `MR049019C`). By eye, these are near-identical slices, probably one patient under two IDs. |
+| (c) | **6** | Other Figshare patients: weak matches (8–21 inliers, NCC 0.80–0.85). These are the real false matches. |
+
+Exploratory follow-ups (not pre-specified):
+- SIFT-verifying each of the 733 "clean" BDNeuro images against its 10 nearest Figshare images (SSCD) finds **263 of 733 with ≥ 50 inliers and NCC ≥ 0.97** [I, not checked by eye beyond 4 examples].
+- If confirmed, EXP-012's "733 truly new images" set (crop32 0.845) is itself partly Figshare.
+- Figshare has 9 `MR…` bases with several suffixes, some spread over different cvind folds (e.g. `MR024780B/D/E/G` in folds 0, 0, 3, 0) [V]. Whether a base is one patient is [U].
+- The 2 dev background flags look like real PMC-OA copies by eye [I]: `dev_000` is a figure captioned "Predictions: {glioma_tumor: 50}" showing Figshare patient 100820's slice; `dev_001` is a coronal pituitary slice matching a BDNeuro image.
+
+**Status: gate FAILED as pre-specified. STOP. The one allowed repair round has NOT been started**, because the main cause is a ground-truth flaw, not a detector weakness, and fixing it changes the protocol (Kareem decides).

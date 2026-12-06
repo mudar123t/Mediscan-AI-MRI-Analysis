@@ -1,0 +1,3 @@
+flag_id,half,pmc_name,db_id,db_source,db_pid,score,corr_whole,inliers,ncc,overlap,label
+dev_000,dev,caption_T060_filtered_top4_sep_v0_subfigures/PMC9320360_diagnostics-12-01657-f005_353674.jpg,567,figshare,100820,0.9253,0.1391,51,0.9253,0.932,
+dev_001,dev,caption_T060_filtered_top4_sep_v0_subfigures/PMC5241871_f3_115585.jpg,3244,bdneuro,,0.9856,0.77,446,0.9856,0.905,

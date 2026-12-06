@@ -1,0 +1,15 @@
+{
+  "model": "dinov2_s14",
+  "v_split": false,
+  "tau1": 0.5655367374420166,
+  "m": 8,
+  "nu": 0.8,
+  "corr64_min": 0.96,
+  "lowe_ratio": 0.75,
+  "ransac_reproj_px": 3.0,
+  "min_overlap": 0.4,
+  "top_db": 5,
+  "top_corpus_per_db": 10,
+  "whitening_floor_frac": 0.01,
+  "frozen_at": "2026-12-06 12:21:32"
+}
