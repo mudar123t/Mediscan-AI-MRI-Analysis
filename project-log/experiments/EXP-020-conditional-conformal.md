@@ -55,3 +55,57 @@ For α ∈ {0.10, 0.05}, per base classifier and method:
 - The calibration split per fold is small (about 45 patients), so class × quality cells are thin (M3 exploratory only).
 - R374 has no patient IDs (no patient-level outcome externally), and its provenance is the Kaggle composite (EXP-017).
 - The temperatures come from the same validation data unless the split-half sensitivity is used.
+
+## Implementation note (written before the full run; found by a unit test)
+The older `router.conformal_threshold` takes `np.quantile(level, method="higher")`. That is one order statistic above the textbook ⌈(n+1)(1−α)⌉-th score, so it is slightly more conservative. EXP-020 uses the exact rule for **all** methods, M0 included (`mediscan.conformal.weighted_threshold`, tested). M0 here is therefore "current LAC, exact quantile"; earlier EXP-006/014 numbers are not changed.
+
+## Results (session B2, 2026-12-06; pre-spec approved and frozen in `714c28c`; script `scripts/eval_exp020.py`; log `runs/eval_exp020.log`; 2,000 patient-bootstrap resamples; runtime 7 min)
+File: [results.json](EXP-020-conditional-conformal/results.json) (in distribution, 13 shift conditions, external R374, all per-fold thresholds).
+
+**In distribution, α = 0.10** (pooled OOF, 3,064 slices / 233 patients; worst group = meningioma in every row):
+
+| Base | Method | Marginal cov. | Meningioma (worst) cov. [95 % low] | Mean set size | Referral | Patients < 0.9 |
+|---|---|---|---|---|---|---|
+| average | M0 LAC | 0.885 | 0.780 [0.706] | 0.90 | 0.101 | 0.33 |
+| average | M1 class | 0.890 | 0.869 [0.793] | 0.91 | 0.088 | 0.29 |
+| average | M2 quality | 0.885 | 0.778 [0.705] | 0.90 | 0.099 | 0.34 |
+| average | M4 patient | 0.941 | 0.870 [0.799] | 0.97 | 0.033 | 0.21 |
+| crop32 | M0 LAC | 0.899 | 0.804 [0.730] | 0.92 | 0.077 | 0.29 |
+| crop32 | M1 class | 0.898 | 0.869 [0.799] | 0.93 | 0.066 | 0.29 |
+| crop32 | M4 patient | 0.937 | 0.866 [0.800] | 0.98 | 0.023 | 0.21 |
+
+- Paired differences in worst-class coverage vs M0:
+  - average: M1 +0.089 [+0.015, +0.115], M4 +0.090 [+0.063, +0.120], M2 −0.001 (n.s.);
+  - crop32: M1 +0.065 [+0.003, +0.089], M4 +0.062 [+0.043, +0.084].
+  - Referral does not rise; it falls slightly (M4: −0.07 / −0.05).
+- Mask-quality tertiles are not a problem: M0 coverage is 0.877 / 0.898 / 0.883 from low to high `ens:disagree`. M2 therefore changes nothing.
+- Set sizes below 1 mean that **at α = 0.10 the referrals are mostly empty sets**: the classifier is about 95 % accurate, so a 90 % target lets the method return "no class" for the least confident slices.
+- α = 0.05: M0 meningioma coverage is 0.870 (average) / 0.893 (crop32); M1 gives 0.919 / 0.924; M4 gives 0.919 / 0.929. M3 (exploratory) refers about 35 % of slices.
+- Split-half sensitivity (temperature and thresholds on disjoint patient halves): the same picture. M0 meningioma 0.737 / 0.782; M1 0.867 / 0.863; M4 0.873 / 0.888.
+
+**Decision rule (pre-specified): no method succeeds.** The lower 95 % bound of worst-group coverage is about 0.79–0.80 for M1 and M4, below 0.87. Condition 2 (better than M0) holds for M1 and M4 with both bases. Recommendation per the rule: **none**.
+- Reading [I]: M1 and M4 move the point estimate of meningioma coverage from about 0.78–0.80 to about 0.87. It still stays below 0.90, because slices of one patient are correlated, so neither slice-level class conditioning nor patient weighting restores exchangeability.
+- The CI is wide because only about 45 patients calibrate each fold.
+- This is the "no method succeeds" branch of the pre-spec: per-class guarantees cannot be certified at this calibration size, although class conditioning measurably reduces the meningioma gap at no referral cost.
+
+**Under shift (13 conditions, α = 0.10):** every method loses coverage.
+- Worst condition (blur s3) for average M0: coverage 0.284, referral 0.666. Worst-condition coverage: M0 0.28 / 0.30, M1 0.27 / 0.25, M4 0.50 / 0.48 (average / crop32).
+- Worst-condition worst-class coverage ≤ 0.05 for all methods.
+- Referral rises under shift (mean over conditions 0.28 for M0 average), so the sets fail "safe" by referring more, but coverage of the answered slices is not guaranteed.
+
+**External R374 (α = 0.10, fold mean):** coverage collapses as well.
+
+| Base | Method | Coverage | Meningioma | Glioma | Pituitary | Referral | Acc. answered |
+|---|---|---|---|---|---|---|---|
+| average | M0 | 0.484 | 0.426 | 0.287 | 0.763 | 0.432 | 0.852 |
+| average | M1 | 0.535 | 0.629 | 0.256 | 0.658 | 0.353 | 0.830 |
+| crop32 | M0 | 0.621 | 0.643 | 0.470 | 0.733 | 0.254 | 0.832 |
+| crop32 | M1 | 0.649 | 0.780 | 0.445 | 0.645 | 0.197 | 0.809 |
+| crop32 | M4 | 0.737 | 0.766 | 0.610 | 0.817 | 0.074 | 0.789 |
+
+**Conclusions (for B3 / the thesis).**
+1. Marginal LAC hides a meningioma coverage gap of about 0.10–0.12 at α = 0.10 (confirms EXP-006).
+2. Class-conditional (M1) and patient-weighted (M4) calibration close most of that gap, with no increase in referrals. M4 also has the fewest patients below target (0.21 vs 0.33).
+3. With about 45 calibration patients per fold, no method can *certify* per-class coverage; the pre-specified success rule is not met.
+4. Under synthetic shift and on truly external data, no calibration variant keeps its promise; conformal referral must not be presented as a guarantee outside the calibration distribution.
+5. If one variant is chosen for the demo, the data favour M1 or M4, but the rule gives no winner. **Kareem decides** (open question).
