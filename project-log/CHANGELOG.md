@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — Decisions for A2 (Kareem)
+- A2 next (before B1), and the long run is approved in advance. The three A1 questions were delegated ("do what is better"): use the repaired detector; copy-audit BRISC and Nickparvar automatically before the scan (borderline cases excluded and reviewed in A3); the two thesis-number checks after A2. plan-A-B.md order updated.
+
 ## 2026-12-06 — A1 closed: EXP-016 gate passes after the one repair round
 - Kareem's review (96/96 items): G1 strong 20/20 and none 20/20 confirmed, borderline 29/30 copies → 359/733 "clean" BDNeuro images removed as Figshare copies; G2: 9 same-subject PID pairs (5 groups span cvind folds).
 - Original detector under the corrected ground truth: HN 6/552 (still fails). Repair (dev): m 20, ν 0.85, gutter-only V-split adopted. One re-test: core recall 0.961 [0.953, 0.967], HN 0/552, 0 background flags, scan ≈ 3.0 h → **all 4 gate conditions pass**.

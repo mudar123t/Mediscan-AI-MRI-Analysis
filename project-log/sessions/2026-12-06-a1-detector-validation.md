@@ -58,3 +58,10 @@ Session A1 of [plan-A-B.md](../plan-A-B.md): write the detector (`src/mediscan/d
 1. Accept the repaired detector for A2 (the PMC-OA scan, about 3 h stage 1 plus download and verification; announced before the run)?
 2. Order: do the two new checks first (EXP-012 external recompute on the 374 truly clean images; cvind fold-leakage sensitivity), or follow the plan (B1 next)? Both are CPU-only and short [I], and both change thesis numbers.
 3. Note for EXP-017: BDNeuro joins the DB only as the 374 truly clean images; BRISC and Nickparvar need the same copy audit against Figshare before the scan (they contain Figshare copies according to Uddin & Ferdouse).
+
+## Kareem's answers at the A1 STOP
+- "Do what is better" for the three questions. Decided:
+  - (1) the repaired detector is used for A2;
+  - (2) A2 first, then the two checks, then B1;
+  - (3) BRISC and Nickparvar are copy-audited automatically before the scan; borderline cases are excluded and reviewed in A3.
+- He starts A2 in a new session with no more questions. The long run (3.5–4 h) is approved.

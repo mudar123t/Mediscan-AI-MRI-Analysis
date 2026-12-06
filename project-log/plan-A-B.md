@@ -19,6 +19,8 @@
 5. Each session lists its **inputs** (files that must exist) and **outputs** (files it leaves behind), so the next session never depends on chat memory.
 
 ## Suggested order
+**Changed 2026-12-06 (Kareem):** A2 runs before B1; the two checks found in A1 (EXP-012 external recompute, cvind fold leakage) come after A2. New order: A0 ✅ → A1 ✅ → A2 → checks → B1 → B2 → A3 → A4 → A5 → B3 → A6 + T.
+
 `A0` → `A1` → `B1` → `A2` (overnight) → `B2` → `A3` → `A4` → `A5` → `B3` → `A6` + `T` (final write-up) → `A7` (optional).
 B sessions do not depend on A, so either track can pause without blocking the other.
 
