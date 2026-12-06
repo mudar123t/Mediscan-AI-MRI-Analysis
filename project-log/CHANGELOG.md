@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A2: attribution audit done, scan started (commit b4ae695)
+- Query-set audit: Nickparvar 4,992/7,200 Figshare copies (covers 98.6 % of Figshare), BRISC 5,197/6,000 copies (Figshare coverage 93.2 %), matching Uddin & Ferdouse 2026 within 0.6 points. Scan DB 6,023 images. 336/374 "truly clean" BDNeuro images are copies of non-Figshare Nickparvar images (automatic, to be sample-checked in A3).
+- DB embedded (151 s); one-chunk smoke test 52 s/chunk; full scan started 15:14 (≈ 2.7 h).
+
 ## 2026-12-06 — A2 started: EXP-017 amendment 4, audit and scan code (commit 4043e6d)
 - EXP-017 amendment 4 committed before any audit or scan result: frozen repaired EXP-016 detector (DINOv2, τ1 0.5615, τ_rec 0.5115, gutter-only V-split); query DB = all Figshare + 374 truly clean BDNeuro + Nickparvar/BRISC images that are not copies of an earlier set (G1 rule: strong → attributed, borderline → excluded and reviewed in A3, none → kept); A3 adds 20 random strong pairs per set to the review.
 - C: had 101 GB free → `images.zip` downloaded (not streamed); `pmc_oa.jsonl` downloaded, SHA-256 OK. Nickparvar download holds 7,200 JPEGs [V] (not 7,023).
