@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — Session A1 (in progress): detector code and EXP-016 runner
+- New `src/mediscan/dedup/` (transforms F1–F9, panels, remote PMC-OA zip access, embedders SSCD/DINOv2/ResNet-50 with whitening, cosine search with rules (i)+(ii), SIFT/RANSAC/NCC verification, baselines B1–B5, Wilson and McNemar), `scripts/run_exp016.py`, `configs/exp016_detector.yaml`, `tests/test_dedup.py` (25 tests pass).
+- EXP-016 amendment 1 (implementation notes) committed before any sampling or embedding. Commit `10e5aed`.
+- PMC-OA index cached (1,848,719 entries). DINOv2 weights licence verified as apache-2.0 (HF card). The fetch of 30k PMC-OA entries is running; no results yet.
+- Fix (`pmcoa.py`): the first fetch failed with HTTP 429. The Hub allows 3,000 resolver calls per 5 min (`ratelimit-policy` header) [V]. The reader now resolves the storage URL once, re-resolves when the signed link expires, and honours Retry-After. Fetch restarted; the sample is unchanged (seed 16).
+
 ## 2026-12-06 — A0 closed: EXP-016/017 approved; BRISC downloaded
 - Kareem approved both pre-specs. EXP-017 amendments (before any data): (1) the A3→A4 cut-off of 20 patients is replaced by a power rule (MDE ≤ 5 points at 80 % power, from our own EXP-003 predictions); (2) single-rater fallback with intra-rater κ; (3) BRISC facts verified.
 - BRISC 2025 v3 downloaded from Mendeley (CC BY 4.0, 6,000 images, SHA-256 matches). Nickparvar: Kareem downloads it from Kaggle.

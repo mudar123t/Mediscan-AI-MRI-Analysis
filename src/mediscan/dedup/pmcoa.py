@@ -72,26 +72,74 @@ def parse_local_entry(blob: bytes, csize: int, ctype: int) -> bytes | int:
     raise ValueError(f"unsupported compression {ctype}")
 
 
-def make_http_reader(url: str, timeout: float = 60.0, retries: int = 5) -> Callable[[int, int], bytes]:
+class _Resolver:
+    """Resolve the Hugging Face ``resolve`` URL to its storage URL once and share it between threads.
+
+    The Hub limits resolver calls (3,000 per 5 min, observed 2026-12-06), so every range request goes
+    to the storage URL directly; it is re-resolved only when the signed link stops working.
+    """
+
+    def __init__(self, url: str, timeout: float):
+        self.url, self.timeout = url, timeout
+        self.lock = threading.Lock()
+        self.target: str | None = None
+        self.generation = 0
+
+    def get(self) -> tuple[str, int]:
+        with self.lock:
+            if self.target is None:
+                self.target = self._resolve()
+                self.generation += 1
+            return self.target, self.generation
+
+    def invalidate(self, generation: int) -> None:
+        with self.lock:
+            if generation == self.generation:
+                self.target = None
+
+    def _resolve(self) -> str:
+        import httpx
+
+        while True:
+            r = httpx.get(self.url, headers={"Range": "bytes=0-0"}, follow_redirects=False, timeout=self.timeout)
+            if r.status_code == 429:
+                time.sleep(float(r.headers.get("retry-after", 60)) + 1)
+                continue
+            if r.status_code in (301, 302, 303, 307, 308):
+                return str(r.headers["location"])
+            if r.status_code == 206:
+                return self.url
+            raise IOError(f"resolve failed: HTTP {r.status_code}")
+
+
+def make_http_reader(url: str, timeout: float = 60.0, retries: int = 8) -> Callable[[int, int], bytes]:
     """Return ``read(offset, length)`` doing HTTP range requests (one client per thread, with retries)."""
     import httpx
 
     local = threading.local()
+    resolver = _Resolver(url, timeout)
 
     def read(offset: int, length: int) -> bytes:
         if not hasattr(local, "client"):
-            local.client = httpx.Client(follow_redirects=True, timeout=timeout)
+            local.client = httpx.Client(follow_redirects=False, timeout=timeout)
         for attempt in range(retries):
+            target, gen = resolver.get()
             try:
-                r = local.client.get(url, headers={"Range": f"bytes={offset}-{offset + length - 1}"})
-                if r.status_code == 206:
-                    return r.content
-                raise IOError(f"HTTP {r.status_code}")
-            except Exception:  # noqa: BLE001 - network errors of any kind are retried
+                r = local.client.get(target, headers={"Range": f"bytes={offset}-{offset + length - 1}"})
+            except Exception:  # noqa: BLE001 - network errors are retried
                 if attempt == retries - 1:
                     raise
-                time.sleep(2 ** attempt)
-        raise AssertionError("unreachable")
+                time.sleep(min(60, 2 ** attempt))
+                continue
+            if r.status_code == 206:
+                return r.content
+            if r.status_code == 429:
+                time.sleep(float(r.headers.get("retry-after", 30)) + 1)
+            elif r.status_code in (301, 302, 303, 307, 308, 401, 403):
+                resolver.invalidate(gen)  # signed link expired: resolve again
+            else:
+                time.sleep(min(60, 2 ** attempt))
+        raise IOError(f"range request failed after {retries} attempts at offset {offset}")
 
     return read
 
