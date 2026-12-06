@@ -1,0 +1,56 @@
+{
+  "n_entries": 1848719,
+  "undecodable": 0,
+  "n_units": 2209496,
+  "units_per_image": 1.1951497225916974,
+  "scan_hours_sum_of_chunks": 3.2392222222222222,
+  "tau1": 0.5614922642707825,
+  "tau_rec": 0.5114922642707824,
+  "db_size": 6023,
+  "images_maxcos_ge_tau1": 9183,
+  "images_maxcos_ge_tau_rec": 19691,
+  "candidate_images_stage2": 14333,
+  "candidate_pairs_stage2": 94753,
+  "rule_ii_only_images": 8206,
+  "candidate_images_by_db_set": {
+    "bdneuro": 32,
+    "brisc": 3514,
+    "figshare": 5090,
+    "nickparvar": 9324
+  },
+  "pmcid_range": [
+    212319,
+    9436625
+  ],
+  "pmcid_unparsed": 0,
+  "n_articles": 238548,
+  "maxcos_quantiles": {
+    "0.5": 0.1911362260580063,
+    "0.9": 0.28843551874160767,
+    "0.99": 0.5162457227706909,
+    "0.999": 0.6347941756248474
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-06T15:29:11+00:00",
+    "python": "3.12.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.4",
+    "git_commit": "2ae354c8452712400c792e6e574db25c4b23cb50",
+    "git_branch": "research/a-fm-exposure",
+    "git_dirty": true,
+    "torch": "2.9.1+cu128",
+    "cuda_available": true,
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_memory_mib": 4095,
+    "gpu_capability": "8.6",
+    "torchvision": "0.24.1+cu128",
+    "segmentation_models_pytorch": "0.6.0",
+    "timm": "1.0.31",
+    "albumentations": "2.0.8",
+    "sklearn": "1.9.1"
+  }
+}

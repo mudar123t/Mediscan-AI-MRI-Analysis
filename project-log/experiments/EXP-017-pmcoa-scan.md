@@ -119,3 +119,16 @@ Files: [attribution.csv](EXP-017-pmcoa-scan/attribution.csv), [attribution_summa
 - **Many-to-one:** 4,992 Nickparvar copies map to 3,022 Figshare slices (1,754 slices have 2–5 Nickparvar copies). These copies are not byte-identical: they include the same slice in `Training` and `Testing` (a train/test leak inside Nickparvar) and files named `*-aug-*` (augmented copies) [V, file names and SHA-1].
 - **New finding [V, automatic; to be confirmed by the A3 sample review]:** of the 374 BDNeuro images that EXP-016 found to be "truly clean" with respect to Figshare, **336 are strong copies of Nickparvar images that are not Figshare copies** (mostly glioma and meningioma, i.e. the non-Figshare part of the Kaggle composite) and 31 more are borderline. Only 5 BDNeuro images are new with respect to all three other sets. This matters for the planned EXP-012 recompute: the 374 images are new to Figshare-trained models (so they remain a valid external test for our models), but they are not new to the public Kaggle data.
 - Every Nickparvar "notumor" image (1,800) and 774/1,207 BRISC "no_tumor" images are kept: Figshare has no tumour-free slices.
+
+## Results, part 2: stage-1 scan (session A2, 2026-12-06 15:13–18:29; code `4043e6d`)
+Files: [scan_summary.json](EXP-017-pmcoa-scan/scan_summary.json); local (git-ignored): `outputs/exp017/candidates.csv.gz` (142,960 rows, 2.7 MB), raw fp16 unit embeddings `outputs/exp017/chunks/` (1.9 GB), `outputs/exp017/scan.log`.
+- **Coverage:** all 1,848,719 entries embedded; **0 undecodable**; 2,209,496 units (1.195 per image, as projected from EXP-016's 1.18).
+- **Runtime:** 3.24 h of chunk time (52–89 s per 10k chunk; slower stretches came from CPU load, not the GPU, which ran at 75 °C without throttling), within the 3.5–4 h approved; no retry was needed.
+- **Stage-1 output (no pixel verification yet):**
+  - images with max cosine ≥ τ1 (0.5615): **9,183** (0.50 %; EXP-016's dev background rate was 0.18 % with a smaller, tumour-only DB, so the larger DB with tumour-free images draws more lookalikes [I]); ≥ τ_rec (0.5115): 19,691;
+  - **stage-2 candidates (rule i ∪ rule ii): 14,333 images, 94,753 pairs**; 8,206 images come only from rule (ii);
+  - candidate images by DB set: Nickparvar 9,324, Figshare 5,090, BRISC 3,514, BDNeuro 32 (an image can match several sets);
+  - descriptive only: 258 images have max cosine ≥ 0.7, 21 ≥ 0.8, 4 ≥ 0.9; 13.4 % of stage-2 pairs come from a gutter region, and all 8 orientations occur (identity 30,086; left-right flip 24,313; …).
+  - None of these is a confirmed copy: EXP-016 showed that most stage-1 candidates fail stage 2. Counts of copies come only from A3.
+- **Corpus facts for the limits section:** 238,548 distinct PMC articles; PMC IDs from PMC212319 to PMC9436625 [V]. PMC IDs near 9.4 M were assigned around 2022 [I, not checked], so the corpus probably covers papers up to about 2022.
+- **Next (A3):** stage-2 verification of the 94,753 pairs (CPU; EXP-016 measured 10.3 s per 1,000 pairs, so about 16 min [I]), then the blinded human review (verified pairs + 10 % of failed candidates + decoys + the 88 excluded query images + 20 strong attribution pairs per set).

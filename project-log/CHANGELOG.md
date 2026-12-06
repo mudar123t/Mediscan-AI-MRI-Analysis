@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A2 done: PMC-OA stage-1 scan (EXP-017)
+- Full scan 15:13–18:29 (3.24 h, all 1,848,719 entries, 0 undecodable, no retry). Stage-1 output: 9,183 images ≥ τ1; 14,333 candidate images / 94,753 pairs for stage 2 (A3). Corpus: 238,548 PMC articles, PMC212319–PMC9436625.
+- EXP-017 results parts 1–2, `scan_summary.json`, session log `sessions/2026-12-06-a2-pmcoa-scan.md`. STOP before A3.
+
 ## 2026-12-06 — A2: attribution audit done, scan started (commit b4ae695)
 - Query-set audit: Nickparvar 4,992/7,200 Figshare copies (covers 98.6 % of Figshare), BRISC 5,197/6,000 copies (Figshare coverage 93.2 %), matching Uddin & Ferdouse 2026 within 0.6 points. Scan DB 6,023 images. 336/374 "truly clean" BDNeuro images are copies of non-Figshare Nickparvar images (automatic, to be sample-checked in A3).
 - DB embedded (151 s); one-chunk smoke test 52 s/chunk; full scan started 15:14 (≈ 2.7 h).
