@@ -143,3 +143,23 @@ Files: [scan_summary.json](EXP-017-pmcoa-scan/scan_summary.json); local (git-ign
   - None of these is a confirmed copy: EXP-016 showed that most stage-1 candidates fail stage 2. Counts of copies come only from A3.
 - **Corpus facts for the limits section:** 238,548 distinct PMC articles; PMC IDs from PMC212319 to PMC9436625 [V]. PMC IDs near 9.4 M were assigned around 2022 [I, not checked], so the corpus probably covers papers up to about 2022.
 - **Next (A3):** stage-2 verification of the 94,753 pairs (CPU; EXP-016 measured 10.3 s per 1,000 pairs, so about 16 min [I]), then the blinded human review (verified pairs + 10 % of failed candidates + decoys + the 88 excluded query images + 20 strong attribution pairs per set).
+
+## Results, part 3: stage 2, review sheet, tracing — PROVISIONAL (session A3, 2026-12-06; code `1ff0e02`)
+Automatic matches only; **no human label yet**, so every count below is provisional ("verified", not "confirmed"). Files: [counts_provisional.json](EXP-017-pmcoa-scan/counts_provisional.json), [matches_provisional.csv](EXP-017-pmcoa-scan/matches_provisional.csv) (IDs only). Local: `outputs/exp017/stage2/verify.csv.gz` (all 142,960 pairs), `europepmc.json`, `captions.json`, `dup_edges.csv`; review page `outputs/exp017/review/` (key `review_key.csv`, SHA-256 prefix `ebc428efd5329b5e`; raters must not open it).
+- **Stage 2** (frozen rule): 142,960 pairs verified in ≈ 57 min (CPU, 8 workers; the 16 min estimate was too low because the corpus-side SIFT dominates). **200 verified pairs in the main set = 46 PMC images** (1 more image at τ_rec only). All 46 pass via rule (b) (local SIFT); none via rule (a). 6 matched through a flipped DB image, 9 with overlap < 0.9 (crop); SIFT scale 0.78–1.51 (10–90 %). 31 images verify against one DB image; four (two articles) against 26–45 near-identical Nickparvar "notumor" images.
+- **Review sheet** (529 shuffled, blinded items): 46 verified (all, < 1,000), 300 failed candidates (10 % of 14,287 capped at 300), 35 decoys, 88 excluded query images, 60 strong attribution pairs. **Deviation (decoys):** Figshare PIDs with the same MR base (e.g. MR049453 / MR049453B) are treated as one subject, because the first draft paired such slices; this is stricter than amendment 5.
+- **Deviation found (within-set merge), not yet decided:** amendment 5's merge (rule a between DB images) links **neighbouring slices**: all 96 Figshare rule-(a) edges fail the G1 strong SIFT test (e.g. Figshare rows 2–3–4), and it chains Nickparvar "notumor" images (component of 81). Three modes are reported; the proposed main is **strong** (rule-(a) edge kept only if G1 strong), pending Kareem. Of 20,662 Nickparvar rule-(a) edges, 10,996 are strong (3 checked by eye: re-saved copies [I]).
+
+| Source (canonical images: strong / none / rule a) | PMC images | Articles | Exposed canonical images, strong merge | none | rule a (amendment 5) |
+|---|---|---|---|---|---|
+| Figshare (3,064 / 3,064 / 2,969) | 21 | 8 | 20 = 0.65 % [0.42, 1.01] | same | 19 = 0.64 % |
+| Nickparvar (684 / 2,178 / 531) | 24 | 14 | 20 = 2.9 % [1.9, 4.5] | 21 = 0.96 % [0.63, 1.47] | 20 = 3.8 % |
+| BRISC (771 / 776 / 768) | 0 | 0 | 0 | 0 | 0 |
+| BDNeuro (4 / 5 / 4) | 1 | 1 | 1 | 1 | 1 |
+
+- **Figshare patients:** 18/233 = 7.7 % [4.9, 11.9] (provisional). Recall-corrected Figshare images: ≈ 20.8–21.0.
+- **Articles:** 21 distinct (all found in Europe PMC); years 2012 (1), 2014 (2), 2015 (1), 2017 (2), 2020 (1), 2021 (5), 2022 (9). Journals led by Comput Math Methods Med (3), Comput Intell Neurosci (2), Healthcare (Basel) (2).
+- **Direction of copying [I, not checked]:** the 2012 Figshare match (PMC3513975) predates the 2015 Figshare release, and the 2014–2015 Nickparvar matches predate the Kaggle set; these papers may be *sources* of the benchmark images rather than republications. To check after the review (authors vs Cheng et al.).
+- **Caption credit:** 1/46 captions names a dataset ("Kaggle"/"SARTAJ"); none names Figshare or Cheng.
+- **MDE (amendment 1), provisional E = 18 patients:** ResNet-18 full 0.209 (SE 0.074), crop32 0.164 → far above 0.05. Unless the review changes E a lot, the PMC-OA exposed-vs-unexposed arm is **not** powered; A4 would use the documented-exposure arm (MedSAM) and the perturbation probe.
+- **Still to do (A3 second half):** human labels (Kareem, İbrahim or single-rater fallback), κ, adjudication; reviewed counts (`--step count --final`), stage-2 miss rate, attribution corrections.

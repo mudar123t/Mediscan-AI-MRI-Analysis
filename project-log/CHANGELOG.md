@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A3 first half: provisional EXP-017 results
+- EXP-017 part 3 (provisional): 46 verified PMC images, 21 articles; Figshare 20 slices / 18 patients; MDE 0.21/0.16. counts_provisional.json, matches_provisional.csv; session log 2026-12-06-a3-verify-trace.md.
+- Deviations logged: decoy subjects by MR base; amendment-5 merge flaw (three modes reported, decision pending). STOP for the human review.
+
+## 2026-12-06 — A3: stage 2 done, review sheet built (code 1ff0e02)
+- Stage 2: 200 verified main pairs = 46 PMC images (rule b only); review page with 529 blinded items; Europe PMC trace 21/21 articles.
+- Amendment-5 within-set merge found to link neighbouring slices; recount with three merge modes, choice left to Kareem.
+
+## 2026-12-06 — A3 started: EXP-017 amendment 5, stage-2 code
+- Amendment 5 committed before any stage-2 result (`6a7905b`): frozen stage-2 rule, review-sheet composition, within-set duplicate merge, MDE rule, Europe PMC tracing.
+- New `src/mediscan/dedup/stage2.py` + `tests/test_dedup_stage2.py` (5 pass), `scripts/run_exp017_verify.py`. DB rendered for stage 2; verification of 142,960 pairs running (≈ 57 min CPU, longer than the 16 min estimate).
+- Decoys: same-MR-base Figshare PIDs treated as one subject (conservative).
+
 ## 2026-12-06 — ADR-0013: decisions after EXP-020/022
 - Keep averaging as the delivered system (choosing on the external set would bias it); report the crop's external advantage (0.756 vs 0.721) as a finding.
 - Recommend M1 class-conditional conformal at α 0.05 (data-based, not certified); M4's gain is mostly extra conservatism.
