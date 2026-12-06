@@ -3,7 +3,7 @@
 Newest first. Each entry: date, what changed, why, commits.
 
 ## 2026-12-06 — A2 follow-up: candidate images extracted; EXP-012 reporting decided
-- All 22,130 PMC-OA images referenced in `candidates.csv.gz` extracted to `outputs/exp017/candidate_images.npz/.csv` (306 MiB, read-back verified), so `images.zip` is no longer needed for A3. A full re-scan or A7 would need the zip again (or HTTP-range streaming).
+- All 22,130 PMC-OA images referenced in `candidates.csv.gz` extracted to `outputs/exp017/candidate_images.npz/.csv` (306 MiB, read-back verified), so `images.zip` is no longer needed for A3; **deleted with Kareem's OK** (`pmc_oa.jsonl` kept). A full re-scan or A7 would need the zip again (or HTTP-range streaming).
 - Kareem: "you choose the better" → EXP-012 recompute reports the 374 images (noting 336 are non-Figshare Nickparvar images); the 5 fully new images as a count only.
 
 ## 2026-12-06 — A2 done: PMC-OA stage-1 scan (EXP-017)
