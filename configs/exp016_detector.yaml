@@ -1,0 +1,56 @@
+# EXP-016: validation of the transformation- and panel-aware copy detector.
+# Pre-specification: project-log/experiments/EXP-016-detector-validation.md (approved 2026-12-06, a880a53/cd40afc).
+# Every value below is taken from the pre-spec or from its "Implementation notes" (written before any result).
+seed: 16
+paths:
+  figshare_mat: dataset/dataset/data            # native .mat slices (local only)
+  figshare_meta: data/processed/figshare_256/metadata.csv
+  bdneuro_zip: dataset/external/bdneuro_v7/Brain_Tumor_MRI_Dataset_Final.zip
+  bdneuro_meta: data/processed/bdneuro_256/metadata.csv
+  mirrored_flags: project-log/experiments/EXP-012-review-checks/mirrored_flags.csv
+  work: outputs/exp016                          # git-ignored cache (corpus, embeddings, verification)
+  weights: outputs/models
+  results: project-log/experiments/EXP-016-detector-validation
+pmcoa:
+  revision: 1d2296e9c022a24e82a47e524d53f0915b98c926
+  n_background_per_half: 10000
+  n_whitening: 10000
+  fetch_workers: 32
+design:
+  n_hn_patients_per_half: 20
+  n_fig_sources_per_class: 100
+  n_bdn_sources_per_half: 100
+  render_fig_percentiles: [1, 99]   # positives' rendering (the DB uses min-max)
+  render_bdn_gamma: 0.9
+  f3_keep: [0.9, 0.8, 0.7]
+  f4_short: [128, 192]
+  f6_levels: [g0.6, g1.6, win]
+embed:
+  models: [sscd, dinov2_s14, resnet50]
+  batch: 64
+  half: true
+  whitening_floor_frac: 0.01
+stage1:
+  budget_rate: 0.01          # bake-off: tau1 so that exactly 1 % of the dev background is a candidate
+  recall_target: 0.98        # tau1 tuning target (rule i), subject to the 1 % budget
+  top_db: 5                  # rule (i): DB images kept per candidate
+  top_corpus_per_db: 10      # rule (ii)
+stage2:
+  corr64_min: 0.96
+  lowe_ratio: 0.75
+  ransac_reproj_px: 3.0
+  min_overlap: 0.40
+  grid_m: [8, 12, 16, 20, 25]
+  grid_nu: [0.80, 0.85, 0.90, 0.95]
+  max_bg_flags_per_10k_dev: 1
+vsplit:
+  adopt_if_f8_recall_below: 0.80
+  min_gain: 0.10
+  max_cost_ratio: 2.0
+gate:
+  core_recall_min: 0.95
+  core_recall_lower_min: 0.90
+  hn_upper_max: 0.01
+  bg_false_per_10k_max: 2
+  scan_hours_max: 6.0
+  n_pmcoa_images: 1848719

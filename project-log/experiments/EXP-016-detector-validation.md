@@ -101,4 +101,24 @@ If a condition fails, there is **one** repair round, tuned on dev only: lower τ
 - The HN trap uses Figshare patients only (one protocol). Lookalikes from other sources inside the background are covered only through the background flag review.
 
 ## Amendments
-*(none; approved as written, 2026-12-06)*
+*(approved as written, 2026-12-06)*
+
+### Amendment 1 (2026-12-06, session A1): implementation notes, written before any data was sampled or embedded
+These choices were not fixed by the pre-spec. They are fixed here, before any result exists. None of them changes a threshold, a gate condition or an outcome definition. Code: `src/mediscan/dedup/`, `scripts/run_exp016.py`, `configs/exp016_detector.yaml`.
+1. **Stage-1 hit.** A positive counts as retrieved in stage 1 only if its exact source DB image is among its rule-(i) top-5 DB images and its max cosine is ≥ τ1. The bake-off and the τ1 tuning use rule (i) only: τ1 = max(τ_recall, τ_budget), where τ_recall is the largest value with recall ≥ 0.98 and τ_budget lets exactly 1 % of the dev background through. Rule (ii) is then added unchanged.
+2. **Scale check of rule (ii).** In a 14k validation corpus, "top 10 corpus neighbours per DB image" is more generous than in the 1.85 M scan. Test recall is therefore also reported with rule (i) alone. If the gate passes only because of rule (ii), this is flagged to Kareem.
+3. **Input size.** The shorter side is resized to the model size (288 or 224). The longer side is rounded to a multiple of the stride (32 for the CNNs, 14 for DINOv2), keeping the aspect ratio, capped at 3× the shorter side. No cropping. fp16 autocast.
+4. **Whitening.** All dimensions are kept; eigenvalues are floored at 1 % of their mean, so noise directions are not amplified. The same rule is used for all models.
+5. **Renderings not named in the pre-spec.**
+   - Hard negatives "as stored" = the DB rendering (min–max), resized to 256 px, JPEG quality 95. HN F9 copies start from the 1–99 % rendering, like the positives.
+   - F8 fillers are taken from the whitening sample (so background flags are not inflated by filler reuse). Cells are square, gutters 8 px, JPEG quality 90.
+   - The F9 crop keeps the same fraction of both sides.
+6. **Splits.** Patient halves: within each majority class, the patients are shuffled (seed 16) and assigned to dev and test alternately. HN patients: 20 drawn at random per half. Undecodable background JPEGs are dropped and counted.
+7. **Dev selection of (m, ν).** Every dev background verification counts as "not a copy" (conservative; Kareem labels only the test flags). Ties go to the larger m, then the larger ν.
+8. **Stage 2 details.**
+   - Rule (a) under V-split is also applied to each region; rule (b) always uses the whole image (longer side capped at 1,024 px).
+   - SIFT: the better of the stored and the flipped DB image, by inlier count. RANSAC uses 2,000 iterations and confidence 0.995. The overlap mask is eroded by 5 × 5 px before the NCC.
+   - The best DB match of a verified image is the verified pair with the highest score (correlation for rule a, NCC for rule b).
+9. **Models.** ResNet-50 = torchvision `IMAGENET1K_V1`. DINOv2 = timm `vit_small_patch14_dinov2.lvd142m`, CLS token. B5 uses raw (un-whitened) ResNet-50 features, as in Uddin & Ferdouse.
+10. **Speed tie-break and projection.** Throughput is measured on 3,000 raw PMC-OA JPEGs from the whitening sample, including decoding. The download (about 36 min at the measured 10.4 MB/s) runs in parallel and is not added.
+11. **End-to-end recall** = at least one verified pair, as in the pre-spec. The identity breakdown (source / same patient / other) is reported next to it.
