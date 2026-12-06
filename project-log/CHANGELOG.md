@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A2 follow-up: candidate images extracted; EXP-012 reporting decided
+- All 22,130 PMC-OA images referenced in `candidates.csv.gz` extracted to `outputs/exp017/candidate_images.npz/.csv` (306 MiB, read-back verified), so `images.zip` is no longer needed for A3. A full re-scan or A7 would need the zip again (or HTTP-range streaming).
+- Kareem: "you choose the better" → EXP-012 recompute reports the 374 images (noting 336 are non-Figshare Nickparvar images); the 5 fully new images as a count only.
+
 ## 2026-12-06 — A2 done: PMC-OA stage-1 scan (EXP-017)
 - Full scan 15:13–18:29 (3.24 h, all 1,848,719 entries, 0 undecodable, no retry). Stage-1 output: 9,183 images ≥ τ1; 14,333 candidate images / 94,753 pairs for stage 2 (A3). Corpus: 238,548 PMC articles, PMC212319–PMC9436625.
 - EXP-017 results parts 1–2, `scan_summary.json`, session log `sessions/2026-12-06-a2-pmcoa-scan.md`. STOP before A3.
