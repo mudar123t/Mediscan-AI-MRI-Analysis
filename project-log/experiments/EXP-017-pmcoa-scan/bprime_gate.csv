@@ -1,0 +1,382 @@
+item,part,label,bprime
+R0003,failed_sample,different,False
+R0004,failed_sample,different,False
+R0005,failed_sample,different,False
+R0006,failed_sample,different,False
+R0007,failed_sample,different,False
+R0009,failed_sample,different,False
+R0011,failed_sample,different,False
+R0012,decoy,different,False
+R0014,failed_sample,different,False
+R0017,failed_sample,different,False
+R0018,failed_sample,different,False
+R0019,failed_sample,different,False
+R0020,decoy,different,False
+R0021,decoy,different,False
+R0022,decoy,different,False
+R0023,failed_sample,different,False
+R0024,failed_sample,different,False
+R0027,verified_all,same image (possibly edited),True
+R0028,failed_sample,different,False
+R0030,failed_sample,different,False
+R0031,failed_sample,different,False
+R0033,failed_sample,different,False
+R0034,failed_sample,different,False
+R0035,verified_all,same image (possibly edited),True
+R0036,failed_sample,different,False
+R0037,verified_all,same image (possibly edited),True
+R0038,failed_sample,different,False
+R0041,failed_sample,different,False
+R0042,verified_all,same image (possibly edited),True
+R0043,decoy,different,False
+R0044,failed_sample,different,False
+R0045,failed_sample,different,False
+R0046,verified_all,same image (possibly edited),True
+R0047,failed_sample,different,False
+R0048,failed_sample,different,False
+R0050,decoy,different,False
+R0051,failed_sample,different,False
+R0053,verified_all,different,True
+R0054,failed_sample,different,False
+R0056,verified_all,same image (possibly edited),True
+R0057,failed_sample,different,False
+R0058,failed_sample,different,False
+R0059,failed_sample,different,False
+R0060,failed_sample,different,False
+R0062,failed_sample,different,False
+R0066,failed_sample,different,False
+R0067,failed_sample,different,False
+R0068,failed_sample,different,False
+R0069,failed_sample,different,False
+R0070,verified_all,same image (possibly edited),True
+R0071,verified_all,same image (possibly edited),True
+R0072,failed_sample,different,False
+R0073,failed_sample,different,False
+R0075,failed_sample,different,False
+R0076,verified_all,same image (possibly edited),True
+R0077,failed_sample,different,False
+R0079,failed_sample,different,False
+R0083,failed_sample,different,False
+R0084,failed_sample,different,False
+R0085,failed_sample,different,False
+R0086,failed_sample,different,False
+R0087,failed_sample,different,False
+R0088,failed_sample,different,False
+R0089,failed_sample,different,False
+R0090,failed_sample,different,False
+R0091,verified_all,same image (possibly edited),True
+R0092,failed_sample,same image (possibly edited),False
+R0093,failed_sample,different,False
+R0094,failed_sample,different,False
+R0095,failed_sample,different,False
+R0096,failed_sample,different,False
+R0097,failed_sample,different,False
+R0098,failed_sample,different,False
+R0101,verified_all,same image (possibly edited),True
+R0106,failed_sample,different,False
+R0107,failed_sample,different,False
+R0108,failed_sample,different,False
+R0109,failed_sample,different,False
+R0110,failed_sample,different,False
+R0111,failed_sample,different,False
+R0113,failed_sample,different,False
+R0115,failed_sample,different,False
+R0118,failed_sample,different,False
+R0119,failed_sample,different,False
+R0120,failed_sample,different,False
+R0121,failed_sample,different,False
+R0122,decoy,different,False
+R0125,decoy,different,False
+R0126,failed_sample,different,False
+R0128,failed_sample,different,False
+R0129,failed_sample,different,False
+R0131,verified_all,same image (possibly edited),True
+R0132,failed_sample,different,False
+R0134,failed_sample,different,False
+R0135,failed_sample,different,False
+R0136,failed_sample,different,False
+R0137,failed_sample,different,False
+R0138,failed_sample,different,False
+R0139,failed_sample,different,False
+R0140,failed_sample,different,False
+R0142,failed_sample,different,False
+R0144,failed_sample,different,False
+R0145,failed_sample,different,False
+R0147,failed_sample,different,False
+R0148,verified_all,same image (possibly edited),True
+R0149,failed_sample,different,False
+R0151,failed_sample,different,False
+R0152,failed_sample,different,False
+R0153,verified_all,same image (possibly edited),True
+R0154,failed_sample,different,False
+R0155,failed_sample,different,False
+R0156,failed_sample,different,False
+R0158,failed_sample,different,False
+R0159,verified_all,same image (possibly edited),True
+R0160,decoy,different,False
+R0161,failed_sample,different,False
+R0162,failed_sample,different,False
+R0163,failed_sample,different,False
+R0165,failed_sample,different,False
+R0166,failed_sample,different,False
+R0167,failed_sample,different,False
+R0168,decoy,different,False
+R0169,failed_sample,different,False
+R0170,failed_sample,different,False
+R0174,failed_sample,same image (possibly edited),False
+R0175,failed_sample,different,False
+R0176,failed_sample,different,False
+R0179,failed_sample,different,False
+R0180,failed_sample,different,False
+R0181,failed_sample,different,False
+R0182,failed_sample,different,False
+R0183,verified_all,same image (possibly edited),True
+R0185,failed_sample,different,False
+R0186,decoy,"same patient, different slice",False
+R0191,decoy,different,False
+R0193,failed_sample,different,False
+R0194,failed_sample,different,False
+R0195,failed_sample,different,False
+R0196,failed_sample,different,False
+R0198,failed_sample,different,False
+R0199,failed_sample,different,False
+R0201,verified_all,same image (possibly edited),True
+R0202,failed_sample,different,False
+R0203,failed_sample,different,False
+R0204,failed_sample,different,False
+R0205,verified_all,same image (possibly edited),True
+R0206,verified_all,same image (possibly edited),True
+R0207,failed_sample,different,False
+R0208,failed_sample,different,False
+R0209,failed_sample,different,False
+R0210,failed_sample,different,False
+R0211,failed_sample,different,False
+R0212,failed_sample,different,False
+R0213,failed_sample,different,False
+R0214,decoy,different,False
+R0215,verified_all,same image (possibly edited),True
+R0216,failed_sample,different,False
+R0217,failed_sample,different,False
+R0219,failed_sample,different,False
+R0220,failed_sample,different,False
+R0221,failed_sample,different,True
+R0222,failed_sample,different,False
+R0223,failed_sample,different,False
+R0224,failed_sample,different,False
+R0225,failed_sample,different,False
+R0226,verified_all,same image (possibly edited),True
+R0228,failed_sample,different,False
+R0229,failed_sample,different,False
+R0230,failed_sample,different,False
+R0231,decoy,different,False
+R0232,failed_sample,different,False
+R0234,failed_sample,different,False
+R0236,failed_sample,different,False
+R0237,decoy,different,False
+R0238,verified_all,same image (possibly edited),True
+R0239,failed_sample,different,False
+R0240,failed_sample,different,False
+R0241,failed_sample,different,False
+R0242,failed_sample,different,False
+R0244,failed_sample,different,False
+R0245,decoy,different,False
+R0248,verified_all,same image (possibly edited),True
+R0249,failed_sample,different,False
+R0250,failed_sample,different,False
+R0251,failed_sample,different,False
+R0253,decoy,different,False
+R0255,failed_sample,different,False
+R0257,failed_sample,different,False
+R0258,failed_sample,different,False
+R0260,verified_all,same image (possibly edited),True
+R0261,failed_sample,different,False
+R0262,failed_sample,different,False
+R0263,failed_sample,different,False
+R0264,verified_all,same image (possibly edited),True
+R0268,decoy,different,False
+R0272,failed_sample,different,False
+R0273,failed_sample,different,False
+R0275,verified_all,same image (possibly edited),True
+R0276,failed_sample,different,False
+R0277,failed_sample,different,False
+R0278,verified_all,same image (possibly edited),True
+R0279,failed_sample,different,False
+R0280,failed_sample,different,False
+R0281,failed_sample,different,False
+R0282,failed_sample,different,False
+R0283,failed_sample,different,False
+R0284,failed_sample,different,False
+R0285,verified_all,same image (possibly edited),True
+R0286,failed_sample,different,False
+R0287,decoy,different,False
+R0289,failed_sample,different,False
+R0290,failed_sample,different,False
+R0293,failed_sample,different,False
+R0294,verified_all,same image (possibly edited),True
+R0295,failed_sample,different,False
+R0296,failed_sample,different,False
+R0297,failed_sample,different,False
+R0298,failed_sample,different,False
+R0300,failed_sample,different,False
+R0301,failed_sample,different,False
+R0302,verified_all,same image (possibly edited),True
+R0303,failed_sample,different,False
+R0304,failed_sample,different,False
+R0306,failed_sample,different,False
+R0307,failed_sample,different,False
+R0309,failed_sample,different,False
+R0311,failed_sample,different,False
+R0312,verified_all,same image (possibly edited),True
+R0313,failed_sample,different,False
+R0315,failed_sample,different,False
+R0316,failed_sample,different,False
+R0318,failed_sample,different,False
+R0319,failed_sample,different,False
+R0320,failed_sample,different,False
+R0321,failed_sample,different,False
+R0322,failed_sample,different,False
+R0324,failed_sample,different,False
+R0325,failed_sample,different,False
+R0326,failed_sample,different,False
+R0328,failed_sample,different,False
+R0329,failed_sample,different,False
+R0331,failed_sample,different,False
+R0332,failed_sample,different,False
+R0333,verified_all,same image (possibly edited),True
+R0334,failed_sample,different,False
+R0335,failed_sample,different,False
+R0338,failed_sample,different,False
+R0339,failed_sample,different,False
+R0341,failed_sample,different,False
+R0343,failed_sample,different,False
+R0344,failed_sample,different,False
+R0345,failed_sample,different,False
+R0346,failed_sample,same image (possibly edited),True
+R0347,verified_all,same image (possibly edited),True
+R0349,failed_sample,different,False
+R0351,verified_all,same image (possibly edited),True
+R0352,failed_sample,different,False
+R0353,failed_sample,different,False
+R0355,decoy,different,False
+R0356,decoy,different,False
+R0357,failed_sample,different,False
+R0358,failed_sample,different,False
+R0362,failed_sample,different,False
+R0363,verified_all,same image (possibly edited),True
+R0364,failed_sample,different,False
+R0366,decoy,different,False
+R0367,failed_sample,different,False
+R0369,failed_sample,different,False
+R0371,verified_all,same image (possibly edited),True
+R0372,failed_sample,different,False
+R0374,failed_sample,different,False
+R0376,verified_all,same image (possibly edited),True
+R0378,failed_sample,different,False
+R0380,failed_sample,different,False
+R0385,failed_sample,different,False
+R0386,failed_sample,different,False
+R0387,failed_sample,different,False
+R0389,decoy,different,False
+R0390,failed_sample,different,False
+R0391,failed_sample,different,False
+R0392,failed_sample,same image (possibly edited),False
+R0393,failed_sample,different,False
+R0394,failed_sample,different,False
+R0395,failed_sample,different,False
+R0396,failed_sample,different,False
+R0397,failed_sample,different,False
+R0398,failed_sample,different,False
+R0399,failed_sample,different,False
+R0400,failed_sample,different,False
+R0402,failed_sample,different,False
+R0404,failed_sample,different,False
+R0405,failed_sample,different,False
+R0409,failed_sample,different,False
+R0410,verified_all,same image (possibly edited),True
+R0411,failed_sample,different,False
+R0412,failed_sample,different,False
+R0414,failed_sample,different,False
+R0415,failed_sample,different,False
+R0416,failed_sample,different,False
+R0417,failed_sample,different,False
+R0418,failed_sample,different,False
+R0419,failed_sample,different,False
+R0421,failed_sample,different,False
+R0422,failed_sample,different,False
+R0423,failed_sample,different,False
+R0424,failed_sample,different,False
+R0425,failed_sample,different,False
+R0426,failed_sample,different,False
+R0428,decoy,different,False
+R0429,failed_sample,different,False
+R0430,failed_sample,different,False
+R0431,failed_sample,different,False
+R0432,failed_sample,different,False
+R0433,failed_sample,different,False
+R0434,failed_sample,different,False
+R0435,failed_sample,different,False
+R0437,decoy,different,False
+R0439,failed_sample,different,False
+R0440,decoy,different,False
+R0442,failed_sample,different,False
+R0443,failed_sample,different,False
+R0444,failed_sample,different,False
+R0445,failed_sample,different,False
+R0446,failed_sample,same image (possibly edited),False
+R0448,failed_sample,different,False
+R0450,failed_sample,same image (possibly edited),False
+R0451,failed_sample,different,False
+R0454,decoy,different,False
+R0455,decoy,different,False
+R0456,failed_sample,different,False
+R0457,failed_sample,different,False
+R0458,failed_sample,different,False
+R0459,failed_sample,different,False
+R0460,failed_sample,different,False
+R0461,failed_sample,different,False
+R0462,decoy,different,False
+R0463,failed_sample,different,False
+R0464,failed_sample,different,False
+R0465,failed_sample,different,False
+R0466,failed_sample,different,False
+R0468,failed_sample,different,False
+R0470,decoy,different,False
+R0471,failed_sample,different,False
+R0473,verified_all,same image (possibly edited),True
+R0474,decoy,different,False
+R0476,failed_sample,different,False
+R0480,failed_sample,different,False
+R0481,failed_sample,different,False
+R0482,decoy,different,False
+R0484,verified_all,"same patient, different slice",True
+R0485,failed_sample,different,False
+R0487,failed_sample,different,False
+R0490,failed_sample,different,False
+R0492,failed_sample,different,False
+R0493,verified_all,same image (possibly edited),True
+R0494,failed_sample,different,False
+R0495,decoy,different,False
+R0498,decoy,different,False
+R0500,failed_sample,different,False
+R0501,failed_sample,different,False
+R0503,decoy,different,False
+R0506,failed_sample,different,False
+R0507,verified_all,same image (possibly edited),True
+R0508,failed_sample,different,False
+R0509,failed_sample,different,False
+R0511,failed_sample,different,False
+R0512,failed_sample,different,False
+R0513,failed_sample,different,False
+R0514,failed_sample,different,False
+R0515,failed_sample,different,False
+R0516,failed_sample,different,False
+R0517,failed_sample,different,False
+R0518,verified_all,same image (possibly edited),True
+R0520,failed_sample,different,False
+R0522,failed_sample,different,False
+R0524,failed_sample,different,False
+R0525,failed_sample,different,False
+R0526,failed_sample,different,False
+R0527,failed_sample,different,False
+R0528,verified_all,same image (possibly edited),True
+R0529,verified_all,same image (possibly edited),True

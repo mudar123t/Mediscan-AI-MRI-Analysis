@@ -1,0 +1,80 @@
+{
+ "PMC5635804": {
+  "year": "2017",
+  "title": "Disparities in Brain Cancer in the United States: A Literature Review of Gliomas.",
+  "authors": "Persaud-Sharma D, Burns J, Trangle J, Moulik S.",
+  "doi": "10.3390/medsci5030016",
+  "aff": [
+   "Florida International University, Herbert Wertheim College of Medicine, Miami, FL 33199, USA. dpers001@fiu.edu.",
+   "Florida International University, Herbert Wertheim College of Medicine, Miami, FL 33199, USA. jburn052@fiu.edu."
+  ],
+  "sets": {
+   "nickparvar": 1
+  }
+ },
+ "PMC5241871": {
+  "year": "2017",
+  "title": "Different Volumetric Measurement Methods for Pituitary Adenomas and Their Crucial Clinical Significance.",
+  "authors": "Chuang CC, Lin SY, Pai PC, Yan JL, Toh CH, Lee ST, Wei KC, Liu ZH, Chen CM, Wang YC, Lee CC.",
+  "doi": "10.1038/srep40792",
+  "aff": [
+   "Department of Neurosurgery, Chang Gung Memorial Hospital at Linkou, Taoyuan, Taiwan, R.O.C.",
+   "Department of Radiation Oncology, Chang Gung Memorial Hospital at Linkou, Taoyuan, Taiwan, R.O.C."
+  ],
+  "sets": {
+   "nickparvar": 2
+  }
+ },
+ "PMC4364713": {
+  "year": "2015",
+  "title": "Preoperative radiologic classification of convexity meningioma to predict the survival and aggressive meningioma behavior.",
+  "authors": "Liu Y, Chotai S, Chen M, Jin S, Qi ST, Pan J.",
+  "doi": "10.1371/journal.pone.0118908",
+  "aff": [
+   "Department of Neurosurgery, Nanfang Hospital of Southern Medical University, Guangzhou, China.",
+   "Department of Neurosurgery, Nanfang Hospital of Southern Medical University, Guangzhou, China."
+  ],
+  "sets": {
+   "nickparvar": 1
+  }
+ },
+ "PMC4202256": {
+  "year": "2014",
+  "title": "Spontaneous cervical epidural hematoma with hemiparesis mimicking cerebral stroke.",
+  "authors": "Tiryaki M, Basaran R, Aydin SO, Efendioglu M, Balkuv E, Balak N.",
+  "doi": "10.1155/2014/210146",
+  "aff": [
+   "Department of Neurosurgery, Dr. Lutfi Kirdar Kartal Education and Research Hospital, Kartal, 34890 Istanbul, Turkey.",
+   "Department of Neurosurgery, Dr. Lutfi Kirdar Kartal Education and Research Hospital, Kartal, 34890 Istanbul, Turkey."
+  ],
+  "sets": {
+   "nickparvar": 1
+  }
+ },
+ "PMC4081391": {
+  "year": "2014",
+  "title": "Pituitary adenoma with gangliocytoma: Report of two cases.",
+  "authors": "Chen D, Xu J, Zhong P, Huang X, Xu M.",
+  "doi": "10.3892/ol.2014.2183",
+  "aff": [
+   "Department of Neurosurgery, Huashan Hospital, Fudan University, Shanghai 200040, P.R. China.",
+   "Department of Neurosurgery, Huashan Hospital, Fudan University, Shanghai 200040, P.R. China."
+  ],
+  "sets": {
+   "nickparvar": 1
+  }
+ },
+ "PMC3513975": {
+  "year": "2012",
+  "title": "Retrieval of brain tumors with region-specific bag-of-visual-words representations in contrast-enhanced MRI images.",
+  "authors": "Huang M, Yang W, Yu M, Lu Z, Feng Q, Chen W.",
+  "doi": "10.1155/2012/280538",
+  "aff": [
+   "School of Biomedical Engineering, Southern Medical University, Guangzhou 510515, China.",
+   ""
+  ],
+  "sets": {
+   "figshare": 4
+  }
+ }
+}

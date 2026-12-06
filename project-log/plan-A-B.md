@@ -90,7 +90,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
 - **Outputs:** `outputs/exp017/candidates.parquet` (local), with a summary and counts in the EXP-017 log.
 - **STOP:** before any verification work.
 
-### A3: verify and trace the matches
+### A3: verify and trace the matches — DONE 2026-12-06 (EXP-017 parts 3–5; ADR-0014: A4 uses MedSAM + perturbation probe, no PMC-OA arm)
 - **Inputs:** A2 candidates and `pmc_oa.jsonl` (captions, PMC IDs).
 - **Do:**
   - pixel-check each candidate (NCC/SSIM after the best transform);

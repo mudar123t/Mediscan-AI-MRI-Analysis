@@ -27,3 +27,12 @@ First half of A3 done; **STOP: waiting for human labels** and Kareem's decisions
 - Reviewed counting (`--step count --final`): 44/46 verified confirmed; Figshare unchanged (20 slices, 18 patients); 20 articles; stage-2 miss 6/300 → ≈ 286 [131, 613] missed copies, mostly tumour-free images (two look stretched [I]).
 - A3 → A4: MDE 0.209 ≫ 0.05 and cannot reach 0.05 even with all 233 patients exposed → documented-exposure arm (MedSAM) + perturbation probe.
 - Intra-rater re-label sheet built (`outputs/exp017/relabel/review.html`, 106 items, new IDs, own storage key); to be done ≥ 1 day later.
+
+## Closing (23:10–23:40)
+- Re-label received (same evening, deviation from "≥ 1 day"): intra-rater κ 0.959 (104/106).
+- Kareem: exploratory check "if it is better and cheap go for it" → amendment 6 committed first (`a37da1d`); gate on labelled pairs failed (1/6 misses recovered) → not run on all candidates (≈ 1 min spent).
+- Kareem: direction-of-copying check "yes" → Europe PMC core metadata for the 6 pre-2020 articles: the 2012 Figshare match is the creators' own paper (Yang W, Feng Q, Southern Medical University) [I]; 2014–2017 Nickparvar matches are case reports that predate the Kaggle set (paper → dataset) [I].
+- HANDOFF rewritten for a clean A4 start; plan-A-B A3 marked done; thesis-plan §10 item 11 added.
+
+## Outcome
+**A3 done.** Next: A4 (EXP-018 pre-spec) per ADR-0014.

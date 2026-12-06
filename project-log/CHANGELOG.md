@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A3 closed: κ, exploratory variant, direction of copying
+- Intra-rater κ 0.959 (106 items; re-label same evening, logged as a deviation from amendment 2).
+- Amendment 6 (`a37da1d`, exploratory affine stage-2 variant): gate failed on labelled pairs (1/6 misses) → not run; miss estimate stands.
+- Direction of copying: the 2012 Figshare match is the dataset creators' own paper (origin); later republications = 16 Figshare slices / 14 patients in 7 articles; Nickparvar contains figures from 2014–2017 case reports.
+- EXP-017 part 5; thesis-plan §10 item 11; plan-A-B A3 marked done; HANDOFF rewritten for A4.
+
 ## 2026-12-06 — A3 review done: EXP-017 part 4, ADR-0014
 - Single-rater review (529 items): 44 confirmed PMC copies / 20 articles; Figshare 20 slices, 18/233 patients; stage-2 PPV 0.957, miss rate 2.0 % (≈ 286 missed copies) → lower bound.
 - ADR-0014: strong within-set merge; stricter decoys; A4 = MedSAM documented-exposure arm + perturbation probe (MDE 0.209 ≫ 0.05).
