@@ -48,3 +48,13 @@ Session A1 of [plan-A-B.md](../plan-A-B.md): write the detector (`src/mediscan/d
 - Amendment 2 committed before any repair work (`1dfedaf`); audit and repair scripts committed (`3026984`).
 - Audit results: G1 330 strong / 30 borderline / 373 none of the 733 "clean" BDNeuro images; G2 26 PID pairs to review.
 - **Waiting for Kareem's labels** (review page, 96 items); then the one repair round and the one re-test.
+
+## Repair round and close (same day)
+- Kareem labelled all 96 items. The ground truth removes 359 BDNeuro copies and merges 9 same-subject PID pairs.
+- Repair (dev): m 20, ν 0.85, gutter-only V-split. Re-test: core recall 0.961, HN 0/552, 0 background flags, scan ≈ 3.0 h → **gate PASS** (details in EXP-016).
+- 106 tests pass.
+
+## Open questions for Kareem (A1 STOP)
+1. Accept the repaired detector for A2 (the PMC-OA scan, about 3 h stage 1 plus download and verification; announced before the run)?
+2. Order: do the two new checks first (EXP-012 external recompute on the 374 truly clean images; cvind fold-leakage sensitivity), or follow the plan (B1 next)? Both are CPU-only and short [I], and both change thesis numbers.
+3. Note for EXP-017: BDNeuro joins the DB only as the 374 truly clean images; BRISC and Nickparvar need the same copy audit against Figshare before the scan (they contain Figshare copies according to Uddin & Ferdouse).

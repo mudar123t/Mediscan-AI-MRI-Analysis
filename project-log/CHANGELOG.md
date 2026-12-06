@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-06 — A1 closed: EXP-016 gate passes after the one repair round
+- Kareem's review (96/96 items): G1 strong 20/20 and none 20/20 confirmed, borderline 29/30 copies → 359/733 "clean" BDNeuro images removed as Figshare copies; G2: 9 same-subject PID pairs (5 groups span cvind folds).
+- Original detector under the corrected ground truth: HN 6/552 (still fails). Repair (dev): m 20, ν 0.85, gutter-only V-split adopted. One re-test: core recall 0.961 [0.953, 0.967], HN 0/552, 0 background flags, scan ≈ 3.0 h → **all 4 gate conditions pass**.
+- `family_table(keep=...)` fix (dropped positives had been counted as misses); the deterministic re-run gives identical thresholds and outcomes.
+- Consequences flagged: EXP-012's external set must be recomputed on the 374 truly clean images; cvind fold leakage needs a sensitivity check.
+
 ## 2026-12-06 — A1 follow-up: Kareem's answers; amendment 2; ground-truth audits
 - Kareem chose A with a human review (C), the BDNeuro check before the repair, a precise check of the Figshare IDs, and "do the better" for panels. EXP-016 amendment 2 was committed before any repair work (`1dfedaf`).
 - `verify.local_verify(affine=True)` (stretched copies) now also returns the transform; 26 tests pass. New `scripts/audit_exp016_groundtruth.py` (G1, G2 and an HTML review page) and `scripts/repair_exp016.py` (corrected ground truth, the one repair round, gutter-only V-split); the repair is not run yet.

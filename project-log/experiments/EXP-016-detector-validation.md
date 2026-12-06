@@ -221,3 +221,40 @@ Files: [audit_summary.json](EXP-016-detector-validation/audit_summary.json), [au
 - **G1:** of the 733 "clean" BDNeuro images, **330 are strong** Figshare matches, 30 borderline and 373 none.
 - **G2:** 287 Figshare slice pairs across different PIDs pass the review rule (≥ 12 inliers, NCC ≥ 0.85). This gives 26 PID pairs to review: 18 from `MR…` base groups and 8 others, including 4 numeric-ID pairs such as 103257 ↔ 103837, with 22 passing slice pairs.
 - Review: 96 items (G1: all 30 borderline + 20 random strong + 20 random none; G2: all 26 pairs), shuffled, with no scores shown.
+
+### Kareem's review and the repair round (2026-12-06; labels committed before the repair run)
+Files: [audit_review_labels.csv](EXP-016-detector-validation/audit_review_labels.csv) (96/96 labelled), [results_repair.json](EXP-016-detector-validation/results_repair.json), [thresholds_repair.json](EXP-016-detector-validation/thresholds_repair.json).
+
+**Review vs the automatic classes.**
+- G1: strong 20/20 copies, none 20/20 different, borderline 29/30 copies. With no error in the strong sample, the rule removes **359 of the 733 "clean" BDNeuro images (49 %) as Figshare copies**.
+- G2: 9 PID pairs are "same subject", 1 unsure, 16 different. Kareem labelled `MR049019C/G` and 103257/103837 as different subjects, against Claude's eye guess.
+- **5 subject groups span different cvind folds** [V folds; same subject by Kareem's labels]: 111710/97793, MR026175C/E, MR029209E+G/I, MR040240B/D and MR050687/C. Cheng's patient-wise folds therefore leak for about 170 slices.
+
+**The original frozen detector under the corrected ground truth (test):**
+- HN false matches 6/552 = 1.1 %, Wilson [0.5 %, 2.35 %] → condition 2 **still fails**;
+- core recall 0.961 (2,582/2,688; 450 positives per half dropped because their source was removed).
+
+**The repair round (dev only).**
+- The τ1 rule is unchanged: τ1 = 0.561.
+- (m, ν) re-selected: **m = 20, ν = 0.85**. 12 grid points met the constraints (zero corrected dev HN false matches, zero unconfirmed background flags).
+- **Gutter-only V-split adopted**: dev F8 recall 0.07 → 0.87 at 1.18 embeddings per background image (≤ 2.0).
+
+**The one re-test (test half):**
+- Core recall **0.961 (2,582/2,688), Wilson [0.953, 0.967]**. Equal to the original by coincidence (+2 F3, +2 F4, −1 F9); checked by recomputation.
+- HN false matches **0/552, Wilson [0, 0.69 %]**. 10 HN matches are same-subject slices (Kareem's labels), which are not false.
+- Background flags: 0/10,000.
+- Projected scan time: 2.53 h × 1.18 ≈ **3.0 h**.
+- Per family: F1, F2, F6 1.000; F5 0.989; F7 0.994; **F8 panels 0.991** (was 0.08); F3 0.84 (0.97 / 0.85 / 0.69 at 90 / 80 / 70 %); F4 0.89 (192 px 1.00, 128 px 0.79); F9 0.883.
+- Weakest: BDNeuro-sourced F3 (0.60) and F9 (0.62).
+- **Gate: all four conditions PASS after the one pre-specified repair round.**
+
+**How to report it (honesty):**
+- the first test run failed (results.json);
+- the ground truth was corrected afterwards (amendment 2, by human review), and the one repair round was tuned on dev only;
+- both runs are reported.
+- Limitation: G1 used the same SIFT verifier to propose copies. Every borderline case and a random sample of strong and none cases were checked by a human, with no disagreement in the samples.
+- The family table in the first `results_repair.json` counted dropped positives as misses. It was fixed and the script re-run; the deterministic re-run gave identical thresholds and outcomes. Only the reporting changed.
+
+**Consequences outside EXP-016 (to discuss; not done here):**
+- (1) EXP-012's "733 truly new" BDNeuro images are 49 % Figshare copies, so the external results (crop32 0.845 etc.) must be recomputed on the 374 remaining images.
+- (2) The cvind fold leakage (about 170 slices) needs a sensitivity check of the EXP-002/003 numbers from the stored predictions.

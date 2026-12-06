@@ -412,11 +412,14 @@ def scores_for(emb: dict[str, np.ndarray], wh: E.Whitener, ctx: Ctx, split: bool
     return S.pooled_scores(units[keep], ctx.owner[keep], len(ctx.meta), db8, device)
 
 
-def family_table(ctx: Ctx, detected: set[int]) -> dict[str, Any]:
+def family_table(ctx: Ctx, detected: set[int], keep: set[int] | None = None) -> dict[str, Any]:
+    """Recall per family, sub-level and dataset; ``keep`` restricts the positives (e.g. after dropping some)."""
     t: dict[str, Any] = {}
     meta = ctx.meta
     for fam in T.FAMILIES:
         rows = np.flatnonzero((meta.kind == "pos") & (meta.family == fam))
+        if keep is not None:
+            rows = np.array([r for r in rows if r in keep], int)
         t[fam] = M.rate(sum(int(r in detected) for r in rows), len(rows))
         if fam in ("F2", "F3", "F4", "F6"):
             for lvl in sorted(meta.level[rows].unique()):
@@ -425,7 +428,8 @@ def family_table(ctx: Ctx, detected: set[int]) -> dict[str, Any]:
         for ds in ("figshare", "bdneuro"):
             rr = rows[meta.dataset[rows].to_numpy() == ds]
             t[f"{fam}:{ds}"] = M.rate(sum(int(r in detected) for r in rr), len(rr))
-    t["core_pooled"] = M.rate(sum(int(r in detected) for r in ctx.core), len(ctx.core))
+    core = ctx.core if keep is None else [r for r in ctx.core if r in keep]
+    t["core_pooled"] = M.rate(sum(int(r in detected) for r in core), len(core))
     return t
 
 

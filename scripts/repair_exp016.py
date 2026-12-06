@@ -165,7 +165,7 @@ def main() -> None:
         c.save_cache()
         ver = decide(c, pairs, m, nu, split, cfg)
         det = set(ver)
-        ft = family_table(c, det)
+        ft = family_table(c, det, keep=set(run.pos.tolist()))
         core = M.rate(sum(int(r in det) for r in run.core), len(run.core))
         bg = [r for r in c.bg if r in det]
         return {"core_recall": core, "recall_by_family": ft, "hn": run.hn_outcome(ver),
