@@ -54,13 +54,18 @@ def signals(ref: np.ndarray, masks: np.ndarray) -> dict[str, float]:
 
 
 class MedSAM:
-    """Thin wrapper: one image embedding, then any number of box prompts."""
+    """Thin wrapper: one image embedding, then any number of box prompts.
 
-    def __init__(self, device: str | None = None) -> None:
+    ``model_id`` defaults to MedSAM; EXP-018 also loads its unexposed parent ``facebook/sam-vit-base``
+    (same architecture) through the same code path.
+    """
+
+    def __init__(self, device: str | None = None, model_id: str = MODEL_ID) -> None:
         from transformers import SamModel
 
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.model = SamModel.from_pretrained(MODEL_ID).to(self.device).eval()
+        self.model_id = model_id
+        self.model = SamModel.from_pretrained(model_id).to(self.device).eval()
 
     @torch.no_grad()
     def embed(self, img_u8: np.ndarray) -> torch.Tensor:

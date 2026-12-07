@@ -1,0 +1,41 @@
+# EXP-018: MedSAM exposure effect (session A5).
+# Pre-specification: project-log/experiments/EXP-018-medsam-exposure-effect.md (approved 2026-12-06).
+# Nothing here is tuned on the outcome. Copied into outputs/exp018/ with every step.
+seed: 18
+paths:
+  figshare_mat: dataset/dataset/data
+  figshare_meta: data/processed/figshare_256/metadata.csv
+  figshare_masks256: data/processed/figshare_256/masks.npy     # orientation check only
+  unet_runs: runs/exp002c_unet_r34                              # fold*/pred_test.npz (out-of-fold U-Net, model R)
+  brisc_zip: dataset/external/brisc2025_v3/brisc2025.zip
+  brisc_cls_prefix: brisc2025/classification_task/
+  brisc_seg_prefix: brisc2025/segmentation_task/
+  attribution: project-log/experiments/EXP-017-pmcoa-scan/attribution.csv
+  brisc_ref256: outputs/exp017/attrib/ref256_brisc.npy          # 6,000 BRISC classification images at 256 (A2 cache)
+  work: outputs/exp018                                          # git-ignored
+  results: project-log/experiments/EXP-018-medsam-exposure-effect
+models:
+  medsam: wanglab/medsam-vit-base
+  sam: facebook/sam-vit-base
+sets:
+  near_identity: {max_rot_deg: 2.0, max_scale_dev: 0.05}        # X: not mirrored, |rot| <= 2 deg, scale +-5 %
+  sift: {lowe_ratio: 0.75, ransac_reproj_px: 3.0}               # EXP-016 local_verify defaults (similarity)
+  cluster_corr64: 0.96                                          # U clusters: within-BRISC rule-(a) edges
+  set_codes: {X: 1, U: 2, F: 3}                                 # RNG stream id "arm" of the jitter seeds
+  # Mirrored BRISC copies (left-right; found in A5: 2,017 of 2,857) are excluded by the frozen near-identity
+  # rule. Setting these to true uses them mirrored back (lossless) -- only by a dated amendment (Kareem).
+  allow_mirrored: {X: false, F_e2: false}
+g0:
+  min_ncc: 0.90               # (a) registration: warped BRISC image vs Figshare image
+  independence_dice: 0.95     # (b) median Dice(Figshare mask, warped BRISC mask) >= this -> E2 not run
+  n_overlays: 30              # random pairs of the frozen (non-mirrored) E2 population, for Kareem
+  n_overlays_mirrored: 10     # extra sheet: mirrored copies mirrored back (information for an amendment)
+inference:
+  perturbations: [orig, hflip, rot5, scale09]
+  jitter: {k: 8, max_px: 20.0}
+  chunk: 100                  # items per resumable unit file
+  probe_items: 50
+analysis:
+  n_boot: 2000
+  alpha: 0.05
+  planes: [ax, co, sa]
