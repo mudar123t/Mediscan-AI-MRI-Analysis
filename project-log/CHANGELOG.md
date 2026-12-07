@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — A5 accepted; branches pushed
+- Kareem accepted the EXP-018 results and limitations. Pushed `research/a-fm-exposure` (A0–A5, B1–B2) and the local-only branches it contains (`chore/license`, `docs/thesis-full-draft`, `exp/m1-r3-seg-helps`, `research/b-conditional-conformal`); `main` unchanged.
+
 ## 2026-12-07 — A5 done: EXP-018 results (no detectable exposure effect)
 - Run 11:08–12:18 (MedSAM 33.4 + SAM 35.3 min, no retry). E1 +0.001 [−0.039, +0.041], E2 +0.015 [−0.003, +0.031], P flip +0.001 [−0.038, +0.036]; Holm 1.00 / 0.28 / 1.00. E2 class pattern and MedSAM level gap reported.
 - New `figure` step in `scripts/run_exp018.py`; results.json + forest figure tracked; EXP-018 results, results-summary row, thesis-plan §10 item 12, plan-A-B A5 done.

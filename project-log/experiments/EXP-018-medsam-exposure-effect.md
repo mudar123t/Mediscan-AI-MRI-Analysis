@@ -114,7 +114,7 @@ The pre-spec expected "≤ 708" X and "~2,800" F, so the mirror exclusion was no
 - (b) Independence: median Dice(Figshare mask, warped BRISC mask) **0.900** [IQR 0.825–0.936] (glioma 0.804, meningioma 0.933, pituitary 0.873); 14.8 % of pairs ≥ 0.95; BRISC/Figshare area ratio 1.03 → **< 0.95, so E2 runs.** Mirrored-back pairs: median 0.861.
 - (a) by eye: 30 random overlays `outputs/exp018/g0/g0_overlays.png` (+ 10 mirrored-back, `g0_overlays_mirrored.png`) **PENDING Kareem's look.** Claude's look [I]: all aligned; the mask differences are annotation style (Figshare glioma outlines larger and polygonal, BRISC tighter on enhancement; #518 the two masks mark different structures, Dice 0).
 
-## Results (run 2026-12-07 11:08–12:18, session A5) [V]
+## Results (run 2026-12-07 11:08–12:18, session A5; accepted by Kareem 2026-12-07) [V]
 **Run:** `bash scripts/run_exp018.sh` at commit `859b139` (amendment 1 approved); config `configs/exp018.yaml` (copied to `outputs/exp018/config_*.yaml`); seed 18; RTX 3050 Laptop 4 GB; MedSAM 33.4 min + SAM 35.3 min, no retry needed; 7,637 embeddings per model, all units complete. Outputs: [results.json](EXP-018-medsam-exposure-effect/results.json), [fig_exp018_forest.png](EXP-018-medsam-exposure-effect/fig_exp018_forest.png); per-unit records and packed masks in `outputs/exp018/infer/` (local).
 **Samples:** X 698 meningioma (82 subjects; 358 mirrored back), U 242 (125 clusters), F 2,857 (204 subjects, all G0-ok). Cluster bootstrap, 2,000 resamples.
 
