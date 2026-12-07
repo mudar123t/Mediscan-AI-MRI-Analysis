@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — A5 done: EXP-018 results (no detectable exposure effect)
+- Run 11:08–12:18 (MedSAM 33.4 + SAM 35.3 min, no retry). E1 +0.001 [−0.039, +0.041], E2 +0.015 [−0.003, +0.031], P flip +0.001 [−0.038, +0.036]; Holm 1.00 / 0.28 / 1.00. E2 class pattern and MedSAM level gap reported.
+- New `figure` step in `scripts/run_exp018.py`; results.json + forest figure tracked; EXP-018 results, results-summary row, thesis-plan §10 item 12, plan-A-B A5 done.
+
+## 2026-12-07 — A5: amendment 1 approved, GPU run started
+- Kareem: mirrored copies (mirrored back) in E2 and X; G0 overlays "Registration OK"; go. Config `sets.allow_mirrored` true; G0 re-run on 2,857 pairs (median mask Dice 0.875 → E2 runs). Committed `859b139` before the run.
+- `bash scripts/run_exp018.sh` started 11:08 (≈ 65 min; 7,637 embeddings per model); HANDOFF marks the run as in progress.
+
 ## 2026-12-07 — A5 part 1: EXP-018 code, sets, gate G0, timing probe (no outcome run)
 - Code: `src/mediscan/exposure/` (geometry, stats), `scripts/run_exp018.py`, `scripts/run_exp018.sh`, `configs/exp018.yaml`, `tests/test_exposure.py` (19 tests); `MedSAM(model_id=...)` so SAM ViT-B uses the same path. SAM ViT-B downloaded (commit `70c1a07f`).
 - Sets: U 242 meningioma; 2,017/2,857 BRISC copies are mirrors → X 340 / F 840 under the frozen rule (698 / 2,857 with mirrors undone). G0: NCC min 0.9935; mask agreement median Dice 0.900 → E2 runs. Probe ≈ 35 min GPU (≈ 63 min with mirrors).

@@ -115,7 +115,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
 - **Time:** one session.
 - **STOP:** Kareem approves the design.
 
-### A5: run the effect study (EXP-018)
+### A5: run the effect study (EXP-018) — DONE 2026-12-07 (no detectable exposure effect in any primary arm; amendment 1: mirrored copies used)
 - **Do:** the runs from the approved design, with patient-bootstrap CIs.
 - **Time:** an estimated 2–6 h of GPU in total [I]; confirmed in A4 and announced before the run.
 - **Outputs:** EXP-018 results, figures and the conclusion.

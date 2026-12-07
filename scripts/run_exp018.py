@@ -609,17 +609,69 @@ def unet_delta(cfg: dict, items: pd.DataFrame, ok: list[int]) -> pd.DataFrame:
     return pd.DataFrame({"item_id": ok, "v": v})
 
 
+# ============================================================================ figure
+FOREST = [  # (key in results.json section, label, primary?)
+    ("primary", "E1", "E1 image exposure (X vs U, meningioma)", True),
+    ("primary", "E2", "E2 annotation exposure (Figshare vs BRISC mask)", True),
+    ("primary", "P_hflip", "P horizontal flip (X vs U)", True),
+    ("secondary", "E2_glioma", "E2 glioma", False),
+    ("secondary", "E2_meningioma", "E2 meningioma", False),
+    ("secondary", "E2_pituitary", "E2 pituitary", False),
+    ("secondary", "P_rot5", "P rotation +5 deg", False),
+    ("secondary", "P_scale09", "P rescale 0.9", False),
+    ("secondary", "P_hflip_F_vs_U", "P flip, Figshare originals vs U", False),
+]
+
+
+def step_figure(cfg: dict) -> None:
+    """Forest plot of the difference-in-differences (MedSAM minus SAM), 95 % cluster-bootstrap CIs."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    res = json.loads((P(cfg)["res"] / "results.json").read_text())
+    rows = [(lab, res[sec][key], prim) for sec, key, lab, prim in FOREST if key in res[sec]]
+    ink, muted = "#1f2328", "#6e7781"
+    fig, ax = plt.subplots(figsize=(7.2, 0.42 * len(rows) + 1.2), dpi=200)
+    for i, (lab, v, prim) in enumerate(rows):
+        y = len(rows) - 1 - i
+        c = ink if prim else muted
+        ax.plot([v["ci_low"], v["ci_high"]], [y, y], color=c, lw=2, solid_capstyle="round")
+        ax.plot(v["estimate"], y, "o", ms=8 if prim else 6, color=c, mec="white", mew=1.5)
+        txt = f"{v['estimate']:+.3f} [{v['ci_low']:+.3f}, {v['ci_high']:+.3f}]"
+        if prim:
+            txt += f"  Holm p {v['p_holm']:.2f}"
+        ax.text(1.02, y, txt, transform=ax.get_yaxis_transform(), va="center", fontsize=7.5, color=ink)
+    ax.axvline(0, color=muted, lw=1, zorder=0)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1], fontsize=8)
+    for t, (_, _, prim) in zip(ax.get_yticklabels(), rows[::-1]):
+        t.set_fontweight("bold" if prim else "normal")
+    ax.set_xlabel("Difference-in-differences in Dice (MedSAM minus SAM ViT-B); > 0 = exposure advantage", fontsize=8)
+    ax.tick_params(axis="x", labelsize=8)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color="#d0d7de", lw=0.5)
+    ax.set_title("EXP-018: MedSAM shows no detectable advantage on its Figshare development data\n"
+                 "(bold = pre-specified primaries; grey = secondary, unadjusted)", fontsize=9, loc="left")
+    fig.tight_layout()
+    out = P(cfg)["res"] / "fig_exp018_forest.png"
+    fig.savefig(out, bbox_inches="tight")
+    print(f"wrote {out}", flush=True)
+
+
 # ============================================================================ main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", required=True)
-    ap.add_argument("--step", required=True, choices=["sets", "g0", "probe", "infer", "analyse"])
+    ap.add_argument("--step", required=True, choices=["sets", "g0", "probe", "infer", "analyse", "figure"])
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     cfg = load_config(a.config)
     save_config(cfg, a.config, a.step)
     {"sets": lambda: step_sets(cfg, a.workers), "g0": lambda: step_g0(cfg), "probe": lambda: step_probe(cfg),
-     "infer": lambda: step_infer(cfg), "analyse": lambda: step_analyse(cfg)}[a.step]()
+     "infer": lambda: step_infer(cfg), "analyse": lambda: step_analyse(cfg),
+     "figure": lambda: step_figure(cfg)}[a.step]()
 
 
 if __name__ == "__main__":

@@ -113,3 +113,36 @@ The pre-spec expected "≤ 708" X and "~2,800" F, so the mirror exclusion was no
 - (a) Registration: NCC (warped BRISC vs Figshare, 256²) min 0.9935, median 0.9983 on the 840 frozen pairs; 0 excluded (mirrored-back pairs: min 0.9934). Orientation check vs `figshare_256/masks.npy`: median Dice 1.000.
 - (b) Independence: median Dice(Figshare mask, warped BRISC mask) **0.900** [IQR 0.825–0.936] (glioma 0.804, meningioma 0.933, pituitary 0.873); 14.8 % of pairs ≥ 0.95; BRISC/Figshare area ratio 1.03 → **< 0.95, so E2 runs.** Mirrored-back pairs: median 0.861.
 - (a) by eye: 30 random overlays `outputs/exp018/g0/g0_overlays.png` (+ 10 mirrored-back, `g0_overlays_mirrored.png`) **PENDING Kareem's look.** Claude's look [I]: all aligned; the mask differences are annotation style (Figshare glioma outlines larger and polygonal, BRISC tighter on enhancement; #518 the two masks mark different structures, Dice 0).
+
+## Results (run 2026-12-07 11:08–12:18, session A5) [V]
+**Run:** `bash scripts/run_exp018.sh` at commit `859b139` (amendment 1 approved); config `configs/exp018.yaml` (copied to `outputs/exp018/config_*.yaml`); seed 18; RTX 3050 Laptop 4 GB; MedSAM 33.4 min + SAM 35.3 min, no retry needed; 7,637 embeddings per model, all units complete. Outputs: [results.json](EXP-018-medsam-exposure-effect/results.json), [fig_exp018_forest.png](EXP-018-medsam-exposure-effect/fig_exp018_forest.png); per-unit records and packed masks in `outputs/exp018/infer/` (local).
+**Samples:** X 698 meningioma (82 subjects; 358 mirrored back), U 242 (125 clusters), F 2,857 (204 subjects, all G0-ok). Cluster bootstrap, 2,000 resamples.
+
+### Primary (DiD in Dice, MedSAM minus SAM; Holm over three)
+| Arm | DiD [95 % CI] | MDE (80 %) | p | Holm p | Reading (pre-specified) |
+|---|---|---|---|---|---|
+| E1 image exposure (X vs U, plane-weighted) | +0.001 [−0.039, +0.041] | 0.058 | 0.97 | 1.00 | no detectable exposure advantage (≤ 0.041) |
+| E2 annotation exposure (Figshare vs BRISC mask) | +0.015 [−0.003, +0.031] | 0.024 | 0.092 | 0.28 | no detectable exposure advantage (≤ 0.031) |
+| P horizontal flip (X vs U, plane-weighted) | +0.001 [−0.038, +0.036] | 0.052 | 0.98 | 1.00 | no detectable exposure advantage (≤ 0.036) |
+
+### Secondary (unadjusted)
+- E1 unweighted +0.000 [−0.035, +0.038]; E1 jittered boxes −0.008 [−0.050, +0.033].
+- P: rot5 −0.003 [−0.022, +0.015]; scale 0.9 +0.003 [−0.028, +0.033]; hflip unweighted −0.008 [−0.040, +0.026]. On the exact Figshare training pairs (F, Figshare masks) vs U: hflip +0.006 [−0.030, +0.042], rot5 −0.018 [−0.040, +0.003], scale 0.9 −0.019 [−0.049, +0.012]. Jittered-box versions: all CIs include 0.
+- E2 by class: **glioma −0.028 [−0.059, −0.000], meningioma +0.012 [+0.005, +0.019], pituitary +0.075 [+0.057, +0.092]** (opposite signs; pooled ≈ 0). E2 jittered +0.013 [−0.004, +0.029].
+
+### Descriptive
+- Dice with exact GT box (BRISC masks): MedSAM X 0.797 / U 0.790; SAM X 0.945 / U 0.939. Both models gain the same ≈ 0.007 on the exposed images.
+- E2 per model, Δ = Dice vs Figshare mask − Dice vs BRISC mask: MedSAM −0.001 [−0.010, +0.008]; SAM −0.017 [−0.030, −0.002]; our U-Net (trained on Figshare's annotation style, slice unseen) **+0.039 [+0.027, +0.050]**. MedSAM does not lean towards the Figshare annotation the way a model trained on Figshare's labels does; the small positive DiD comes from SAM leaning towards the (tighter) BRISC masks.
+- Mean flip drops are ≤ 0.011 Dice for every model and group; rescale 0.9 costs MedSAM 0.023 (X) / 0.012 (U).
+- **Exploratory sanity check (not pre-specified):** MedSAM under-segments in this pipeline (median predicted/reference area 0.75 vs SAM 0.98) and scores below SAM even on Figshare originals with Figshare masks (meningioma 0.75 vs 0.94; glioma 0.54 vs 0.82). This matches EXP-011's GT-box check (0.818 on Figshare val). Mirrored-back X behave like non-mirrored X (MedSAM 0.792 vs 0.803).
+
+### Conclusion
+- **No detectable exposure effect in any primary arm.** MedSAM, documented as developed on Figshare, does not segment Figshare images (exact copies, re-encoded by BRISC) better than comparable unseen meningioma images, relative to its unexposed parent SAM (bound: ≤ 4.1 Dice points). It is not more fragile under a flip on exposed images (≤ 3.6), and it does not prefer the Figshare annotation over an independent re-annotation (≤ 3.1).
+- The E2 class pattern (pituitary +0.075, glioma −0.028) is secondary and unadjusted, and it could be annotation style rather than memory [I]. It is reported, not interpreted as exposure.
+
+### Limitations
+- About 20 % of Figshare cases were MedSAM tuning/validation cases (unknown which): the effect is diluted by up to ≈ 20 % [I].
+- [U] the orientation in which MedSAM's developers read the `.mat` files; the hflip probe is read two-sided.
+- The U clusters are a proxy for subjects (rule-(a) components).
+- The level gap (MedSAM < SAM, under-segmentation) means the results hold for the HF port with preprocessing variant B (as frozen); MedSAM's own reported numbers were not reproduced here.
+- Primary MDEs of 0.058 / 0.024 / 0.052: effects smaller than about 2–6 Dice points cannot be excluded.
