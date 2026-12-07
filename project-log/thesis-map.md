@@ -29,3 +29,8 @@ Maps log entries and findings to the semester-2 thesis sections. Semester-1 thes
 | 5 Results | `experiments/results-summary.md` | Master table | ongoing |
 | 6 Discussion — limitations of semester 1 | `00-project-understanding.md §8`, `EXP-000` conclusions | Leakage inflated accuracy by 0.11 (full image); predicted-ROI pipeline ≈ majority class | ready |
 | Appendix — reproducibility / engineering | `decisions/ADR-0001..0004`, `CHANGELOG.md` | Repo cleanup, workflow, logging, hooks | ready |
+| 3 Methodology — benchmark exposure (Track A) §3.11 | `experiments/EXP-016`, `EXP-017`, `EXP-018` pre-specs | Detector, PMC-OA scan, MedSAM vs SAM DiD design | done (v0.6) |
+| 5 Results — per-class conformal §5.6.4 | `experiments/EXP-020-conditional-conformal.md`, `results.json` | M0/M1/M2/M4 coverage, rule not met, shift/external collapse | done (v0.6) |
+| 5 Results — external test on 374 images §5.8; fold leakage §5.2 | `experiments/EXP-022-ground-truth-corrections.md`, `results_c1.json`, `results_c2.json` | R374 per fold; 0.931 → 0.845 → 0.756; non-leaky Dice 0.795 / 0.519 | done (v0.6) |
+| 5 Results — benchmark images in FM training data §5.11 | EXP-016 `results_repair.json`, EXP-017 `counts_reviewed.json`, EXP-018 `results.json`, `images/fig_exp018_forest.png` | Detector recall vs baselines; PMC-OA exposure; bounded null effect | done (v0.6) |
+| Paper (Track A) | `research/paper-outline-A.md`, `research/release-plan-A.md` | Outline for the supervisor; IDs-only release | draft |

@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — B3 + A6 (+ T): thesis v0.6, paper outline, release plan
+- Thesis sources (local, `docs/`) updated per thesis-plan §10 items 1–6, 8–12; built and saved as `docs/thesis/versions/Mediscan_AI_Thesis_v0.6.docx` + `src_v0.6/` (120 pages, 60 references). New §3.11, §5.6.4, §5.11 (Tables 5.9, 5.13–5.15, Figure 5.7); external results on 374 images; Uddin/Asare as confirmed audits; Shahriar and Xu positioned; non-leaky Dice main; objective 7; WP9; Appendix A rows.
+- `references.bib`: + `shahriar2026shortcut`, `lin2023pmcclip`, `oquab2023dinov2`, `xu2026contamination`. `images/fig_exp018_forest.png` (copy of the EXP-018 figure).
+- New `research/paper-outline-A.md` (supervisor STOP), `research/release-plan-A.md`; session log `sessions/2026-12-07-b3-a6-writeup.md`; plan-A-B B3/A6 marked done; thesis-plan §11; thesis-map rows.
+- Test suite: 139 passed; coverage 72 % of 2,286 statements.
+
 ## 2026-12-07 — Share bundle for a second computer
 - `SHARING.md`, `scripts/make_share_bundle.py` (packs only git-ignored files, per-file SHA-256 manifest), `scripts/unpack_share_bundle.py` (stdlib only; zip-slip guard; verifies every file), `project-log/claude-memory.md`. Bundle built to `C:/Users/shawa/Downloads/mediscan_share` (outside the repo) at `ad83585`: 01 datasets 1.42 GiB, 02 data 0.34, 03 runs 3.43, 04 outputs 0.23, 05 docs 0.06; fresh-clone unpack test: all 20,358 files verified (SHA-256).
 

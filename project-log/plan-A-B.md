@@ -121,7 +121,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
 - **Outputs:** EXP-018 results, figures and the conclusion.
 - **STOP:** review.
 
-### A6: write-up
+### A6: write-up — DONE 2026-12-07 (thesis v0.6; research/paper-outline-A.md; research/release-plan-A.md); STOP: supervisor reads the outline
 - **Do:**
   - write a thesis section (new §5.x or a chapter-6 subsection) plus Ch. 1 and Ch. 8 edits, and build v0.7;
   - write a paper outline (target: a MICCAI/MIDL workshop or the NeurIPS Datasets & Benchmarks track) for the supervisor;
@@ -163,7 +163,7 @@ B sessions do not depend on A, so either track can pause without blocking the ot
 - **Outputs:** EXP-020 results and figures.
 - **STOP:** review. Optional: new shift types (motion, bias field) as EXP-021, about 1–2 h of GPU, announced first. **B2 done 2026-12-06 (EXP-020); EXP-021 skipped (ADR-0013).**
 
-### B3: thesis integration
+### B3: thesis integration — DONE 2026-12-07 (thesis v0.6, §3.8, §5.6.4, Ch. 6 limitations)
 - Update §5 (referral), the Ch. 6 discussion and the Ch. 7 limitations. Build a new thesis version, together with or after A6.
 
 ---
