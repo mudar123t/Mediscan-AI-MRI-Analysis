@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — B3 + A6 accepted; tree cleaned
+- Kareem accepted B3 + A6 and the 9 choices made without asking (session log `sessions/2026-12-07-b3-a6-writeup.md`). HANDOFF set for the next session.
+- `.gitignore`: `/thesis requirement/` (university rules, forms and cover templates; kept local).
+
 ## 2026-12-07 — B3 + A6 (+ T): thesis v0.6, paper outline, release plan
 - Thesis sources (local, `docs/`) updated per thesis-plan §10 items 1–6, 8–12; built and saved as `docs/thesis/versions/Mediscan_AI_Thesis_v0.6.docx` + `src_v0.6/` (120 pages, 60 references). New §3.11, §5.6.4, §5.11 (Tables 5.9, 5.13–5.15, Figure 5.7); external results on 374 images; Uddin/Asare as confirmed audits; Shahriar and Xu positioned; non-leaky Dice main; objective 7; WP9; Appendix A rows.
 - `references.bib`: + `shahriar2026shortcut`, `lin2023pmcclip`, `oquab2023dinov2`, `xu2026contamination`. `images/fig_exp018_forest.png` (copy of the EXP-018 figure).

@@ -35,6 +35,8 @@ lightning_logs/
 
 # Semester documents (contain student IDs; kept local - see ADR-0002)
 /docs/
+# University rules, forms and cover templates (kept local)
+/thesis requirement/
 
 # Python caches and environments
 __pycache__/
