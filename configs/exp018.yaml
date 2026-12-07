@@ -24,7 +24,7 @@ sets:
   set_codes: {X: 1, U: 2, F: 3}                                 # RNG stream id "arm" of the jitter seeds
   # Mirrored BRISC copies (left-right; found in A5: 2,017 of 2,857) are excluded by the frozen near-identity
   # rule. Setting these to true uses them mirrored back (lossless) -- only by a dated amendment (Kareem).
-  allow_mirrored: {X: false, F_e2: false}
+  allow_mirrored: {X: true, F_e2: true}     # amendment 1 (Kareem, 2026-12-07)
 g0:
   min_ncc: 0.90               # (a) registration: warped BRISC image vs Figshare image
   independence_dice: 0.95     # (b) median Dice(Figshare mask, warped BRISC mask) >= this -> E2 not run

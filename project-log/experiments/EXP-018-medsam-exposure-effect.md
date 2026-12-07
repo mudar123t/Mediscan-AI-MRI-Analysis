@@ -89,7 +89,7 @@ MedSAM was developed on the Figshare brain-tumour dataset. Does it segment Figsh
 4. **[DECIDED: recommended option] Primary prompt:** exact GT box (recommended, MedSAM's protocol) / jittered boxes as primary.
 
 ## Amendments
-### Amendment 1 (2026-12-07, session A5): DRAFT, awaiting Kareem. Written before any MedSAM/SAM outcome was seen (only the CPU set building, gate G0 and a timing probe whose outputs were discarded have run)
+### Amendment 1 (2026-12-07, session A5): **APPROVED by Kareem 2026-12-07** — choice (iii) mirrored copies (mirrored back) in E2 and in X (E1 and P); 1a interpretations accepted; G0(a) overlays: "Registration OK"; go for the GPU run. Committed before the run. With (iii): X 698 meningioma / 82 subjects, F 2,857 / 204, all 2,857 pass G0(a); median Dice(Figshare mask, warped BRISC mask) 0.875 < 0.95 → E2 runs. The P secondary "F vs U" keeps the 340 non-mirrored F meningioma slices (frozen F population). Originally drafted as: Written before any MedSAM/SAM outcome was seen (only the CPU set building, gate G0 and a timing probe whose outputs were discarded have run)
 **1a. Factual corrections and interpretations of the frozen text (no choice needed, Kareem to confirm):**
 - U = 242 meningioma (not 241) + 15 pituitary + 0 glioma (not 1); planes 155 ax / 51 co / 36 sa (filename codes). Source: `attribution.csv` (240 Nickparvar-attributed + 2 "kept").
 - X selection order taken literally: per Figshare slice, the BRISC copy with the most inliers is chosen first, then the near-identity rule is applied (a slice whose best copy fails is dropped).
