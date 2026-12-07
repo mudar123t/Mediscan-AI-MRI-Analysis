@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — Share bundle for a second computer
+- `SHARING.md`, `scripts/make_share_bundle.py` (packs only git-ignored files, per-file SHA-256 manifest), `scripts/unpack_share_bundle.py` (stdlib only; zip-slip guard; verifies every file), `project-log/claude-memory.md`. Bundle built to `C:/Users/shawa/Downloads/mediscan_share` (outside the repo) at `ad83585`: 01 datasets 1.42 GiB, 02 data 0.34, 03 runs 3.43, 04 outputs 0.23, 05 docs 0.06; fresh-clone unpack test: all 20,358 files verified (SHA-256).
+
 ## 2026-12-07 — A5 accepted; branches pushed
 - Kareem accepted the EXP-018 results and limitations. Pushed `research/a-fm-exposure` (A0–A5, B1–B2) and the local-only branches it contains (`chore/license`, `docs/thesis-full-draft`, `exp/m1-r3-seg-helps`, `research/b-conditional-conformal`); `main` unchanged.
 

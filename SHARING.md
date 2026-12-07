@@ -15,14 +15,14 @@ Kareem shares a folder (Google Drive / OneDrive / USB) with `MANIFEST.json` and 
 
 | Part | Size (approx.) | Contents | Needed? |
 |---|---|---|---|
-| `01_datasets.zip` | 1.6 GB | Figshare `.mat` + `cvind.mat`, BRISC, Nickparvar, BDNeuro, semester-1 output | yes |
-| `02_data.zip` | 0.7 GB | processed arrays (`data/processed/…`) | yes |
-| `03_runs.zip` | 3.5 GB | trained weights, out-of-fold predictions, run logs | yes (retraining takes > 10 GPU hours) |
+| `01_datasets.zip` | 1.4 GB | Figshare `.mat` + `cvind.mat`, BRISC, Nickparvar, BDNeuro, semester-1 output | yes |
+| `02_data.zip` | 0.35 GB | processed arrays (`data/processed/…`) | yes |
+| `03_runs.zip` | 3.4 GB | trained weights, out-of-fold predictions, run logs | yes (retraining takes > 10 GPU hours) |
 | `04_outputs.zip` | 0.2 GB | EXP-018 outputs, cached weights, pilot outputs, demo examples | yes |
-| `05_docs.zip` | < 0.1 GB | thesis drafts (contain student IDs), university thesis rules, defence notes | for the write-up; **private** |
+| `05_docs.zip` | 0.06 GB | thesis drafts (contain student IDs), university thesis rules, defence notes | for the write-up; **private** |
 | `06_scan.zip` | ~6.5 GB | PMC-OA scan work files | only if present and only to re-run A1–A3 |
 
-Download all zips and `MANIFEST.json` into one folder **outside** the repository.
+Total ≈ 5.5 GB without part 06. Download all zips and `MANIFEST.json` into one folder **outside** the repository.
 
 ## 3. Unpack and verify (needs only Python 3, any version ≥ 3.9)
 From the repository root:
