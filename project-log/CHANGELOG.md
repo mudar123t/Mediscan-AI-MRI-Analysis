@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-07 — A5 part 1: EXP-018 code, sets, gate G0, timing probe (no outcome run)
+- Code: `src/mediscan/exposure/` (geometry, stats), `scripts/run_exp018.py`, `scripts/run_exp018.sh`, `configs/exp018.yaml`, `tests/test_exposure.py` (19 tests); `MedSAM(model_id=...)` so SAM ViT-B uses the same path. SAM ViT-B downloaded (commit `70c1a07f`).
+- Sets: U 242 meningioma; 2,017/2,857 BRISC copies are mirrors → X 340 / F 840 under the frozen rule (698 / 2,857 with mirrors undone). G0: NCC min 0.9935; mask agreement median Dice 0.900 → E2 runs. Probe ≈ 35 min GPU (≈ 63 min with mirrors).
+- EXP-018 amendment 1 DRAFT (facts, interpretations, mirror choice) awaiting Kareem; session log `sessions/2026-12-07-a5-exp018-setup.md`.
+
 ## 2026-12-06 — A4 closed: EXP-018 approved and frozen
 - Kareem: "approved" (all four recommended options). Status line and decided choice points recorded in EXP-018; HANDOFF points to A5; plan-A-B A4 marked done. Draft commit `7d1d4e7`.
 

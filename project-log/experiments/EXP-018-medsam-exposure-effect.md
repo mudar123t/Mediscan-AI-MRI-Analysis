@@ -89,4 +89,27 @@ MedSAM was developed on the Figshare brain-tumour dataset. Does it segment Figsh
 4. **[DECIDED: recommended option] Primary prompt:** exact GT box (recommended, MedSAM's protocol) / jittered boxes as primary.
 
 ## Amendments
-(none yet)
+### Amendment 1 (2026-12-07, session A5): DRAFT, awaiting Kareem. Written before any MedSAM/SAM outcome was seen (only the CPU set building, gate G0 and a timing probe whose outputs were discarded have run)
+**1a. Factual corrections and interpretations of the frozen text (no choice needed, Kareem to confirm):**
+- U = 242 meningioma (not 241) + 15 pituitary + 0 glioma (not 1); planes 155 ax / 51 co / 36 sa (filename codes). Source: `attribution.csv` (240 Nickparvar-attributed + 2 "kept").
+- X selection order taken literally: per Figshare slice, the BRISC copy with the most inliers is chosen first, then the near-identity rule is applied (a slice whose best copy fails is dropped).
+- Arm P uses E1's sets **with E1's plane post-stratification** (unweighted reported as secondary). The P secondary "F vs U" uses the F meningioma slices of the frozen population (Figshare masks, box = Figshare-mask box), also post-stratified by plane (the plane of the BRISC copy).
+- Boxes are taken from the 256 reference mask × 4 (as in EXP-011), for all arms. Jitter = each side moved **outward** by U(0, 20) px in 1024 coordinates (MedSAM training code enlarges the box); seed `[18, set code (X 1, U 2, F 3), index in set, j]`.
+- rot5 = +5° with OpenCV's sign (counter-clockwise), about the image centre.
+- Post-stratification target = U's observed plane shares, held fixed in the bootstrap.
+- If E2 were not run, Holm would run over the remaining primaries (not needed: G0b passed).
+
+**1b. Finding that changes the sample sizes [V, `outputs/exp018/sets/sets_summary.json`]:** of the 2,857 refitted best BRISC copies, **2,017 are left-right mirrors** of the Figshare slice; otherwise all are exact (|rotation| 99th pct 0.04°, scale ratio 0.9996–1.0003, 0 failed fits). The frozen near-identity rule excludes mirrors, so:
+| | frozen (no mirrors) | mirrors undone (lossless `fliplr`) |
+|---|---|---|
+| X (E1, P) meningioma | 340 images / 75 subjects | 698 / 82 |
+| F (E2) all classes | 840 / 176 | 2,857 / 204 |
+| GPU (probe, both models) | ≈ 35 min | ≈ 63 min |
+The pre-spec expected "≤ 708" X and "~2,800" F, so the mirror exclusion was not foreseen. A mirror is lossless to undo; for E2 the BRISC copy only supplies the mask, so a mirror is just part of the registration.
+**Choice for Kareem:** (i) keep as frozen; (ii) allow mirrored copies (mirrored back) in E2 only; (iii) allow them in E2 and in X (E1 and P). Code switch: `sets.allow_mirrored` in `configs/exp018.yaml` (now both false).
+**Caveat [U]:** in which orientation MedSAM's developers read the Figshare `.mat` files is unknown (it depends on their reader). If they saw it mirrored or transposed relative to our MATLAB-orientation rendering, then E1's "exposed" images are not pixel-identical to what MedSAM saw, and the sign of the hflip probe P would invert. The test stays valid as a two-sided asymmetry test; the interpretation would be stated with this caveat.
+
+**1c. Gate G0 (automatic parts) [V, `outputs/exp018/g0/g0.json`]:**
+- (a) Registration: NCC (warped BRISC vs Figshare, 256²) min 0.9935, median 0.9983 on the 840 frozen pairs; 0 excluded (mirrored-back pairs: min 0.9934). Orientation check vs `figshare_256/masks.npy`: median Dice 1.000.
+- (b) Independence: median Dice(Figshare mask, warped BRISC mask) **0.900** [IQR 0.825–0.936] (glioma 0.804, meningioma 0.933, pituitary 0.873); 14.8 % of pairs ≥ 0.95; BRISC/Figshare area ratio 1.03 → **< 0.95, so E2 runs.** Mirrored-back pairs: median 0.861.
+- (a) by eye: 30 random overlays `outputs/exp018/g0/g0_overlays.png` (+ 10 mirrored-back, `g0_overlays_mirrored.png`) **PENDING Kareem's look.** Claude's look [I]: all aligned; the mask differences are annotation style (Figshare glioma outlines larger and polygonal, BRISC tighter on enhancement; #518 the two masks mark different structures, Dice 0).
