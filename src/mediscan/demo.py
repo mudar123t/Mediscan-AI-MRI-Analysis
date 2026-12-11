@@ -155,6 +155,18 @@ def overlay_mask(image_u8: np.ndarray, mask: np.ndarray, color: tuple[int, int, 
     return rgb
 
 
+def overlay_compare(image_u8: np.ndarray, pred: np.ndarray, expert: np.ndarray,
+                    pred_color: tuple[int, int, int] = (42, 120, 214),
+                    expert_color: tuple[int, int, int] = (250, 204, 21)) -> np.ndarray:
+    """RGB image with the expert outline (yellow) and the predicted outline (blue), 2 px contours only."""
+    rgb = cv2.cvtColor(image_u8, cv2.COLOR_GRAY2RGB)
+    for m, c in ((expert, expert_color), (pred, pred_color)):
+        if m.any():
+            contours, _ = cv2.findContours((m > 0).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(rgb, contours, -1, c, 2)
+    return rgb
+
+
 def overlay_uncertainty(image_u8: np.ndarray, unc: np.ndarray, color: tuple[int, int, int] = (235, 104, 52)) -> np.ndarray:
     """RGB image tinted by pixel uncertainty (0 = transparent, 1 bit = full colour); one hue, light to strong."""
     rgb = cv2.cvtColor(image_u8, cv2.COLOR_GRAY2RGB).astype(np.float32)

@@ -26,3 +26,12 @@ copy_check:
   db_img256: outputs/exp017/stage2/db_img256.npy    # stage-2 DB images (256 px)
   db_thumbs8: outputs/exp017/stage2/db_thumbs8.npy  # stage-2 64x64 thumbnails, 8 orientations
   weights: outputs/models
+
+# Expert reference (added 2026-12-11): the Figshare expert mask and label of a slice the demo recognises
+# (exact pixel match, or a copy-check match that lines up in one of 8 flip/rotation orientations).
+# Switched off automatically when a file is missing.
+expert:
+  images: data/processed/figshare_256/images.npy
+  masks: data/processed/figshare_256/masks.npy
+  meta: data/processed/figshare_256/metadata.csv
+  min_ncc: 0.95

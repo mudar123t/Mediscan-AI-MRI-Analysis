@@ -46,11 +46,12 @@ A Gradio app runs the full pipeline on one uploaded slice:
 - the tumour type: the calibrated average of the crop classifier and the full-image classifier;
 - a conformal **"refer to a radiologist"** flag. By default it uses per-class calibration at α = 0.05 (recommended in [EXP-020](project-log/experiments/EXP-020-conditional-conformal.md), not certified); the standard rule of the thesis chapter 5 can be chosen under Settings;
 - a **training-data check**: the copy detector of [EXP-016](project-log/experiments/EXP-016-detector-validation.md) looks for the slice, or a flipped, rotated, cropped or resized copy of it, among the 3,064 Figshare slices and says whether the demo models were trained on it. It needs the detector files in `outputs/exp016` and `outputs/exp017` (not released) and is switched off without them;
+- a **comparison with the expert** for slices it recognises as Figshare slices (the provided examples, or an upload the training-data check matches, also flipped or rotated): the expert's outline drawn next to the model's, the Dice on that slice, and whether the answer matches the expert's tumour type. It reads `data/processed/figshare_256/` (made by the data pipeline; not released) and is switched off without it;
 - an "About the model" tab with the main results and their limits.
 
 It is a research prototype and **not a medical device**.
 
-![The demo: tumour type with per-class referral, training-data check and the image outputs](images/demo_app.png)
+![The demo on a held-out slice it gets wrong: tumour type with per-class referral, training-data check, comparison with the expert and the image outputs](images/demo_app.png)
 
 ![Demo outputs: predicted mask, uncertainty map and classifier input for an uncertain (top) and a confident (bottom) case](images/demo_outputs.png)
 

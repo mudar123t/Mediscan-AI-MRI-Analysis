@@ -6,7 +6,9 @@ Upload one brain-MRI slice (T1 contrast-enhanced, like the Figshare set). The ap
   default, or the standard rule of thesis Chapter 5 (M0);
 - a training-data check: the frozen Track A copy detector (EXP-016/017) looks for the slice, or an edited
   copy of it, among the 3,064 Figshare slices and says whether these models trained on it;
-- the predicted mask, the segmentation-uncertainty map and the crop the classifier saw.
+- the predicted mask, the segmentation-uncertainty map and the crop the classifier saw;
+- for a slice the demo recognises as a Figshare slice: the expert's outline next to the model's, the
+  Dice on that slice and the expert's tumour type, so the answer can be checked against the truth.
 Models and policy parameters: one cross-validation fold (configs/demo.yaml).
 
 Usage (from the repository root):
@@ -25,8 +27,9 @@ import gradio as gr
 import numpy as np
 
 from mediscan.dedup.lookup import CopyMatch, FigshareCopyChecker
-from mediscan.demo import (CLASS_NAMES, DemoResult, analyse, crop_box_view, load_params, overlay_mask,
-                           overlay_uncertainty, preprocess_upload)
+from mediscan.demo import (CLASS_NAMES, DemoResult, analyse, crop_box_view, load_params, overlay_compare,
+                           overlay_mask, overlay_uncertainty, preprocess_upload)
+from mediscan.expert import ExpertLookup, ExpertRef, dice
 from mediscan.pipeline import FoldModels
 from mediscan.utils.repro import load_config
 
@@ -69,7 +72,10 @@ CSS = """
            font-weight: 800; font-size: 1.05rem; }
 .ms-check.test .ms-icon { background: rgba(16,148,104,.14); color: #0d8a5f; }
 .ms-check.val .ms-icon, .ms-check.new .ms-icon, .ms-check.off .ms-icon { background: rgba(37,99,235,.12); color: #2563eb; }
-.ms-check.train .ms-icon { background: rgba(220,38,38,.12); color: #dc2626; }
+.ms-check.train .ms-icon, .ms-check.wrong .ms-icon { background: rgba(220,38,38,.12); color: #dc2626; }
+.ms-check.right .ms-icon { background: rgba(16,148,104,.14); color: #0d8a5f; }
+.ms-check.referred .ms-icon { background: rgba(217,119,6,.12); color: #b45309; }
+.ms-key { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 2px; }
 .ms-check b { display: block; margin-bottom: 2px; }
 .ms-check span { color: var(--body-text-color-subdued); font-size: .92rem; }
 .ms-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
@@ -82,7 +88,9 @@ CSS = """
 #ms-analyse { font-size: 1.02rem; }
 .ms-caption { color: var(--body-text-color-subdued); font-size: .86rem; margin: 2px 2px 0; }
 .dark .ms-ok { color: #34d399; } .dark .ms-refer, .dark .ms-pill.warn { color: #fbbf24; }
-.dark .ms-check.test .ms-icon { color: #34d399; } .dark .ms-check.train .ms-icon { color: #f87171; }
+.dark .ms-check.test .ms-icon, .dark .ms-check.right .ms-icon { color: #34d399; }
+.dark .ms-check.train .ms-icon, .dark .ms-check.wrong .ms-icon { color: #f87171; }
+.dark .ms-check.referred .ms-icon { color: #fbbf24; }
 .dark .ms-check.val .ms-icon, .dark .ms-check.new .ms-icon, .dark .ms-check.off .ms-icon { color: #60a5fa; }
 """
 
@@ -183,6 +191,46 @@ def check_card(m: CopyMatch | None, enabled: bool, fold: int) -> str:
             f'<div><b>{html.escape(title)}</b><span>{html.escape(text)}</span></div></div></div>')
 
 
+KEY_MODEL = '<span class="ms-key" style="background:#2a78d6"></span>'
+KEY_EXPERT = '<span class="ms-key" style="background:#facc15"></span>'
+
+
+def truth_card(r: DemoResult, ref: ExpertRef | None, enabled: bool, match: CopyMatch | None) -> str:
+    """The expert's label and outline for a recognised Figshare slice, compared with the system's answer."""
+    if not enabled:
+        kind, icon, title, text = ("off", "i", "Expert comparison not available",
+                                   "The Figshare files in data/processed/figshare_256 were not found.")
+    elif ref is None:
+        why = ("it matched a Figshare slice only as a cropped or resized copy, so the outlines cannot be laid "
+               "on top of each other" if match is not None else "it was not recognised as one of the 3,064 Figshare slices")
+        kind, icon, title, text = ("new", "i", "No expert answer for this image", f"There is no expert outline: {why}.")
+    else:
+        truth = CLASS_NAMES[ref.label]
+        d = dice(r.mask, ref.mask)
+        outline = (f"Outline overlap with the expert (Dice, this slice): {d:.2f}. "
+                   f"Images tab: model {KEY_MODEL} expert {KEY_EXPERT}.")
+        if r.answer is None:
+            kept = " / ".join(CLASS_NAMES[c] for c in r.conformal_set) or "none"
+            inside = "includes" if ref.label in r.conformal_set else "does not include"
+            kind, icon, title = ("referred", "?", f"Expert: {truth} · the system referred this slice")
+            text = f"Its plausible types ({kept}) {inside} the expert's type. "
+        elif r.answer == ref.label:
+            kind, icon, title, text = ("right", "✓", f"Expert: {truth} · the system's answer is correct", "")
+        else:
+            kind, icon, title = ("wrong", "✗", f"Expert: {truth} · the system's answer is wrong")
+            text = f"It answered {CLASS_NAMES[r.answer]} without referring: a confident error. "
+        src = f"Figshare slice {ref.row}" + ("" if ref.how == "exact" else ", turned to match the upload")
+        if match is not None and match.role == "train":
+            src += "; the models trained on this slice, so this is not a fair test"
+        return (f'<div class="ms-card"><div class="ms-kicker">Compare with the expert</div>'
+                f'<div class="ms-check {kind}"><div class="ms-icon">{icon}</div>'
+                f'<div><b>{html.escape(title)}</b><span>{html.escape(text)}{outline} '
+                f'({html.escape(src)}.)</span></div></div></div>')
+    return (f'<div class="ms-card"><div class="ms-kicker">Compare with the expert</div>'
+            f'<div class="ms-check {kind}"><div class="ms-icon">{icon}</div>'
+            f'<div><b>{html.escape(title)}</b><span>{html.escape(text)}</span></div></div></div>')
+
+
 def details_md(r: DemoResult, params: dict) -> str:
     view = lambda v: ", ".join(f"{CLASS_NAMES[c]} {r.probs[v][c]:.2f}" for c in range(3))  # noqa: E731
     return (f"**Mask quality.** {r.reason_route}\n\n"
@@ -197,7 +245,7 @@ def details_md(r: DemoResult, params: dict) -> str:
 
 # ----------------------------------------------------------------------------- app
 def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopyChecker | None,
-              examples: list[Path], preview: Path | None = None) -> gr.Blocks:
+              examples: list[Path], preview: Path | None = None, expert: ExpertLookup | None = None) -> gr.Blocks:
     fold = int(params["fold"])
 
     def run(image: np.ndarray | None, normalise: bool, rule: str, alpha: str):
@@ -207,8 +255,11 @@ def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopy
         x = preprocess_upload(gray) if normalise else _as_256(gray)
         r = analyse(x, models, params, float(alpha), rule)
         match = checker.check(gray) if checker is not None else None
+        ref = expert.find(x, match.row if match is not None else None) if expert is not None else None
         view = crop_box_view(x, r.mask) if int(r.mask.sum()) > 0 else x
-        return (verdict_card(r), check_card(match, checker is not None, fold), overlay_mask(x, r.mask),
+        compare = overlay_compare(x, r.mask, ref.mask) if ref is not None else None
+        return (verdict_card(r), check_card(match, checker is not None, fold),
+                truth_card(r, ref, expert is not None, match), overlay_mask(x, r.mask), compare,
                 overlay_uncertainty(x, r.uncertainty), view, details_md(r, params))
 
     with gr.Blocks(title="Mediscan AI") as demo:
@@ -231,17 +282,18 @@ def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopy
             with gr.Column(scale=7, min_width=360):
                 out_verdict = gr.HTML(EMPTY)
                 out_check = gr.HTML("")
+                out_truth = gr.HTML("")
                 with gr.Tabs():
                     with gr.Tab("Images"):
-                        gr.HTML('<div class="ms-caption">Blue: the predicted tumour outline. Orange: pixels where ' 
-                                'the three U-Nets disagree. Right: the 32 px context crop the classifier read.</div>')
+                        gr.HTML(f'<div class="ms-caption">Model outline {KEY_MODEL} (blue); expert outline '
+                                f'{KEY_EXPERT} (yellow, only for recognised Figshare slices). Orange: pixels where '
+                                'the three U-Nets disagree. Last: the 32 px context crop the classifier read.</div>')
                         with gr.Row():
-                            out_mask = gr.Image(label="Outline", height=250, show_label=True,
-                                                buttons=["fullscreen"])
-                            out_unc = gr.Image(label="Uncertainty", height=250,
-                                               buttons=["fullscreen"])
-                            out_view = gr.Image(label="Classifier crop", height=250,
-                                                buttons=["fullscreen"])
+                            out_mask = gr.Image(label="Model outline", height=250, buttons=["fullscreen"])
+                            out_cmp = gr.Image(label="Model vs expert", height=250, buttons=["fullscreen"])
+                        with gr.Row():
+                            out_unc = gr.Image(label="Uncertainty", height=250, buttons=["fullscreen"])
+                            out_view = gr.Image(label="Classifier crop", height=250, buttons=["fullscreen"])
                     with gr.Tab("How it decided"):
                         out_md = gr.Markdown("Run an analysis to see the details.")
                     with gr.Tab("About the model"):
@@ -249,7 +301,7 @@ def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopy
         gr.HTML('<div class="ms-foot">Mediscan AI · graduation project · trained on the public Figshare brain-tumour '
                 'set (Cheng et al., CC BY 4.0) · not for clinical use</div>')
 
-        outs = [out_verdict, out_check, out_mask, out_unc, out_view, out_md]
+        outs = [out_verdict, out_check, out_truth, out_mask, out_cmp, out_unc, out_view, out_md]
         btn.click(run, inputs=[inp, norm, rule, alpha], outputs=outs)
         inp.upload(lambda: True, outputs=norm)  # own images need normalisation; examples set it back to False
         if preview:
@@ -305,10 +357,11 @@ def main() -> None:
                         device=args.device, views=("crop32", "full"))
     checker = None if args.no_copy_check else FigshareCopyChecker.maybe(cfg.get("copy_check"), int(cfg["fold"]),
                                                                        models.device)
+    expert = ExpertLookup.maybe(cfg.get("expert"))
     examples = sorted(Path(cfg["examples_dir"]).glob("*.png"))
     print(f"models of fold {cfg['fold']} loaded on {models.device}; {len(examples)} examples; "
-          f"training-data check {'on' if checker else 'off'}")
-    build_app(models, params, cfg, checker, examples, args.preview).launch(server_name="127.0.0.1", server_port=args.port,
+          f"training-data check {'on' if checker else 'off'}; expert comparison {'on' if expert else 'off'}")
+    build_app(models, params, cfg, checker, examples, args.preview, expert).launch(server_name="127.0.0.1", server_port=args.port,
                                                              theme=theme(), css=CSS)
 
 
