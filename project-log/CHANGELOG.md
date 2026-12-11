@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-11 — Demo update: per-class referral, training-data check, new interface
+- `2a73fb8` feat: demo referral uses per-class conformal calibration (M1, α 0.05; ADR-0013) by default, standard rule optional; thresholds from EXP-020, verified by refitting (`scripts/export_demo_params.py`, `app/params_fold3.json` + `q_m1`); the answer of a one-class set is that class (EXP-020 scoring). New `mediscan.dedup.lookup`: the frozen EXP-016/017 copy detector checks the uploaded slice against the 3,064 Figshare slices and reports test / calibration / training role for the demo fold. Tests: `test_demo` 9, `test_lookup` 2; suite 144 passed.
+- `7b6d1ae` feat: redesigned Gradio interface (theme, verdict and check cards, tabs, About panel with verified numbers, settings, labelled examples, `--preview`); README demo section + `images/demo_app.png`.
+- Session log `sessions/2026-12-11-demo-v2.md`; thesis-plan §12 (Ch. 4 demo text to update). Branch `feature/demo-v2`.
+
 ## 2026-12-07 — B3 + A6 accepted; tree cleaned
 - Kareem accepted B3 + A6 and the 9 choices made without asking (session log `sessions/2026-12-07-b3-a6-writeup.md`). HANDOFF set for the next session.
 - `.gitignore`: `/thesis requirement/` (university rules, forms and cover templates; kept local).

@@ -185,3 +185,8 @@ Do not write these now; apply them in the final session (T merged with A6/B3).
 - Items 1–6 and 8–12 of §10 **applied** (details and the choices made without asking: `sessions/2026-12-07-b3-a6-writeup.md`). Built `versions/Mediscan_AI_Thesis_v0.6.docx` + `src_v0.6/`.
 - Structure changes: new §3.11 (Track A methods), §5.6.4 (EXP-020), §5.11 (Track A results); summary is §5.12; Tables 5.9–5.17 renumbered; Figure 5.7 (EXP-018 forest); objective 7; WP9.
 - Item 7 still open: cover month, CVs, Table 7.2 months (incl. WP9), ÖZET native check and length, lists of tables and figures, poster; WP9 responsible (default MS).
+
+## 12. Pending after the demo update (2026-12-11, branch `feature/demo-v2`)
+- Ch. 4 §4.5 (demo) and Figure 4.2 describe the old demo (standard referral at α 0.1, no training-data check). Update: per-class referral (M1, α 0.05) by default with the standard rule as an option; the answer of a one-class set is that class (can differ from the top probability under M1, as in EXP-020 scoring); training-data check with the frozen EXP-016/017 detector against the 3,064 Figshare slices (≈ 0.3 s per image; switched off without the outputs/ files); "About the model" tab. Screenshot: `images/demo_app.png`.
+- Ch. 4 test table: `test_demo` 6 → 9 tests; new `test_lookup` (2); suite 139 → 144. Module table: `dedup.lookup`. Ch. 3 F6 / N5 still hold (copy check adds ≈ 0.3 s).
+- Ch. 6/7 can mention the demo as the place where Track A and Track B reach the user.

@@ -42,3 +42,8 @@ The strongest results, figures and "wow" points for the final presentation, coll
 - EXP-008: `experiments/EXP-008-shift/accuracy_vs_severity.png` (ready).
 - M2 demo: `images/demo_outputs.png` (mask / uncertainty / classifier input for an uncertain and a confident case; ready). App UI screenshots: `images/demo_ui_referred.png` (meningioma misclassified as pituitary at 0.54 → empty conformal set → REFER: the safety net catching an error) and `images/demo_ui_confident.png` (pituitary 0.99, crop view, no referral).
 - EXP-010: `experiments/EXP-010-xai-diagnostic/attribution_shares.png`, `gradcam_examples.png` (ready).
+
+## Demo moments (2026-12-11, `feature/demo-v2`)
+- **Live "is this a fair test?" check.** Upload a mirrored or cropped copy of a training slice: the demo finds it (frozen Track A detector) and warns "Seen in training: not a fair test"; a held-out slice shows "a fair test". Ties the BDNeuro story (84 % copies) to the product. Source: `sessions/2026-12-11-demo-v2.md`.
+- **Per-class referral changes an answer.** Example `fold3_row185` (true meningioma): highest probability pituitary 72 %, but the per-class rule keeps only meningioma, and the demo answers meningioma. Source: same session log; EXP-020.
+- Screenshot: `images/demo_app.png`; open with an example already analysed: `app/demo_app.py --preview app/examples/fold3_row185_meningioma_full.png`.
