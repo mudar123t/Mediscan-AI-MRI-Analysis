@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-11 — Demo: comparison with the expert (Kareem chose "part 2")
+- feat: new `mediscan.expert` (`ExpertLookup`, `dice`, `dihedral`, `ncc`): finds the Figshare expert mask and label of a slice by exact pixel match, or, after a copy-check match, by lining up the upload with that row in one of 8 flip/rotation orientations (NCC ≥ 0.95, `configs/demo.yaml` `expert`). App: new "Compare with the expert" card (correct / referred / wrong, Dice on the slice, source row, "not a fair test" for training slices) and a "Model vs expert" image (blue model, yellow expert); Images tab now 2 × 2. Off when `data/processed/figshare_256/` is missing. Tests: new `test_expert` (5); suite 149 passed. README demo section + new `images/demo_app.png`.
+- Checked [V] with the fold-3 models (M1, α 0.05): rows 9, 739, 954 correct (Dice 0.96, 0.77, 0.90); row 185 correct type but Dice 0.00 (outline in the wrong place); row 8 wrong (glioma, not referred; it is referred at α 0.10). A fold-0 training slice mirrored / rotated 90° → mask found and turned (Dice 0.98 / 0.97, "not a fair test"); cropped to 80 % → no outline (stated in the card).
+
 ## 2026-12-11 — Demo update: per-class referral, training-data check, new interface
 - `2a73fb8` feat: demo referral uses per-class conformal calibration (M1, α 0.05; ADR-0013) by default, standard rule optional; thresholds from EXP-020, verified by refitting (`scripts/export_demo_params.py`, `app/params_fold3.json` + `q_m1`); the answer of a one-class set is that class (EXP-020 scoring). New `mediscan.dedup.lookup`: the frozen EXP-016/017 copy detector checks the uploaded slice against the 3,064 Figshare slices and reports test / calibration / training role for the demo fold. Tests: `test_demo` 9, `test_lookup` 2; suite 144 passed.
 - `7b6d1ae` feat: redesigned Gradio interface (theme, verdict and check cards, tabs, About panel with verified numbers, settings, labelled examples, `--preview`); README demo section + `images/demo_app.png`.
