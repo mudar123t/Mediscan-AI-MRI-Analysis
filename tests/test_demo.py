@@ -5,10 +5,11 @@ import numpy as np
 import pytest
 
 from mediscan.data.figshare import normalize_intensity, to_uint8
-from mediscan.demo import decide, overlay_mask, overlay_uncertainty, preprocess_upload
+from mediscan.demo import decide, overlay_mask, overlay_uncertainty, preprocess_upload, thresholds
 
 PARAMS = {"score": "ens:disagree", "fill": 0.9, "tau1": 0.2, "temps": {"crop32": 1.0, "full": 1.0},
-          "q": {"average@0.1": 0.6, "average@0.05": 0.9}}
+          "q": {"average@0.1": 0.6, "average@0.05": 0.9},
+          "q_m1": {"0.1": [0.6, 0.6, 0.6], "0.05": [0.95, 0.5, 0.2]}}
 
 
 def _rec(u, crop, full, area=100):
@@ -31,14 +32,36 @@ def test_mask_quality_note_and_missing_u():
     assert not d["used_crop"] and d["u"] == 0.9 and "no tumor region" in d["reason_route"]
 
 
-def test_conformal_referral_cases():
-    single = decide(_rec(0.0, [8, 0, 0], [8, 0, 0]), PARAMS, 0.1)          # p ~ 1 -> set {0}
+@pytest.mark.parametrize("rule", ["M0", "M1"])
+def test_conformal_referral_cases(rule):
+    # at alpha 0.1 both rules have threshold 0.6 for every class, so they must agree
+    single = decide(_rec(0.0, [8, 0, 0], [8, 0, 0]), PARAMS, 0.1, rule)          # p ~ 1 -> set {0}
     assert single["conformal_set"] == [0] and not single["refer"]
-    ambiguous = decide(_rec(0.0, [3, 3, -5], [3, 3, -5]), PARAMS, 0.1)    # two classes ~0.5 -> both in set
+    ambiguous = decide(_rec(0.0, [3, 3, -5], [3, 3, -5]), PARAMS, 0.1, rule)    # two classes ~0.5 -> both in set
     assert len(ambiguous["conformal_set"]) == 2 and ambiguous["refer"]
-    empty = decide(_rec(0.0, [1, 0.9, 0.8], [1, 0.9, 0.8]), PARAMS, 0.1)  # all 1 - p > 0.6 -> empty set
+    empty = decide(_rec(0.0, [1, 0.9, 0.8], [1, 0.9, 0.8]), PARAMS, 0.1, rule)  # all 1 - p > 0.6 -> empty set
     assert empty["conformal_set"] == [] and empty["refer"]
-    assert decide(_rec(0.0, [1, 0.9, 0.8], [1, 0.9, 0.8]), PARAMS, 0.05)["refer"]  # alpha 0.05 uses its own q
+
+
+def test_per_class_thresholds_differ_from_standard():
+    assert np.allclose(thresholds(PARAMS, 0.05, "M0"), 0.9)
+    assert np.allclose(thresholds(PARAMS, 0.05, "M1"), [0.95, 0.5, 0.2])
+    with pytest.raises(ValueError):
+        thresholds(PARAMS, 0.05, "M9")
+    # p ~ (0.08, 0.92, 0): M0 (q 0.9) excludes meningioma (1 - 0.08 > 0.9); M1 (q_men 0.95) includes it
+    rec = _rec(0.0, [0, 2.44, -20], [0, 2.44, -20])
+    assert decide(rec, PARAMS, 0.05, "M0")["conformal_set"] == [1]
+    assert decide(rec, PARAMS, 0.05, "M1")["conformal_set"] == [0, 1]
+    assert "per-class" in decide(rec, PARAMS, 0.05, "M1")["reason_refer"]
+
+
+def test_per_class_answer_can_differ_from_top_probability():
+    # p ~ (0.26, 0.02, 0.72), as in demo example row 185: M1 q (0.95, 0.5, 0.2) keeps only meningioma
+    rec = _rec(0.0, [3.6, 1.0, 4.6], [3.6, 1.0, 4.6])
+    d = decide(rec, PARAMS, 0.05, "M1")
+    assert d["pred"] == 2 and d["conformal_set"] == [0] and d["answer"] == 0 and not d["refer"]
+    assert "highest probability" in d["reason_refer"]
+    assert decide(rec, PARAMS, 0.05, "M0")["answer"] in (None, 2)  # M0 never answers against the top class
 
 
 def test_preprocess_matches_data_pipeline():

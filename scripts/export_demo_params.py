@@ -1,8 +1,11 @@
-"""Export the M2 demo's policy parameters and example slices for one fold.
+"""Export the demo's policy parameters and example slices for one fold.
 
 Parameters (temperatures, tau1, fill value, conformal thresholds) are fitted on the fold's
 **val** frame with ``policy_eval.fit_params`` and the EXP-006 frozen score, exactly as in
 EXP-006, and checked against the tau1 stored in EXP-006 ``results.json``.
+Per-class (M1, class-conditional) conformal thresholds of the averaged system are refitted on
+the same val frame with ``mediscan.conformal.fit`` and checked against the per-fold thresholds
+stored in EXP-020 ``results.json`` (ADR-0013: M1 at alpha 0.05 is the recommended variant).
 Examples: a few test-fold slices (never seen by that fold's models), chosen by fixed rules
 from EXP-006 ``test_routed.csv``: per class the first correctly classified slice routed to
 the crop; the first slice routed to the full image; the first referred slice (alpha 0.1).
@@ -22,9 +25,30 @@ import cv2
 import numpy as np
 import pandas as pd
 
+from mediscan import conformal as C
 from mediscan import policy_eval as pe
+from mediscan.metrics.cls import softmax
 from mediscan.demo import CLASS_NAMES
 from mediscan.utils.repro import load_config
+
+
+def m1_thresholds(va: pd.DataFrame, p: dict, k: int, exp020: Path) -> dict[str, list[float]]:
+    """Per-class thresholds of the averaged system, refitted on val and checked against EXP-020."""
+    y = va.y.to_numpy()
+    probs = {v: softmax(pe.logits(va, v) / p["temps"][v]) for v in ("crop32", "full")}
+    p_avg = pe.average_probs(probs)
+    u = va[p["score"]].fillna(p["fill"]).to_numpy()
+    stored = json.loads(exp020.read_text(encoding="utf-8"))["thresholds"]
+    out = {}
+    for alpha in (0.1, 0.05):
+        fit = C.fit("M1", p_avg, y, u, va.row.to_numpy(), alpha)
+        q = [float(fit["q"][c]) for c in range(3)]
+        ref = stored[f"fold{k}|main|average|a{alpha}|M1"]
+        ref = [float(ref[str(c)]) for c in range(3)]
+        if not all(math.isclose(a, b, rel_tol=1e-6) for a, b in zip(q, ref)):
+            raise SystemExit(f"M1 thresholds at alpha {alpha} differ from EXP-020: {q} vs {ref}")
+        out[str(alpha)] = q
+    return out
 
 
 def main() -> None:
@@ -40,8 +64,10 @@ def main() -> None:
     stored = float(exp006["fitted_per_fold"][str(k)]["tau1"])
     if not (p["tau1"] == stored or math.isclose(p["tau1"], stored, rel_tol=1e-9)):
         raise SystemExit(f"tau1 {p['tau1']} differs from EXP-006 {stored}")
+    q_m1 = m1_thresholds(frames["val"], p, k, Path(cfg["exp020_results"]))
     out = {"fold": k, "score": score, "fill": p["fill"], "tau1": p["tau1"],
            "temps": {v: float(t) for v, t in p["temps"].items()}, "q": {kk: float(v) for kk, v in p["q"].items()},
+           "q_m1": q_m1,
            "frac_crop_val": p["frac_crop_val"], "class_names": list(CLASS_NAMES),
            "ensemble_runs": cfg["ensemble_runs"], "source": "EXP-006 frozen protocol, fitted on val fold "
            f"{(k + 1) % 5} by scripts/export_demo_params.py"}

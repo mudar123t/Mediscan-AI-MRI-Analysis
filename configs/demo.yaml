@@ -1,11 +1,28 @@
-# M2 demo (plan §3.5). Policy parameters are the EXP-006 frozen-protocol values of one fold,
-# refitted on that fold's val data by scripts/export_demo_params.py (checked against EXP-006).
+# Demo (plan §3.5; updated 2026-12-11). Policy parameters are the EXP-006 frozen-protocol values of one fold,
+# refitted on that fold's val data by scripts/export_demo_params.py (checked against EXP-006), plus the
+# per-class (M1) conformal thresholds of EXP-020 (checked by refitting; ADR-0013).
 # Fold 3 is used because its fitted tau1 (0.254) actually routes: crop by default, full image when
 # the mask is uncertain. Fold 0's tau1 is -inf (always full image), which would hide the router.
 fold: 3
 exp006_results: project-log/experiments/EXP-006-router/results.json
+exp020_results: project-log/experiments/EXP-020-conditional-conformal/results.json
 ensemble_runs: [exp002c_unet_r34, exp002c_unet_r34_s1, exp002c_unet_r34_s2]
-alpha_default: 0.1
+# Referral defaults (ADR-0013): per-class calibration (M1) at alpha 0.05 is recommended, not certified.
+# "M0" = the standard (marginal) rule evaluated in thesis Chapter 5.
+rule_default: M1
+alpha_default: 0.05
 params_out: app/params_fold3.json
 examples_dir: app/examples          # git-ignored; slices from test fold 3 (never seen by fold-3 models)
 routed_csv: project-log/experiments/EXP-006-router/test_routed.csv
+
+# Training-data check: the frozen Track A copy detector (EXP-016 repair thresholds, EXP-017 DINOv2
+# database) applied to the 3,064 Figshare slices only. Switched off automatically when a file is missing.
+copy_check:
+  thresholds: project-log/experiments/EXP-016-detector-validation/thresholds_repair.json
+  query_db: project-log/experiments/EXP-017-pmcoa-scan/query_db.csv
+  figshare_meta: data/processed/figshare_256/metadata.csv
+  db8: outputs/exp017/db8_dinov2_s14.npy            # raw DINOv2 embeddings, 8 orientations (fp16)
+  whiten: outputs/exp016/emb_dinov2_s14.npz         # whitening sample (key "whiten")
+  db_img256: outputs/exp017/stage2/db_img256.npy    # stage-2 DB images (256 px)
+  db_thumbs8: outputs/exp017/stage2/db_thumbs8.npy  # stage-2 64x64 thumbnails, 8 orientations
+  weights: outputs/models

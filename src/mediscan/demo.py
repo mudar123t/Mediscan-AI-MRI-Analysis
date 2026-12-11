@@ -1,4 +1,4 @@
-"""M2 demo logic: one uploaded slice -> mask, uncertainty, routing decision, class, referral.
+"""Demo logic: one uploaded slice -> mask, uncertainty, mask-quality note, class, referral.
 
 Pure functions around ``mediscan.pipeline.FoldModels`` so the Gradio app stays thin.
 The policy parameters (temperatures, tau1, conformal thresholds) are the EXP-006
@@ -55,6 +55,7 @@ class DemoResult:
     pred: int
     confidence: float
     conformal_set: list[int]
+    answer: int | None                # the single class of a one-class set (the system's answer), else None
     alpha: float
     refer: bool
     reason_route: str
@@ -67,12 +68,28 @@ def _entropy_bits(p: np.ndarray) -> np.ndarray:
     return -(p * np.log2(p) + (1 - p) * np.log2(1 - p))
 
 
-def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
-    """Final decision for one record of ``FoldModels.infer`` (ADR-0011).
+RULES = {"M1": "per-class", "M0": "standard"}
+
+
+def thresholds(params: dict[str, Any], alpha: float, rule: str = "M1") -> np.ndarray:
+    """Conformal thresholds (one per class) of the averaged system for ``rule`` and ``alpha``.
+
+    M0 (standard, marginal LAC; thesis Ch. 5) uses one threshold for all classes; M1 (class-conditional,
+    EXP-020, ADR-0013) uses one threshold per class.
+    """
+    if rule == "M0":
+        return np.full(3, float(params["q"][f"average@{alpha}"]))
+    if rule == "M1":
+        return np.asarray(params["q_m1"][str(alpha)], dtype=float)
+    raise ValueError(f"unknown referral rule {rule!r}")
+
+
+def decide(rec: dict, params: dict[str, Any], alpha: float, rule: str = "M1") -> dict[str, Any]:
+    """Final decision for one record of ``FoldModels.infer`` (ADR-0011, ADR-0013).
 
     The prediction averages the calibrated probabilities of the crop32 and full-image classifiers;
-    the conformal referral uses the averaged probabilities. The mask-quality score u and the
-    router's choice (u <= tau1 -> crop) are reported as information only.
+    the conformal referral uses the averaged probabilities and the thresholds of ``rule``. The
+    mask-quality score u and the router's choice (u <= tau1 -> crop) are reported as information only.
     """
     score = params["score"]
     u_raw = rec.get(score, float("nan"))
@@ -84,7 +101,7 @@ def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
         probs[v] = softmax(lg[None] / float(params["temps"][v]))[0]
     probs["average"] = 0.5 * (probs["crop32"] + probs["full"])
     used_crop = bool(u <= tau1)
-    q = float(params["q"][f"average@{alpha}"])
+    q = thresholds(params, alpha, rule)
     cset = [int(c) for c in np.flatnonzero(1.0 - probs["average"] <= q)]
     pred = int(np.argmax(probs["average"]))
     quality = "trusted" if used_crop else "doubtful"
@@ -92,29 +109,37 @@ def decide(rec: dict, params: dict[str, Any], alpha: float) -> dict[str, Any]:
              "The prediction averages the 32 px context-crop and full-image classifiers.")
     if rec.get("pred_area", 1) == 0:
         route = "The segmenter found no tumor region, so the crop classifier also sees the full image. " + route
-    if len(cset) == 1:
-        refer, why = False, f"Conformal set at α = {alpha} is a single class ({CLASS_NAMES[cset[0]]}): no referral."
+    how = f"{RULES[rule]} calibration, α = {alpha}"
+    answer = cset[0] if len(cset) == 1 else None
+    if answer is not None and answer != pred:
+        # Possible with per-class thresholds only: the single class that passes its own threshold is the
+        # answer, as in the EXP-020 evaluation (an answered slice is scored by its one-class set).
+        refer, why = False, (f"Only {CLASS_NAMES[answer]} passes its own threshold ({how}), although "
+                             f"{CLASS_NAMES[pred]} has the highest probability: the answer is "
+                             f"{CLASS_NAMES[answer]}, no referral.")
+    elif answer is not None:
+        refer, why = False, f"Only one class is plausible ({CLASS_NAMES[answer]}; {how}): no referral."
     elif len(cset) == 0:
-        refer, why = True, (f"No class reaches the conformal threshold at α = {alpha} (atypical case): "
-                            "**refer to a radiologist**.")
+        refer, why = True, f"No class is plausible enough ({how}): an atypical case, refer to a radiologist."
     else:
         names = " / ".join(CLASS_NAMES[c] for c in cset)
-        refer, why = True, f"The conformal set at α = {alpha} is ambiguous ({names}): **refer to a radiologist**."
+        refer, why = True, f"More than one class is plausible ({names}; {how}): refer to a radiologist."
     return {"u": u, "tau1": tau1, "used_crop": used_crop, "probs": probs, "pred": pred,
-            "confidence": float(probs["average"][pred]), "conformal_set": cset, "refer": refer,
+            "confidence": float(probs["average"][pred]), "conformal_set": cset, "answer": answer, "refer": refer,
             "reason_route": route, "reason_refer": why}
 
 
-def analyse(image_u8: np.ndarray, models: Any, params: dict[str, Any], alpha: float = 0.1) -> DemoResult:
-    """Run the routed pipeline on one preprocessed uint8 (256, 256) slice."""
+def analyse(image_u8: np.ndarray, models: Any, params: dict[str, Any], alpha: float = 0.05,
+            rule: str = "M1") -> DemoResult:
+    """Run the pipeline on one preprocessed uint8 (256, 256) slice."""
     recs, arrays = models.infer(image_u8[None])
-    d = decide(recs[0], params, alpha)
+    d = decide(recs[0], params, alpha, rule)
     method = params["score"].split(":")[0]
     samples = arrays.get(f"samples_{method}", arrays["samples_det"])[:, 0]
     unc = _entropy_bits(samples.mean(0))
     return DemoResult(image=image_u8, mask=arrays["ref"][0].astype(np.uint8), uncertainty=unc, alpha=alpha,
                       extra={"record": recs[0]}, **{k: d[k] for k in ("u", "tau1", "used_crop", "probs", "pred",
-                                                                      "confidence", "conformal_set", "refer",
+                                                                      "confidence", "conformal_set", "answer", "refer",
                                                                       "reason_route", "reason_refer")})
 
 
