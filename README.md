@@ -38,15 +38,19 @@ pytest                             # data/GPU tests are skipped when the data or
 ```
 Semester-1 scripts are frozen in [`legacy/semester1/`](legacy/semester1/README.md).
 
-## 🖥️ Local demo (semester 2, M2)
+## 🖥️ Local demo (semester 2)
 A Gradio app runs the full pipeline on one uploaded slice:
 - the predicted tumour mask;
 - the segmentation-uncertainty map, from an ensemble of 3 U-Nets;
 - the mask-quality score and the 32 px context crop around the mask;
-- the class probabilities: the calibrated average of the crop classifier and the full-image classifier;
-- a conformal **"refer to a radiologist"** flag.
+- the tumour type: the calibrated average of the crop classifier and the full-image classifier;
+- a conformal **"refer to a radiologist"** flag. By default it uses per-class calibration at α = 0.05 (recommended in [EXP-020](project-log/experiments/EXP-020-conditional-conformal.md), not certified); the standard rule of the thesis chapter 5 can be chosen under Settings;
+- a **training-data check**: the copy detector of [EXP-016](project-log/experiments/EXP-016-detector-validation.md) looks for the slice, or a flipped, rotated, cropped or resized copy of it, among the 3,064 Figshare slices and says whether the demo models were trained on it. It needs the detector files in `outputs/exp016` and `outputs/exp017` (not released) and is switched off without them;
+- an "About the model" tab with the main results and their limits.
 
 It is a research prototype and **not a medical device**.
+
+![The demo: tumour type with per-class referral, training-data check and the image outputs](images/demo_app.png)
 
 ![Demo outputs: predicted mask, uncertainty map and classifier input for an uncertain (top) and a confident (bottom) case](images/demo_outputs.png)
 
@@ -56,7 +60,7 @@ gh release download demo-weights-fold3-v1 --repo mudar123t/Mediscan-AI-MRI-Analy
 unzip mediscan-demo-weights-fold3.zip      # restores runs/<run>/fold3/ and app/examples/ (Windows: Expand-Archive)
 python app/demo_app.py                     # open http://127.0.0.1:7860 (add --device cpu without a GPU)
 ```
-For the provided examples, untick "Apply intensity normalisation", because they are already preprocessed. If you trained the models yourself, `python scripts/export_demo_params.py --config configs/demo.yaml` refits the policy parameters and re-exports the examples.
+Clicking a provided example switches "Normalise intensities" off (they are already preprocessed); uploading your own image switches it back on. `--preview app/examples/<file>.png` opens the app with that example already analysed. If you trained the models yourself, `python scripts/export_demo_params.py --config configs/demo.yaml` refits the policy parameters and re-exports the examples.
 The demo uses the models of one cross-validation fold (`configs/demo.yaml`). Its example slices come from that fold's test patients. Example images: Figshare brain tumour dataset (Cheng et al., CC BY 4.0).
 
 ## 📊 Results (semester 2)
