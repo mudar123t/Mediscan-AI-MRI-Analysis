@@ -31,8 +31,11 @@ copy_check:
 
 # Expert reference (added 2026-12-11): the Figshare expert mask and label of a slice the demo recognises
 # (exact pixel match, or a copy-check match that lines up in one of 8 flip/rotation orientations).
-# Switched off automatically when a file is missing.
+# Without the dataset files it falls back to the example slices and their exported expert masks
+# (app/examples/masks, written by scripts/export_demo_params.py and shipped in the demo-weights zip).
 expert:
+  examples_dir: app/examples
+  example_masks: app/examples/masks
   images: data/processed/figshare_256/images.npy
   masks: data/processed/figshare_256/masks.npy
   meta: data/processed/figshare_256/metadata.csv

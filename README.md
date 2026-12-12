@@ -46,7 +46,7 @@ A Gradio app runs the full pipeline on one uploaded slice:
 - the tumour type: the calibrated average of the crop classifier and the full-image classifier;
 - a conformal **"refer to a radiologist"** flag. By default it uses per-class calibration ([EXP-020](project-log/experiments/EXP-020-conditional-conformal.md)) at α = 0.10, which with these models refers more cases (8.8 % vs 5.5 %) and gives fewer wrong answers (2.2 % vs 3.5 %) than α = 0.05, at lower coverage (0.890 vs 0.936); α = 0.05 can be chosen under Settings, as can the standard rule of the thesis chapter 5;
 - a **training-data check**: the copy detector of [EXP-016](project-log/experiments/EXP-016-detector-validation.md) looks for the slice, or a flipped, rotated, cropped or resized copy of it, among the 3,064 Figshare slices and says whether the demo models were trained on it. It needs the detector files in `outputs/exp016` and `outputs/exp017` (not released) and is switched off without them;
-- a **comparison with the expert** for slices it recognises as Figshare slices (the provided examples, or an upload the training-data check matches, also flipped or rotated): the expert's outline drawn next to the model's, the Dice on that slice, and whether the answer matches the expert's tumour type. It reads `data/processed/figshare_256/` (made by the data pipeline; not released) and is switched off without it;
+- a **comparison with the expert** for slices it recognises as Figshare slices (the provided examples, or an upload the training-data check matches, also flipped or rotated): the expert's outline drawn next to the model's, the Dice on that slice, and whether the answer matches the expert's tumour type. It reads `data/processed/figshare_256/` when present (made by the data pipeline; not released); otherwise it uses the expert masks of the 5 example slices shipped in the weights zip;
 - an "About the model" tab with the main results and their limits.
 
 It is a research prototype and **not a medical device**.
@@ -55,10 +55,10 @@ It is a research prototype and **not a medical device**.
 
 ![Demo outputs: predicted mask, uncertainty map and classifier input for an uncertain (top) and a confident (bottom) case](images/demo_outputs.png)
 
-The model weights are not in git. They are published as a release asset: [`demo-weights-fold3-v1`](https://github.com/mudar123t/Mediscan-AI-MRI-Analysis/releases/tag/demo-weights-fold3-v1), 356 MB, SHA-256 `da2c6928b294cf7a14e4df5c18b6dca1914684970f3cc9e363c2e248db1cf8eb`. After the setup above:
+The model weights are not in git. They are published as a release asset: [`demo-weights-fold3-v2`](https://github.com/mudar123t/Mediscan-AI-MRI-Analysis/releases/tag/demo-weights-fold3-v2), 356 MB, SHA-256 `30edb5626e56175a16b4c941067946003936b7c8a33a0a0dec9e8bbe8853b117`. v2 adds the expert masks of the 5 example slices; the weights are identical to [v1](https://github.com/mudar123t/Mediscan-AI-MRI-Analysis/releases/tag/demo-weights-fold3-v1). After the setup above:
 ```bash
-gh release download demo-weights-fold3-v1 --repo mudar123t/Mediscan-AI-MRI-Analysis   # or download the zip from the release page
-unzip mediscan-demo-weights-fold3.zip      # restores runs/<run>/fold3/ and app/examples/ (Windows: Expand-Archive)
+gh release download demo-weights-fold3-v2 --repo mudar123t/Mediscan-AI-MRI-Analysis   # or download the zip from the release page
+unzip mediscan-demo-weights-fold3-v2.zip   # restores runs/<run>/fold3/ and app/examples/ (+ masks/) (Windows: Expand-Archive)
 python app/demo_app.py                     # open http://127.0.0.1:7860 (add --device cpu without a GPU)
 ```
 Clicking a provided example switches "Normalise intensities" off (they are already preprocessed); uploading your own image switches it back on. `--preview app/examples/<file>.png` opens the app with that example already analysed. If you trained the models yourself, `python scripts/export_demo_params.py --config configs/demo.yaml` refits the policy parameters and re-exports the examples.
@@ -111,5 +111,5 @@ Qualitative segmentation examples from the semester-1 U-Net:
 
 ## 📄 License
 - **Code:** [MIT](LICENSE) © 2026 mudar123t.
-- **Released model weights** ([demo-weights-fold3-v1](https://github.com/mudar123t/Mediscan-AI-MRI-Analysis/releases/tag/demo-weights-fold3-v1)): also MIT. They were trained on the Figshare brain tumour dataset (Cheng et al. 2015, DOI [10.6084/m9.figshare.1512427](https://doi.org/10.6084/m9.figshare.1512427), CC BY 4.0). Please cite that dataset when you use them.
+- **Released model weights** ([demo-weights-fold3-v2](https://github.com/mudar123t/Mediscan-AI-MRI-Analysis/releases/tag/demo-weights-fold3-v2); v1 has the same weights): also MIT. They were trained on the Figshare brain tumour dataset (Cheng et al. 2015, DOI [10.6084/m9.figshare.1512427](https://doi.org/10.6084/m9.figshare.1512427), CC BY 4.0). Please cite that dataset when you use them.
 - **Not for clinical use.** This is a research prototype, not a medical device, and must not be used for diagnosis.

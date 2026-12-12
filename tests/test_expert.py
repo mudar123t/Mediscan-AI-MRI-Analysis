@@ -50,3 +50,22 @@ def test_mirrored_and_rotated_copy_gets_the_mask_turned_the_same_way():
         ref = db.find(x, matched_row=3)
         assert ref is not None and ref.row == 3
         assert np.array_equal(ref.mask, dihedral(np.asarray(db.masks[3]), k))
+
+
+def test_lookup_from_exported_examples(tmp_path):
+    import cv2
+
+    db = _db(2)
+    (tmp_path / "masks").mkdir()
+    for i, (row, cls) in enumerate([(185, "meningioma"), (739, "glioma")]):
+        name = f"fold3_row{row}_{cls}_crop.png"
+        cv2.imwrite(str(tmp_path / name), np.asarray(db.images[i]))
+        if i == 0:  # the second example has no mask and is skipped
+            cv2.imwrite(str(tmp_path / "masks" / name), np.asarray(db.masks[i]) * 255)
+    lk = ExpertLookup.from_examples(tmp_path, tmp_path / "masks")
+    ref = lk.find(np.asarray(db.images[0]))
+    assert ref is not None and ref.row == 185 and ref.label == 0 and np.array_equal(ref.mask, db.masks[0])
+    assert lk.find(np.asarray(db.images[1])) is None
+    flipped = lk.find(dihedral(np.asarray(db.images[0]), 4), matched_row=185)
+    assert flipped is not None and flipped.row == 185
+    assert ExpertLookup.from_examples(tmp_path, tmp_path / "none") is None

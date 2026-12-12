@@ -90,9 +90,13 @@ def main() -> None:
     images = np.load("data/processed/figshare_256/images.npy", mmap_mode="r")
     ex = Path(cfg["examples_dir"])
     ex.mkdir(parents=True, exist_ok=True)
+    masks = np.load("data/processed/figshare_256/masks.npy", mmap_mode="r")
+    mdir = Path(cfg["expert"]["example_masks"])  # expert masks of the examples (0/255), for the released zip
+    mdir.mkdir(parents=True, exist_ok=True)
     for row, tag in picks:
         cv2.imwrite(str(ex / f"fold{k}_row{row}_{tag}.png"), np.asarray(images[row]))
-    print(f"{len(picks)} examples -> {ex}: {[t for _, t in picks]}")
+        cv2.imwrite(str(mdir / f"fold{k}_row{row}_{tag}.png"), (np.asarray(masks[row]) > 0).astype(np.uint8) * 255)
+    print(f"{len(picks)} examples (+ expert masks) -> {ex}: {[t for _, t in picks]}")
 
 
 if __name__ == "__main__":
