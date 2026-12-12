@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-12 — Demo default: per-class referral at α 0.10 (Kareem chose option 1)
+- feat: `configs/demo.yaml` `alpha_default: 0.1` (rule M1 unchanged); α 0.10 listed first; About table adds per-class α 0.10 (coverage 0.890 · meningioma 0.869 · referred 8.8 %) and wrong answers 2.2 % vs 3.5 % (EXP-020); README demo text; expert card wording for an empty set; new screenshot (row 8 now referred). Thesis-plan §12: one Ch. 4 sentence needed. Suite 149 passed.
+
 ## 2026-12-12 — Demo: α labels corrected; "refer more" options for Kareem
 - fix: the α radio said "α = 0.05 (stricter, refers more)", which is wrong for these models. EXP-020 `results.json` (in-distribution, averaged system): referral M0 α 0.05 3.2 %, α 0.10 10.1 %; M1 α 0.05 5.5 %, α 0.10 8.8 % (referrals are mostly empty sets, which are more frequent at α 0.10). Wrong answers = (1 − referral) × (1 − acc_answered): M0 2.7 % / 1.4 %, M1 3.5 % / 2.2 %. Labels now "α = 0.05 (answers more often)" and "α = 0.10 (refers more, fewer wrong answers)". Default unchanged (M1, α 0.05) until Kareem chooses.
 - Kareem: "it is giving confident answers too much; it is better to refer more". Examples at α 0.10 [V]: M1 refers rows 8 and 185, answers the other three correctly; M0 refers row 8 but answers row 185 wrong (pituitary).
