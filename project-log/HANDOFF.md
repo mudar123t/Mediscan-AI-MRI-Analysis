@@ -1,5 +1,7 @@
 # HANDOFF — current state
 
+**Last updated:** 2026-12-12 (release). Kareem: "push it and add the example masks to the zip". Done: new release `demo-weights-fold3-v2` (v1 + the 5 example expert masks, SHA-256 `30edb562…`), demo falls back to these masks without the dataset, `feature/demo-v2` pushed (not merged into `main`). 150 tests pass. **Open:** merge `feature/demo-v2` (and `research/a-fm-exposure`) into `main`: Kareem decides; thesis Ch. 4 sentence (thesis-plan §12); "no tumour" options A/C; supervisor STOP below.
+
 **Last updated:** 2026-12-12 (later). **Kareem chose option 1: demo default = per-class referral (M1) at α 0.10** (refers 8.8 %, wrong answers 2.2 %; EXP-020). Examples at the default: rows 8 and 185 referred, rows 9, 739, 954 correct. Branch `feature/demo-v2`, not pushed. 149 tests pass. **Open:** push of `feature/demo-v2`; example masks in the released zip (so others see the expert comparison); thesis Ch. 4 sentence (thesis-plan §12); "no tumour" options A/C; supervisor STOP below.
 
 **Last updated:** 2026-12-12. Kareem wants the demo to refer more. Finding: α 0.10 refers more than α 0.05 with our models (EXP-020: M1 8.8 % vs 5.5 %; M0 10.1 % vs 3.2 %) and gives fewer wrong answers (M1 2.2 % vs 3.5 %; M0 1.4 % vs 2.7 %); the demo's α label said the opposite and is fixed. **Waiting on Kareem:** new default (recommended M1 at α 0.10; alternatives M0 α 0.10, or a new pre-specified analysis of stricter settings). Note: ADR-0013 and the thesis recommend M1 at α 0.05 for coverage; a demo default of α 0.10 needs one sentence in Ch. 4.
