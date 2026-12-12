@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-12 — Demo: α labels corrected; "refer more" options for Kareem
+- fix: the α radio said "α = 0.05 (stricter, refers more)", which is wrong for these models. EXP-020 `results.json` (in-distribution, averaged system): referral M0 α 0.05 3.2 %, α 0.10 10.1 %; M1 α 0.05 5.5 %, α 0.10 8.8 % (referrals are mostly empty sets, which are more frequent at α 0.10). Wrong answers = (1 − referral) × (1 − acc_answered): M0 2.7 % / 1.4 %, M1 3.5 % / 2.2 %. Labels now "α = 0.05 (answers more often)" and "α = 0.10 (refers more, fewer wrong answers)". Default unchanged (M1, α 0.05) until Kareem chooses.
+- Kareem: "it is giving confident answers too much; it is better to refer more". Examples at α 0.10 [V]: M1 refers rows 8 and 185, answers the other three correctly; M0 refers row 8 but answers row 185 wrong (pituitary).
+
 ## 2026-12-11 — Demo: comparison with the expert (Kareem chose "part 2")
 - feat: new `mediscan.expert` (`ExpertLookup`, `dice`, `dihedral`, `ncc`): finds the Figshare expert mask and label of a slice by exact pixel match, or, after a copy-check match, by lining up the upload with that row in one of 8 flip/rotation orientations (NCC ≥ 0.95, `configs/demo.yaml` `expert`). App: new "Compare with the expert" card (correct / referred / wrong, Dice on the slice, source row, "not a fair test" for training slices) and a "Model vs expert" image (blue model, yellow expert); Images tab now 2 × 2. Off when `data/processed/figshare_256/` is missing. Tests: new `test_expert` (5); suite 149 passed. README demo section + new `images/demo_app.png`.
 - Checked [V] with the fold-3 models (M1, α 0.05): rows 9, 739, 954 correct (Dice 0.96, 0.77, 0.90); row 185 correct type but Dice 0.00 (outline in the wrong place); row 8 wrong (glioma, not referred; it is referred at α 0.10). A fold-0 training slice mirrored / rotated 90° → mask found and turned (Dice 0.98 / 0.97, "not a fair test"); cropped to 80 % → no outline (stated in the card).

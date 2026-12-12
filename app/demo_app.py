@@ -34,7 +34,7 @@ from mediscan.pipeline import FoldModels
 from mediscan.utils.repro import load_config
 
 RULE_CHOICES = [("Per-class calibration (recommended)", "M1"), ("Standard calibration (thesis Ch. 5)", "M0")]
-ALPHA_CHOICES = [("α = 0.05 (stricter, refers more)", "0.05"), ("α = 0.10", "0.1")]
+ALPHA_CHOICES = [("α = 0.05 (answers more often)", "0.05"), ("α = 0.10 (refers more, fewer wrong answers)", "0.1")]
 
 CSS = """
 .gradio-container { max-width: 1180px !important; margin: 0 auto !important; }
@@ -272,7 +272,7 @@ def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopy
                 with gr.Accordion("Settings", open=False):
                     rule = gr.Radio(RULE_CHOICES, value=cfg.get("rule_default", "M1"), label="Referral rule")
                     alpha = gr.Radio(ALPHA_CHOICES, value=str(cfg.get("alpha_default", 0.05)),
-                                     label="Error level α (lower = refers more)")
+                                     label="Error level α")
                     norm = gr.Checkbox(value=preview is None, label="Normalise intensities (on for your own images; "
                                                          "examples are already normalised)")
                 if examples:
