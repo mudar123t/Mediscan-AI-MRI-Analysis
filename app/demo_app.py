@@ -2,7 +2,7 @@
 
 Upload one brain-MRI slice (T1 contrast-enhanced, like the Figshare set). The app shows:
 - the tumour type, from the averaged crop + full-image classifiers (ADR-0011), with calibrated confidence;
-- the referral decision: conformal prediction with per-class calibration (M1, alpha 0.05; ADR-0013) by
+- the referral decision: conformal prediction with per-class calibration (M1, ADR-0013) at alpha 0.10 by
   default, or the standard rule of thesis Chapter 5 (M0);
 - a training-data check: the frozen Track A copy detector (EXP-016/017) looks for the slice, or an edited
   copy of it, among the 3,064 Figshare slices and says whether these models trained on it;
@@ -34,7 +34,7 @@ from mediscan.pipeline import FoldModels
 from mediscan.utils.repro import load_config
 
 RULE_CHOICES = [("Per-class calibration (recommended)", "M1"), ("Standard calibration (thesis Ch. 5)", "M0")]
-ALPHA_CHOICES = [("α = 0.05 (answers more often)", "0.05"), ("α = 0.10 (refers more, fewer wrong answers)", "0.1")]
+ALPHA_CHOICES = [("α = 0.10 (refers more, fewer wrong answers)", "0.1"), ("α = 0.05 (answers more often)", "0.05")]
 
 CSS = """
 .gradio-container { max-width: 1180px !important; margin: 0 auto !important; }
@@ -116,7 +116,9 @@ ABOUT = """
 <tr><td>Worst case under 13 kinds of image damage</td><td class="num">0.594</td><td>EXP-014</td></tr>
 <tr><td>Outside data: 374 truly new BDNeuro images</td><td class="num">0.721</td><td>EXP-022</td></tr>
 <tr><td>Referral, standard (α 0.10): coverage · meningioma · referred</td><td class="num">0.885 · 0.780 · 10&nbsp;%</td><td>EXP-020</td></tr>
+<tr><td>Referral, per-class (α 0.10, demo default): coverage · meningioma · referred</td><td class="num">0.890 · 0.869 · 8.8&nbsp;%</td><td>EXP-020</td></tr>
 <tr><td>Referral, per-class (α 0.05): coverage · meningioma · referred</td><td class="num">0.936 · 0.919 · 5.5&nbsp;%</td><td>EXP-020</td></tr>
+<tr><td>Wrong answers given without referral: per-class α 0.10 · α 0.05</td><td class="num">2.2&nbsp;% · 3.5&nbsp;%</td><td>EXP-020</td></tr>
 <tr><td>Copy detector: hidden copies found (validation)</td><td class="num">96&nbsp;%</td><td>EXP-016</td></tr>
 </table>
 </div>
@@ -213,7 +215,8 @@ def truth_card(r: DemoResult, ref: ExpertRef | None, enabled: bool, match: CopyM
             kept = " / ".join(CLASS_NAMES[c] for c in r.conformal_set) or "none"
             inside = "includes" if ref.label in r.conformal_set else "does not include"
             kind, icon, title = ("referred", "?", f"Expert: {truth} · the system referred this slice")
-            text = f"Its plausible types ({kept}) {inside} the expert's type. "
+            text = (f"Its plausible types ({kept}) {inside} the expert's type. " if r.conformal_set else
+                    "No type was plausible enough, so it did not guess. ")
         elif r.answer == ref.label:
             kind, icon, title, text = ("right", "✓", f"Expert: {truth} · the system's answer is correct", "")
         else:
@@ -271,7 +274,7 @@ def build_app(models: FoldModels, params: dict, cfg: dict, checker: FigshareCopy
                 btn = gr.Button("Analyse", variant="primary", size="lg", elem_id="ms-analyse")
                 with gr.Accordion("Settings", open=False):
                     rule = gr.Radio(RULE_CHOICES, value=cfg.get("rule_default", "M1"), label="Referral rule")
-                    alpha = gr.Radio(ALPHA_CHOICES, value=str(cfg.get("alpha_default", 0.05)),
+                    alpha = gr.Radio(ALPHA_CHOICES, value=str(cfg.get("alpha_default", 0.1)),
                                      label="Error level α")
                     norm = gr.Checkbox(value=preview is None, label="Normalise intensities (on for your own images; "
                                                          "examples are already normalised)")

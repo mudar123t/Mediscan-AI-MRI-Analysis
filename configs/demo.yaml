@@ -7,10 +7,12 @@ fold: 3
 exp006_results: project-log/experiments/EXP-006-router/results.json
 exp020_results: project-log/experiments/EXP-020-conditional-conformal/results.json
 ensemble_runs: [exp002c_unet_r34, exp002c_unet_r34_s1, exp002c_unet_r34_s2]
-# Referral defaults (ADR-0013): per-class calibration (M1) at alpha 0.05 is recommended, not certified.
+# Referral defaults: per-class calibration (M1; ADR-0013). Alpha 0.10 since 2026-12-12 (Kareem: "better to
+# refer more"): with these models it refers more than 0.05 and gives fewer wrong answers (EXP-020: referred
+# 8.8 % vs 5.5 %, wrong answers 2.2 % vs 3.5 %), at lower coverage (0.890 vs 0.936). 0.05 stays selectable.
 # "M0" = the standard (marginal) rule evaluated in thesis Chapter 5.
 rule_default: M1
-alpha_default: 0.05
+alpha_default: 0.1
 params_out: app/params_fold3.json
 examples_dir: app/examples          # git-ignored; slices from test fold 3 (never seen by fold-3 models)
 routed_csv: project-log/experiments/EXP-006-router/test_routed.csv
