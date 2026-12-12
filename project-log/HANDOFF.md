@@ -1,5 +1,7 @@
 # HANDOFF — current state
 
+**Last updated:** 2026-12-12 (merge). **`main` = `feature/demo-v2` = all semester-2 work so far** (fast-forward `98f7a02` → `ba1ebda`, pushed). README on `main` points to release `demo-weights-fold3-v2`. **Open:** thesis Ch. 4 demo text incl. the α 0.10 sentence (thesis-plan §12); "no tumour" options A/C; release decisions still open in research/release-plan-A.md §5 (tag, Zenodo); supervisor STOP below. Future work: new branch from `main`.
+
 **Last updated:** 2026-12-12 (release). Kareem: "push it and add the example masks to the zip". Done: new release `demo-weights-fold3-v2` (v1 + the 5 example expert masks, SHA-256 `30edb562…`), demo falls back to these masks without the dataset, `feature/demo-v2` pushed (not merged into `main`). 150 tests pass. **Open:** merge `feature/demo-v2` (and `research/a-fm-exposure`) into `main`: Kareem decides; thesis Ch. 4 sentence (thesis-plan §12); "no tumour" options A/C; supervisor STOP below.
 
 **Last updated:** 2026-12-12 (later). **Kareem chose option 1: demo default = per-class referral (M1) at α 0.10** (refers 8.8 %, wrong answers 2.2 %; EXP-020). Examples at the default: rows 8 and 185 referred, rows 9, 739, 954 correct. Branch `feature/demo-v2`, not pushed. 149 tests pass. **Open:** push of `feature/demo-v2`; example masks in the released zip (so others see the expert comparison); thesis Ch. 4 sentence (thesis-plan §12); "no tumour" options A/C; supervisor STOP below.

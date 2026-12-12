@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-12 — `main` updated (Kareem: "merge it into main and push")
+- `main` fast-forwarded `98f7a02` → `ba1ebda` (68 commits: the 58 of `research/a-fm-exposure` — Track A/B, EXP-016…022, thesis-plan, logs — and the 10 of `feature/demo-v2`). No merge commit; no data, weights, `docs/` or `thesis requirement/` in the diff. Pushed. Release notes of `demo-weights-fold3-v2` now point to `main`.
+
 ## 2026-12-12 — Example expert masks released (demo-weights-fold3-v2); `feature/demo-v2` pushed
 - feat: `ExpertLookup.from_examples` (example PNGs + masks of the same name in `app/examples/masks/`; Figshare row and class from the file name); `ExpertLookup.maybe` uses the full dataset when present, else this fallback. `scripts/export_demo_params.py` now also writes the example masks; `configs/demo.yaml` `expert.examples_dir/example_masks`. New test (suite 150).
 - Release `demo-weights-fold3-v2`: `mediscan-demo-weights-fold3-v2.zip`, 355,595,136 bytes, 18 files, SHA-256 `30edb5626e56175a16b4c941067946003936b7c8a33a0a0dec9e8bbe8853b117`. Built from the v1 zip (downloaded, SHA-256 matched `da2c6928…`) with an updated WEIGHTS_README.txt and the 5 masks added. [V] unzip check: all 17 data files byte-identical to the local ones; fallback lookup finds rows 185, 739, 8, 954, 9. v1 left unchanged. README points to v2 (ADR-0009 still describes v1).
