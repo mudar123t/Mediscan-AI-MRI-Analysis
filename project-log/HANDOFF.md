@@ -1,5 +1,7 @@
 # HANDOFF — current state
 
+**Last updated:** 2026-12-16. **"No tumour": Kareem chose option C (state the assumption only).** Demo shows that it assumes a tumour is present (header pill, note on every result, stronger note on an empty mask, About tab, README). Branch `feature/demo-tumour-assumption` from `main`, not pushed/merged yet. 150 tests pass. **Open:** merge + push of this branch (Kareem); thesis Ch. 4 demo text + one limitation sentence "assumes a tumour is present" (thesis-plan §12); release decisions (tag, Zenodo); supervisor STOP below.
+
 **Last updated:** 2026-12-12 (merge). **`main` = `feature/demo-v2` = all semester-2 work so far** (fast-forward `98f7a02` → `ba1ebda`, pushed). README on `main` points to release `demo-weights-fold3-v2`. **Open:** thesis Ch. 4 demo text incl. the α 0.10 sentence (thesis-plan §12); "no tumour" options A/C; release decisions still open in research/release-plan-A.md §5 (tag, Zenodo); supervisor STOP below. Future work: new branch from `main`.
 
 **Last updated:** 2026-12-12 (release). Kareem: "push it and add the example masks to the zip". Done: new release `demo-weights-fold3-v2` (v1 + the 5 example expert masks, SHA-256 `30edb562…`), demo falls back to these masks without the dataset, `feature/demo-v2` pushed (not merged into `main`). 150 tests pass. **Open:** merge `feature/demo-v2` (and `research/a-fm-exposure`) into `main`: Kareem decides; thesis Ch. 4 sentence (thesis-plan §12); "no tumour" options A/C; supervisor STOP below.

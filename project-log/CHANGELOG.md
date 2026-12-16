@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-16 — Demo states that it assumes a tumour is present (Kareem chose option C)
+- Kareem: "I want the simple one: we just write that we assume the pictures have a tumour." Options A (measure on Nickparvar/BRISC no-tumour images) and B (fourth class) not done.
+- feat (branch `feature/demo-tumour-assumption`): header pill "Assumes a tumour is present · cannot say 'no tumour'"; a note under every result; a stronger note when the segmenter finds no tumour region (checked on a plain grey image: mask 0 px → note shown); start text and About tab say the models were trained only on tumour slices and give no "no tumour" answer. README demo section. No model or decision logic changed. Suite 150 passed.
+
 ## 2026-12-12 — `main` updated (Kareem: "merge it into main and push")
 - `main` fast-forwarded `98f7a02` → `ba1ebda` (68 commits: the 58 of `research/a-fm-exposure` — Track A/B, EXP-016…022, thesis-plan, logs — and the 10 of `feature/demo-v2`). No merge commit; no data, weights, `docs/` or `thesis requirement/` in the diff. Pushed. Release notes of `demo-weights-fold3-v2` now point to `main`.
 
