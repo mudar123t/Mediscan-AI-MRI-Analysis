@@ -67,6 +67,8 @@ CSS = """
 .ms-chip { display: inline-block; padding: 2px 9px; margin: 0 4px; border-radius: 999px; font-weight: 600;
            text-transform: capitalize; border: 1px solid var(--border-color-primary); color: var(--body-text-color); }
 .ms-reason { margin-top: 10px; font-size: .92rem; }
+.ms-note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color-primary);
+           font-size: .84rem; color: var(--body-text-color-subdued); }
 .ms-check { display: flex; gap: 12px; align-items: flex-start; }
 .ms-icon { flex: 0 0 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
            font-weight: 800; font-size: 1.05rem; }
@@ -100,11 +102,14 @@ HERO = """
   <p>Brain-tumour MRI: tumour outline, tumour type, a check against the training data, and a referral when the
      model is not sure.</p>
   <span class="ms-pill warn">Research prototype · not a medical device</span>
+  <span class="ms-pill warn">Assumes a tumour is present · cannot say "no tumour"</span>
   <span class="ms-pill">Figshare T1-CE slices · glioma / meningioma / pituitary</span>
 </div>
 """
 
-EMPTY = '<div class="ms-card ms-empty">Upload a slice or click an example, then press <b>Analyse</b>.</div>'
+EMPTY = ('<div class="ms-card ms-empty">Upload a slice that shows a tumour, or click an example, then press '
+         '<b>Analyse</b>.<br>The system assumes a tumour is present: it was trained only on tumour slices and '
+         'cannot tell that a brain is healthy.</div>')
 
 ABOUT = """
 <div class="ms-card">
@@ -125,7 +130,10 @@ ABOUT = """
 <div class="ms-card">
 <div class="ms-kicker">What to keep in mind</div>
 <ul>
-<li><b>Not a diagnosis.</b> The models always answer one of three tumour types; there is no "no tumour" class.</li>
+<li><b>It assumes a tumour is present.</b> All training slices show a glioma, meningioma or pituitary tumour,
+    so the models always answer one of these three types. There is no "no tumour" answer: on a healthy slice the
+    result is meaningless. Detecting whether a tumour is present was outside the scope of this project.</li>
+<li><b>Not a diagnosis.</b> Research prototype only.</li>
 <li><b>Referral is a promise on average, not for each case.</b> Coverage means: how often the true type is among the
     classes the system keeps. Per-class calibration closes most of the meningioma gap, but our pre-set target was not
     met, so it is recommended, not certified.</li>
@@ -137,6 +145,11 @@ ABOUT = """
 </ul>
 </div>
 """
+
+
+ASSUME_NOTE = "This system assumes the slice shows a tumour; it cannot tell that there is none."
+NO_TUMOUR_NOTE = ("<b>No tumour region was found in this slice.</b> The system assumes a tumour is present and "
+                  "cannot confirm a healthy brain, so the type above may be meaningless.")
 
 
 # ----------------------------------------------------------------------------- HTML cards
@@ -163,7 +176,8 @@ def verdict_card(r: DemoResult) -> str:
             f'<div class="ms-sub">{sub}</div></div>{status}</div>'
             f'<div class="ms-bars">{bars}</div>'
             f'<div class="ms-chips">Plausible types: {kept}</div>'
-            f'<div class="ms-reason">{html.escape(r.reason_refer)}</div></div>')
+            f'<div class="ms-reason">{html.escape(r.reason_refer)}</div>'
+            f'<div class="ms-note">{NO_TUMOUR_NOTE if int(r.mask.sum()) == 0 else ASSUME_NOTE}</div></div>')
 
 
 def check_card(m: CopyMatch | None, enabled: bool, fold: int) -> str:

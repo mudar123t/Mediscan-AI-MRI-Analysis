@@ -49,7 +49,7 @@ A Gradio app runs the full pipeline on one uploaded slice:
 - a **comparison with the expert** for slices it recognises as Figshare slices (the provided examples, or an upload the training-data check matches, also flipped or rotated): the expert's outline drawn next to the model's, the Dice on that slice, and whether the answer matches the expert's tumour type. It reads `data/processed/figshare_256/` when present (made by the data pipeline; not released); otherwise it uses the expert masks of the 5 example slices shipped in the weights zip;
 - an "About the model" tab with the main results and their limits.
 
-It is a research prototype and **not a medical device**.
+It is a research prototype and **not a medical device**. It **assumes the slice shows a tumour**: all training slices contain a glioma, meningioma or pituitary tumour, so it always answers one of these types and cannot tell that a brain is healthy. The app says so on every result, and more strongly when the segmenter finds no tumour region.
 
 ![The demo on a held-out slice it gets wrong: tumour type with per-class referral, training-data check, comparison with the expert and the image outputs](images/demo_app.png)
 
