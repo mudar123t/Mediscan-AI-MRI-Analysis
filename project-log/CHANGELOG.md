@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-16 — Thesis v0.7 (demo text) and figure updates
+- Thesis v0.7 built locally (`docs/thesis/versions/`, git-ignored): Ch. 4 demo section rewritten for the current demo, Figure 4.4 new, test/coverage numbers 150 / 71 % (thesis-plan §13). Session log `sessions/2026-12-16-thesis-v07.md`.
+- Figures: `fig_sequence` (copy checker, expert outline), `fig_components` (demo box, scripts 40), `fig_demo_cases` (rule explicit, same content), `images/demo_app.png` (with the tumour-assumption pill). `scripts/make_demo_case_figure.py` passes `rule="M1"` explicitly.
+- presentation-bank: demo moments updated to the α 0.10 default.
+
 ## 2026-12-16 — `main` updated with the no-tumour notes
 - `main` fast-forwarded `c594fbb` → `69e1b94` (2 commits of `feature/demo-tumour-assumption`) and pushed (Kareem: "merge it into main and push"). HANDOFF lists what is left.
 

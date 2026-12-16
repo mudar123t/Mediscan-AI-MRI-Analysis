@@ -43,7 +43,7 @@ def demo_cases(models, params) -> None:
                              gridspec_kw={"width_ratios": [1, 1, 1, 1.45], "wspace": 0.04, "hspace": 0.08})
     for r, name in enumerate(DEMO_EXAMPLES):
         x = cv2.imread(str(Path("app/examples") / name), cv2.IMREAD_GRAYSCALE)
-        res = analyse(x, models, params, 0.1)
+        res = analyse(x, models, params, 0.1, rule="M1")
         panels = [overlay_mask(x, res.mask), overlay_uncertainty(x, res.uncertainty), crop_box_view(x, res.mask)]
         for c, (img, t) in enumerate(zip(panels, ["Predicted mask", "Segmentation\nuncertainty", "Context crop"])):
             ax = axes[r, c]
@@ -56,7 +56,7 @@ def demo_cases(models, params) -> None:
         cset = "{" + ", ".join(CLASS_NAMES[c] for c in res.conformal_set) + "}" if res.conformal_set else "empty set"
         txt = (f"True class: {name.split('_')[2]}\nAveraged probabilities:\n"
                + "\n".join(f"  {CLASS_NAMES[c]} {pa[c]:.2f}" for c in range(3))
-               + f"\nSet (α = 0.1): {cset}\nDecision: {decision}\nu = {res.u:.3f}")
+               + f"\nSet (per-class, α = 0.1): {cset}\nDecision: {decision}\nu = {res.u:.3f}")
         ax = axes[r, 3]
         ax.axis("off")
         ax.text(0.06, 0.5, txt, va="center", fontsize=12.5, linespacing=1.25)
@@ -67,7 +67,7 @@ def router_examples(models, params) -> None:
     fig, axes = plt.subplots(2, 3, figsize=(7.2, 5.0), gridspec_kw={"wspace": 0.03, "hspace": 0.04})
     for r, name in enumerate(ROUTER_EXAMPLES):
         x = cv2.imread(str(Path("app/examples") / name), cv2.IMREAD_GRAYSCALE)
-        res = analyse(x, models, params, 0.1)
+        res = analyse(x, models, params, 0.1, rule="M1")
         print(name, "u =", round(res.u, 4), "tau =", round(res.tau1, 4), "crop" if res.used_crop else "full")
         expected_crop = r == 1
         assert res.used_crop == expected_crop, f"{name}: row label would be wrong"

@@ -43,7 +43,10 @@ The strongest results, figures and "wow" points for the final presentation, coll
 - M2 demo: `images/demo_outputs.png` (mask / uncertainty / classifier input for an uncertain and a confident case; ready). App UI screenshots: `images/demo_ui_referred.png` (meningioma misclassified as pituitary at 0.54 → empty conformal set → REFER: the safety net catching an error) and `images/demo_ui_confident.png` (pituitary 0.99, crop view, no referral).
 - EXP-010: `experiments/EXP-010-xai-diagnostic/attribution_shares.png`, `gradcam_examples.png` (ready).
 
-## Demo moments (2026-12-11, `feature/demo-v2`)
+## Demo moments (updated 2026-12-16; demo on `main`, default per-class referral at α 0.10)
 - **Live "is this a fair test?" check.** Upload a mirrored or cropped copy of a training slice: the demo finds it (frozen Track A detector) and warns "Seen in training: not a fair test"; a held-out slice shows "a fair test". Ties the BDNeuro story (84 % copies) to the product. Source: `sessions/2026-12-11-demo-v2.md`.
-- **Per-class referral changes an answer.** Example `fold3_row185` (true meningioma): highest probability pituitary 72 %, but the per-class rule keeps only meningioma, and the demo answers meningioma. Source: same session log; EXP-020.
-- Screenshot: `images/demo_app.png`; open with an example already analysed: `app/demo_app.py --preview app/examples/fold3_row185_meningioma_full.png`.
+- **Referral instead of a wrong answer.** Example "Meningioma (hard case)" (`fold3_row8`): classifiers say glioma 59 %, no class is plausible enough → "Refer to a radiologist"; the expert card shows the true type (meningioma) and the expert outline (Dice 0.76). At α 0.05 the same slice is a confident wrong answer, which is why the demo uses α 0.10 (EXP-020: referred 8.8 % vs 5.5 %, wrong answers 2.2 % vs 3.5 %).
+- **Compare with the expert.** Every example shows the expert's outline (yellow) next to the model's (blue) and the Dice: row 9 0.96, row 954 0.90, row 739 0.77, row 8 0.76, row 185 0.00 (outline in the wrong place; the slice is referred at the default). Honest failures stay visible.
+- **Per-class rule (α 0.05 only).** Row 185 (true meningioma): pituitary 72 % is the top probability, but at α 0.05 the per-class rule keeps only meningioma and answers it; at the default α 0.10 it is referred.
+- **Stated limit.** Header pill and a note on every result: the system assumes a tumour is present; on an empty mask a stronger warning.
+- Screenshot: `images/demo_app.png` (hard case, referred; = thesis Figure 4.4). Run: `.venv/Scripts/python app/demo_app.py` → http://127.0.0.1:7860; open with an example already analysed: `--preview app/examples/fold3_row8_meningioma_referred.png`.

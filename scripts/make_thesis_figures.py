@@ -254,9 +254,9 @@ def fig_components() -> None:
         arrow(ax, p, q, ls=(0, (4, 2.5)), head="->", lw=1.1)
 
     # top layer: applications, configuration artifact, scripts
-    comp(0.3, 5.9, 3.4, 1.35, "Demo app", "app/demo_app.py (Gradio):\nupload → result view")
+    comp(0.3, 5.9, 3.4, 1.35, "Demo app", "app/demo_app.py (Gradio):\nresult, copy check, expert outline")
     comp(4.3, 5.9, 3.3, 1.35, "configs/*.yaml", "settings of every run,\ncopied into the run folder", stereo="«artifact»")
-    comp(8.2, 5.9, 3.5, 1.35, "Experiment scripts (25)", "prepare, train, evaluate;\none analysis script per EXP")
+    comp(8.2, 5.9, 3.5, 1.35, "Scripts (40)", "prepare, train, evaluate;\none analysis script per EXP")
     # library package frame
     ax.add_patch(Rectangle((0.1, 0.0), 11.8, 5.4, ec=INK2, fc="none", lw=1.1))
     ax.text(11.75, 5.15, "«library» mediscan", ha="right", va="center", fontsize=FS + 0.5, fontweight="bold", color=INK2)
@@ -299,10 +299,11 @@ def fig_components() -> None:
 
 # ---------------------------------------------------------------- 7. UML sequence diagram (Figure 4.2)
 def fig_sequence() -> None:
-    fig, ax = canvas(8.8, 11, 0.55, 6.45)
-    lanes = {"rad": 0.55, "app": 2.35, "demo": 4.2, "fold": 6.05, "unet": 7.9, "cls": 9.75}
-    names = {"app": ": DemoApp", "demo": ": demo", "fold": ": FoldModels", "unet": ": UNet ×3", "cls": ": Classifier ×2"}
-    top, bottom = 5.45, 0.7
+    fig, ax = canvas(8.8, 11.4, -0.55, 6.45)
+    lanes = {"rad": 0.5, "app": 2.1, "demo": 3.75, "fold": 5.4, "unet": 7.05, "cls": 8.7, "chk": 10.4}
+    names = {"app": ": DemoApp", "demo": ": demo", "fold": ": FoldModels", "unet": ": UNet ×3", "cls": ": Classifier ×2",
+             "chk": ": CopyChecker"}
+    top, bottom = 5.45, -0.45
     for k, x in lanes.items():
         ax.plot([x, x], [bottom, 5.3 if k == "rad" else top], color=RULE, lw=1, linestyle=DASH, zorder=0)
         if k == "rad":  # actor
@@ -314,9 +315,10 @@ def fig_sequence() -> None:
             ax.plot([x, x + 0.15], [y + 0.05, y - 0.15], color=INK, lw=1.3)
             ax.text(x, y + 0.6, "Radiologist", ha="center", va="bottom", fontsize=FS - 0.5)
         else:
-            ax.add_patch(Rectangle((x - 0.85, top), 1.7, 0.45, ec=INK, fc="white", lw=1.1))
+            ax.add_patch(Rectangle((x - 0.76, top), 1.52, 0.45, ec=INK, fc="white", lw=1.1))
             ax.text(x, top + 0.225, names[k], ha="center", va="center", fontsize=FS - 0.5)
-    bars = [("app", 5.05, 0.95), ("demo", 4.75, 1.25), ("fold", 4.45, 2.3), ("unet", 4.15, 3.85), ("cls", 2.9, 2.6)]
+    bars = [("app", 5.05, -0.3), ("demo", 4.75, 1.25), ("fold", 4.45, 2.3), ("unet", 4.15, 3.85), ("cls", 2.9, 2.6),
+            ("chk", 0.95, 0.65)]
     for k, y0, y1 in bars:
         ax.add_patch(Rectangle((lanes[k] - 0.08, y1), 0.16, y0 - y1, ec=INK, fc="white", lw=0.9, zorder=2))
     half = 0.08
@@ -351,7 +353,10 @@ def fig_sequence() -> None:
     msg("fold", "demo", 2.3, "M, u, logits", ret=True)
     self_msg("demo", 2.05, 1.5, "decide(): calibrate,\naverage p, conformal\nset C(x), report or REFER", color=ORANGE)
     msg("demo", "app", 1.25, "result + reason", ret=True)
-    msg("app", "rad", 0.95, "type or REFER", ret=True)
+    msg("app", "chk", 0.95, "check(image)", mono=True)
+    msg("chk", "app", 0.65, "Figshare copy? test / train / new", ret=True)
+    self_msg("app", 0.45, 0.1, "expert outline\n(if known)")
+    msg("app", "rad", -0.3, "type or REFER", ret=True)
     save(fig, "fig_sequence")
 
 
