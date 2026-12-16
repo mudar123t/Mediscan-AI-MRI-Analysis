@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-16 — `main` updated with the no-tumour notes
+- `main` fast-forwarded `c594fbb` → `69e1b94` (2 commits of `feature/demo-tumour-assumption`) and pushed (Kareem: "merge it into main and push"). HANDOFF lists what is left.
+
 ## 2026-12-16 — Demo states that it assumes a tumour is present (Kareem chose option C)
 - Kareem: "I want the simple one: we just write that we assume the pictures have a tumour." Options A (measure on Nickparvar/BRISC no-tumour images) and B (fourth class) not done.
 - feat (branch `feature/demo-tumour-assumption`): header pill "Assumes a tumour is present · cannot say 'no tumour'"; a note under every result; a stronger note when the segmenter finds no tumour region (checked on a plain grey image: mask 0 px → note shown); start text and About tab say the models were trained only on tumour slices and give no "no tumour" answer. README demo section. No model or decision logic changed. Suite 150 passed.
