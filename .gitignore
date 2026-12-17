@@ -73,3 +73,7 @@ desktop.ini
 # coverage data (pytest-cov)
 .coverage
 htmlcov/
+
+# Presentation: large media and built decks stay local
+/presentation/media/
+/presentation/build/
