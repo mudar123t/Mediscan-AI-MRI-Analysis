@@ -2,6 +2,32 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-17 — Presentation deck revision 2
+- Deck builder applied all fact-check FIX/REMOVE items and the round-3 decisions: novelty narrowed (credits Asare, Uddin & Ferdouse, Farhan); no "our own data"/"new hospital"; "at least 229 of 233"; referral as a safety net; slide 4 "no patient ID in two folds" + the 7 two-ID subjects; backup fixes B1/B2/B3/B6/B9; new engineering slide 7 (150 tests, 71 % of 2,475 statements, 14 ADRs); slide 9 cut to ~0:51; take-home line on slide 17; hidden beat-3 slide leads with "Refer to a radiologist". 28 slides; spoken 16:53. `storyboard.md`, `demo-script.md` synced. Not done (out of scope): animations, slide-6 thumbnails, QR. Re-check by fact checker started (appends to `presentation/fact-check.md`); `fig_bdneuro_copies.png` subline now "traced to at least 229 of the 233 Figshare patients" (figure script one line + README row; done). Deck B7 still uses a cropped version; to be refreshed together with any re-check fixes.
+- Fact checker re-check of revision 2: all 39 earlier fixes applied correctly; 20/22 new texts OK; 5 small wording items left (slide 7 notes "40 scripts", B9 notes "of slices", B5 GPU timing, slide 4 "(Figshare)", demo-script source pointers) + re-render for B7. Sent to the deck builder as revision 2.1.
+- Revision 2.1 done: the 5 items fixed (notes on slides 7, 24, 28; slide 4 "(Figshare)"; demo-script source pointers), B7 uses the full regenerated figure (crop removed from `prepare_assets.py`); validate passed; 28 slides re-rendered; storyboard synced. No numbers changed.
+
+## 2026-12-16 — Presentation decisions after round 3
+- Kareem: review each fact-check fix before applying; add an SE slide (cut slide 8); slide 7 shows 0.756 labelled crop model; closing take-home line. Recorded in `presentation/PLAN.md`. Then Kareem: "do your reco" → all fact-check/jury fixes approved; deck revision 2 started.
+
+## 2026-12-16 — Presentation round 2: deck built; round 3 started
+- Deck builder agent: `presentation/build/Mediscan_AI_final.pptx` (pptx skill + theme-factory "Clinical Night", Segoe UI; 27 slides, speaker notes with İbrahim/Mudar, hand-offs; validated and rendered via PowerPoint). Deviations listed in `presentation/build/BUILD_NOTES.md` (e.g. 4 hidden demo slides, copies breakdown moved to backup B7, missing thumbnails left out rather than invented). Build folder git-ignored.
+- Jury simulator done (`presentation/jury-review.md`): spoken 16:54 (≈ 18:40 in the room); top issues: one external number (0.756 crop vs 0.72 system; "new hospital" wording), SE side nearly missing in the main talk, state novelty vs Asare/Uddin, slide 8 title, contradictions in B1/B2/B3/B9 (B9 "stricter refers more" is wrong), referral does not hold externally, reveals + closing line.
+- Fact checker done (`presentation/fact-check.md`): 131 items, 92 OK / 37 FIX / 2 REMOVE; all numbers match sources; fixes are wording/scope: narrow novelty vs Asare, Uddin & Ferdouse, Farhan 2026; drop "our own data"/"new hospital"; "at least 229 of 233 patients"; referral not a per-class guarantee (meningioma 0.869); "no patient ID in two folds" (7 subjects under two IDs); "expert outline" not "doctor"; demo-script wording.
+- Round 3 agents started: fact checker, jury simulator (read-only, write `presentation/fact-check.md`, `presentation/jury-review.md`).
+
+## 2026-12-16 — Presentation decisions after round 1; round 2 started
+- Kareem: Dice 0.519 → 0.795 (non-leaky, EXP-022); İbrahim slides 1–4, 7–8 / Mudar 5–6, 9–13; demo on CPU; build the deck. Recorded in `presentation/PLAN.md`. Seg figure redrawn: 0.519 [0.485, 0.552] → 0.795 [0.773, 0.816] from EXP-022 `results_c2.json` (footnote: all slices 0.508 → 0.786); deck builder agent started (pptx skill + theme-factory).
+
+## 2026-12-16 — Presentation round 1 outputs (branch `docs/presentation`, not committed)
+- `presentation/storyboard.md` (Storyteller agent): 13 slides + 6 backups, per-slide sources; hook softened to "copies of our dataset"; 84 % finding credited as confirming Asare / Uddin & Ferdouse 2026; "2.2 % wrong" derived from EXP-020 results.json.
+- `scripts/make_presentation_figures.py` + 8 dark figures in `presentation/figures/` (+ README with sources); all numbers read from results JSON. Notes: seg bars use all-slice values 0.508/0.759/0.786 (non-leaky 0.519 → 0.795 in a footnote); the 374 are "not copies of Figshare" (338 are copies of other Kaggle sets, 5 fully new); BDNeuro 5,154 = 1,682 + 2,296 + 359 + 443 unclear + 374; no no-referral error rate stored, so the referral figure compares α 0.05 vs 0.10.
+- `presentation/demo-script.md` (Demo director agent): 4 beats verified live (mirrored Figshare row 60 → "Seen in training: not a fair test", correlation 1.000; row 954 pituitary confident 100 %, Dice 0.90; row 8 referred, expert meningioma, Dice 0.76; expert outline + tumour-assumption note). Measured: start 26–32 s, clicks 0.6–3.7 s GPU / 1.3–2.1 s CPU, identical results; runs offline with `HF_HUB_OFFLINE=1`. Backups in git-ignored `presentation/media/` (10 ordered screenshots, 45 s GIF slideshow; no screen recorder available).
+- HANDOFF key-numbers line corrected: 0.931 → 0.845 → 0.756 is BDNeuro crop32 as copies are removed, not the semester-1 leak.
+
+## 2026-12-16 — Presentation plan (branch `docs/presentation`)
+- Kareem decided: pptx, split speakers, detective-story outline, dark clinical style. Plan in `presentation/PLAN.md`; `.gitignore` adds `/presentation/media/`, `/presentation/build/`. Round 1 agents started (storyboard, figures, demo script). Why: Design II oral presentation (20 % of the grade); semester-1 deck had no results or story.
+
 ## 2026-12-16 — Thesis v0.7 (demo text) and figure updates
 - Thesis v0.7 built locally (`docs/thesis/versions/`, git-ignored): Ch. 4 demo section rewritten for the current demo, Figure 4.4 new, test/coverage numbers 150 / 71 % (thesis-plan §13). Session log `sessions/2026-12-16-thesis-v07.md`.
 - Figures: `fig_sequence` (copy checker, expert outline), `fig_components` (demo box, scripts 40), `fig_demo_cases` (rule explicit, same content), `images/demo_app.png` (with the tumour-assumption pill). `scripts/make_demo_case_figure.py` passes `rule="M1"` explicitly.
