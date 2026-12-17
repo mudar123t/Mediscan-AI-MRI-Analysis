@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-17 — Presentation committed and pushed
+- Branch `docs/presentation` pushed to origin (new branch): `4706352` chore (ignore build/media), `441e7dc` feat (figure script + 8 figures), `154a888` docs (plan, storyboard, demo script, fact check, jury review), `f6c64c4` docs (logs). 19 files, +1458 lines. Not merged to `main`.
+- The deck (`presentation/build/Mediscan_AI_final.pptx`) and `presentation/media/` stay local (git-ignored); Kareem shares the pptx with İbrahim directly.
+
 ## 2026-12-17 — Presentation deck revision 2
 - Deck builder applied all fact-check FIX/REMOVE items and the round-3 decisions: novelty narrowed (credits Asare, Uddin & Ferdouse, Farhan); no "our own data"/"new hospital"; "at least 229 of 233"; referral as a safety net; slide 4 "no patient ID in two folds" + the 7 two-ID subjects; backup fixes B1/B2/B3/B6/B9; new engineering slide 7 (150 tests, 71 % of 2,475 statements, 14 ADRs); slide 9 cut to ~0:51; take-home line on slide 17; hidden beat-3 slide leads with "Refer to a radiologist". 28 slides; spoken 16:53. `storyboard.md`, `demo-script.md` synced. Not done (out of scope): animations, slide-6 thumbnails, QR. Re-check by fact checker started (appends to `presentation/fact-check.md`); `fig_bdneuro_copies.png` subline now "traced to at least 229 of the 233 Figshare patients" (figure script one line + README row; done). Deck B7 still uses a cropped version; to be refreshed together with any re-check fixes.
 - Fact checker re-check of revision 2: all 39 earlier fixes applied correctly; 20/22 new texts OK; 5 small wording items left (slide 7 notes "40 scripts", B9 notes "of slices", B5 GPU timing, slide 4 "(Figshare)", demo-script source pointers) + re-render for B7. Sent to the deck builder as revision 2.1.
