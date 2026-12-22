@@ -79,9 +79,9 @@ Best epochs: A [12, 15, 5, 44, 7]; B are later and steadier (13–30), consisten
 **Reading.**
 - An image-level split raises balanced accuracy by about 5 points (0.928 → about 0.978) with the model, recipe and slice counts unchanged. The effect is consistent across all three split seeds, and every CI excludes zero.
 - Meningioma, the hardest class under the patient split, gains most: +0.10 recall.
-- Calibration also looks better under the image split (ECE about 0.008 vs 0.022). The inflation affects confidence, not only accuracy.
+- Calibration also looks better under the image split (ECE about 0.008 vs 0.022). The leak inflates the calibration estimate as well as accuracy; it does not mean the model is better calibrated on new patients.
 - About 99 % of image-split test slices come from a patient seen in training.
-- The size matches the upper end of the literature. Li & Oluwadare report +0.032 to +0.046 on the same cvind folds over four CNNs, and Badža & Barjaktarović report record-wise 96.56 % vs subject-wise 88.48 % accuracy.
+- The size is slightly above the range of Li & Oluwadare (+0.032 to +0.046 on the same cvind folds over four CNNs; our CI overlaps it) and below the 8-point accuracy gap of Badža & Barjaktarović (record-wise 96.56 % vs subject-wise 88.48 %).
 - **Not a new finding.** It replicates known results inside our own pipeline, which is why the delivered system uses patient-wise folds.
 - **Limits:**
   - one network (ResNet-18), full image only;

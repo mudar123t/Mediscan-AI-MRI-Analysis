@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 (night) — EXP-023 amendment 1, second search, review kit v2; small fixes
+- `3f8d9d3` amendment 1 (plan, committed before running): second search with the frozen EXP-016 detector over all Figshare slices across IDs; new review set with 12 known-different and 12 known-same controls; fixed confirmation rule.
+- `e71fda1` second search (`scripts/exp023_second_search.py`, 430 s): 36,780 candidates → 162 verified slice pairs → 15 ID pairs, all already in G2; no new ID pairs. It finds 8 of the 9 G2 "same" pairs (misses the weak MR040240B | D) and passes 7 pairs that the single rater called different or unsure. All 18 suffix groups are covered (32 within-group pairs). Kit v2: 61 items (37 candidates, 12 known-different, 12 known-same); same-ID controls use two disjoint records with slices ≥ 3 apart.
+- EXP-024 wording: +0.050 is "slightly above" Li & Oluwadare's range; lower ECE means "looks better calibrated" (leak), not a better model.
+- Thesis (local, docs/ not in git): standard vs per-class comparisons now use EXP-020 for both (10.1 %, 98.4 %, about 1.4 wrong per 100) in the summary, ÖZET, 4.5, 6.3 and 8.1. Table 5.8 keeps EXP-014 (10.0 %), with a note on the quantile rule. EXP-024 added to 3.3.1, 5.3 and Appendix A (commit 746802d).
+- The deck v2 rebuild is running (`presentation/build/Mediscan_AI_v2.pptx`; the old deck is kept).
+
 ## 2026-12-22 (late) — EXP-024 results
 - EXP-024 trained (15 folds, 21:17–22:38, no retries) and evaluated with `scripts/eval_exp024.py`. Image-level split: balanced accuracy 0.981 / 0.976 / 0.978 (seeds 1–3) vs patient split 0.928. Mean Δ +0.050 [0.033, 0.069], paired patient bootstrap. Meningioma recall 0.86 → about 0.96; ECE 0.022 → about 0.008; about 99 % of image-split test slices share a patient with training. Replicates Badža & Barjaktarović and Li & Oluwadare; not novel.
 - Logged in EXP-024.md, results.json and results-summary.md.
