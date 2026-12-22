@@ -51,3 +51,39 @@ How much higher does balanced accuracy look when slices, not patients, are split
 - `runs/exp024_r18_full_imgsplit_s{1,2,3}/` (local).
 - `EXP-024-image-vs-patient-split/results.json`, `split_hashes.json`.
 - Script: `scripts/eval_exp024.py`.
+
+## Results (2026-12-22, run 21:17–22:38)
+**Run.** 15 folds (3 seeds × 5), no driver hang or retry; about 26 min per seed. Results: `EXP-024-image-vs-patient-split/results.json`.
+
+**Primary outcome: pooled out-of-fold balanced accuracy, 3,064 slices per arm.** CIs are from a paired patient-cluster bootstrap (2,000 resamples, seed 0).
+
+| Arm | Balanced accuracy [95 % CI] | Δ vs A [95 % CI] |
+|---|---|---|
+| A, patient split (EXP-003) | 0.928 [0.903, 0.948] | — |
+| B, image split s1 | 0.981 [0.972, 0.988] | +0.053 [0.035, 0.073] |
+| B, image split s2 | 0.976 [0.966, 0.984] | +0.047 [0.032, 0.065] |
+| B, image split s3 | 0.978 [0.969, 0.985] | +0.049 [0.032, 0.070] |
+| **Mean of B** | — | **+0.050 [0.033, 0.069]** |
+
+**Secondary outcomes.**
+
+| Arm | Accuracy | Meningioma recall | Glioma recall | Pituitary recall | ECE raw / after TS | Test slices whose patient is in training |
+|---|---|---|---|---|---|---|
+| A | 0.938 | 0.860 | 0.955 | 0.970 | 0.022 / 0.016 | 0 % |
+| B s1 | 0.984 | 0.966 | 0.991 | 0.986 | 0.009 / 0.008 | 99.5 % |
+| B s2 | 0.979 | 0.955 | 0.987 | 0.985 | 0.007 / 0.007 | 99.4 % |
+| B s3 | 0.980 | 0.959 | 0.985 | 0.989 | 0.007 / 0.004 | 99.1 % |
+
+Best epochs: A [12, 15, 5, 44, 7]; B are later and steadier (13–30), consistent with a validation set that shares patients with training.
+
+**Reading.**
+- An image-level split raises balanced accuracy by about 5 points (0.928 → about 0.978) with the model, recipe and slice counts unchanged. The effect is consistent across all three split seeds, and every CI excludes zero.
+- Meningioma, the hardest class under the patient split, gains most: +0.10 recall.
+- Calibration also looks better under the image split (ECE about 0.008 vs 0.022). The inflation affects confidence, not only accuracy.
+- About 99 % of image-split test slices come from a patient seen in training.
+- The size matches the upper end of the literature. Li & Oluwadare report +0.032 to +0.046 on the same cvind folds over four CNNs, and Badža & Barjaktarović report record-wise 96.56 % vs subject-wise 88.48 % accuracy.
+- **Not a new finding.** It replicates known results inside our own pipeline, which is why the delivered system uses patient-wise folds.
+- **Limits:**
+  - one network (ResNet-18), full image only;
+  - training seed fixed at 0; only the split seed varies;
+  - arm A was trained earlier from the same config and code path, before the `split_unit` key existed (default `patient`).

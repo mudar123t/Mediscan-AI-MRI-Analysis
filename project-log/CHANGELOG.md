@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 (late) — EXP-024 results
+- EXP-024 trained (15 folds, 21:17–22:38, no retries) and evaluated with `scripts/eval_exp024.py`. Image-level split: balanced accuracy 0.981 / 0.976 / 0.978 (seeds 1–3) vs patient split 0.928. Mean Δ +0.050 [0.033, 0.069], paired patient bootstrap. Meningioma recall 0.86 → about 0.96; ECE 0.022 → about 0.008; about 99 % of image-split test slices share a patient with training. Replicates Badža & Barjaktarović and Li & Oluwadare; not novel.
+- Logged in EXP-024.md, results.json and results-summary.md.
+
 ## 2026-12-22 — EXP-023 Part B, review kit, figure, thesis fixes; EXP-024 training
 - `746802d` pre-specs; `b409566` image-split option (`load_split(check_patients=)`, `scripts/make_image_splits.py`, 3 configs, test); `2171fc0` EXP-023 script + Part B results + review kit item list + `presentation/figures/fig_duplicate_ids.png` + `li2026leakage` in references.bib.
 - EXP-023 Part B: dropping Li & Oluwadare's 734 suffix-group slices changes the delivered system by +0.005 balanced accuracy, ResNet-18 full by +0.010, and raises Dice 0.786 → 0.819 (glioma removed; class mix changes). Descriptive only.
