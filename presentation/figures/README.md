@@ -12,3 +12,9 @@ Made by `scripts/make_presentation_figures.py` (run from the repo root with `.ve
 | `fig_referral.png` | At α 0.10 the system refers more (8.8 % vs 5.5 %) and gives fewer wrong answers (2.2 % vs 3.5 %) | EXP-020 `results.json` (M1, averaged system, in distribution); wrong = (1 − referral) × (1 − acc_answered) |
 | `fig_semester1_audit.png` | We audited ourselves: full-image classifier 100 % on test images seen in training vs 80 % on clean ones; tumour-region classifier 92 % vs 46 % | EXP-000 `results.json` (Wilson 95 % CI computed from n and accuracy, as in EXP-000.md) |
 | `fig_mri_examples.png` | The task: glioma, meningioma and pituitary slices with the expert outline (teal) | `app/examples/fold3_row{739,9,954}_*.png` and `app/examples/masks/` |
+
+## Deck v2 figures (made by `scripts/make_presentation_figures_v2.py`)
+| File | Message | Data source |
+|---|---|---|
+| `fig_duplicate_ids_v2.png` | One slice pair per subject group whose IDs appear to be the same person (one rater; two-rater review pending). The weak pair MR040240B / MR040240D (group 5) is left out; group 4 shows its strongest pair. `fig_duplicate_ids.png` is unchanged. | `project-log/experiments/EXP-023-duplicate-id-review/figure_pairs.csv`; `data/processed/figshare_256/images.npy` |
+| `fig_mirrored_pair.png` | A Figshare training slice (row 689) and the BDNeuro image (row 2970) that is the same slice mirrored left-right (correlation 0.99994; pHash distance 12, above the ≤ 6 screen threshold) | `project-log/experiments/EXP-012-review-checks/mirrored_flags.csv`; `data/processed/bdneuro_256/metadata.csv`; processed `images.npy` of both datasets |

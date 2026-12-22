@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 (night, end) — deck v2 built
+- `presentation/build/Mediscan_AI_v2.pptx` (30 slides; 17 in the talk incl. hidden demo backups, then B1–B12), built by `build_deck_v2.js`, rendered to `render_v2/` (git-ignored). Spoken 15:42 (İbrahim 8:15, Mudar 7:27). `validate.py` passed; 3 rounds of render fixes. The old deck is unchanged.
+- Committed: `presentation/storyboard_v2.md`, `presentation/fact-check_v2.md`, `scripts/make_presentation_figures_v2.py`, `fig_duplicate_ids_v2.png` (weak pair left out), `fig_mirrored_pair.png` (BDNeuro 2970 = Figshare 689 flipped; pHash distance 12 > 6), figures README.
+- Found during the fact check: the "43 of 49 looked like the same subject" wording does not match the EXP-016 record. CHANGELOG 2026-12-06 says 43/49 HN matches were real copies: hidden Figshare copies in BDNeuro and shared MR IDs. The same-person finding comes from the later G2 audit (26 ID pairs → 9 same → 7 groups). The thesis 3.3.1 and the deck notes use the 43 wording. Correction waiting for Kareem.
+- Blinding: slide 4, storyboard_v2 and fact-check_v2 show the one-rater groups. Do not send them to Mudar or İbrahim before both label files exist.
+
 ## 2026-12-22 (night, later) — deck v2 in progress
 - The deck v2 agent is building `presentation/build/Mediscan_AI_v2.pptx`. New files so far (uncommitted): `scripts/make_presentation_figures_v2.py`, `presentation/figures/fig_duplicate_ids_v2.png` (without the weak pair), `presentation/figures/fig_mirrored_pair.png`. The old deck is unchanged.
 - `data/splits_image_s1–s3/` (432 KB) are still uncommitted, waiting for Kareem's OK.
