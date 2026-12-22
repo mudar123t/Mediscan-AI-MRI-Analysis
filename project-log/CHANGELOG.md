@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 (night, later) — deck v2 in progress
+- The deck v2 agent is building `presentation/build/Mediscan_AI_v2.pptx`. New files so far (uncommitted): `scripts/make_presentation_figures_v2.py`, `presentation/figures/fig_duplicate_ids_v2.png` (without the weak pair), `presentation/figures/fig_mirrored_pair.png`. The old deck is unchanged.
+- `data/splits_image_s1–s3/` (432 KB) are still uncommitted, waiting for Kareem's OK.
+
 ## 2026-12-22 (night) — EXP-023 amendment 1, second search, review kit v2; small fixes
 - `3f8d9d3` amendment 1 (plan, committed before running): second search with the frozen EXP-016 detector over all Figshare slices across IDs; new review set with 12 known-different and 12 known-same controls; fixed confirmation rule.
 - `e71fda1` second search (`scripts/exp023_second_search.py`, 430 s): 36,780 candidates → 162 verified slice pairs → 15 ID pairs, all already in G2; no new ID pairs. It finds 8 of the 9 G2 "same" pairs (misses the weak MR040240B | D) and passes 7 pairs that the single rater called different or unsure. All 18 suffix groups are covered (32 within-group pairs). Kit v2: 61 items (37 candidates, 12 known-different, 12 known-same); same-ID controls use two disjoint records with slices ≥ 3 apart.
