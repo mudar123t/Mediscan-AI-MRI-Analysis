@@ -1,0 +1,38 @@
+{
+  "n_candidates": 36780,
+  "n_verified_slice_pairs": 162,
+  "n_id_pairs": 15,
+  "n_id_pairs_in_g2": 15,
+  "n_id_pairs_in_stem_groups": 12,
+  "g2_pairs_not_found": [
+    "107494 | 108550",
+    "MR024780B | MR024780G",
+    "MR024780D | MR024780G",
+    "MR024780E | MR024780G",
+    "MR040240 | MR040240C",
+    "MR040240B | MR040240C",
+    "MR040240B | MR040240D",
+    "MR040240C | MR040240D",
+    "MR048294 | MR048297",
+    "MR049019C | MR049019G",
+    "MR051644B | MR051644C"
+  ],
+  "new_id_pairs": [],
+  "seconds": 430.4,
+  "thresholds": {
+    "model": "dinov2_s14",
+    "v_split": "gutter",
+    "tau1": 0.5614922642707825,
+    "m": 20,
+    "nu": 0.85,
+    "corr64_min": 0.96,
+    "lowe_ratio": 0.75,
+    "ransac_reproj_px": 3.0,
+    "min_overlap": 0.4,
+    "top_db": 5,
+    "top_corpus_per_db": 10,
+    "whitening_floor_frac": 0.01,
+    "frozen_at": "2026-12-06 13:40:35",
+    "repair_round": 1
+  }
+}

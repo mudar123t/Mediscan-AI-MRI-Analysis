@@ -151,3 +151,31 @@ File: [results_partB.json](EXP-023-duplicate-id-review/results_partB.json). Clus
 **Blinding.**
 - Before both label files are committed, raters do not open `fig_duplicate_ids.png`, `figure_pairs.csv`, `key.csv`, the EXP-016 audit sheets or this log's group list.
 - Any earlier exposure is reported per rater.
+
+## Amendment 1: results (2026-12-22)
+**Second search** (`scripts/exp023_second_search.py`, 430 s on CPU; [summary](EXP-023-duplicate-id-review/second_search_summary.json), [ID pairs](EXP-023-duplicate-id-review/second_search_id_pairs.csv)).
+- Stage 1: 36,780 candidate slice pairs. Rule (i) gave 15,070, from 3,014 queries with best cosine ≥ tau1; rule (ii) gave 30,640.
+- Stage 2: 162 slice pairs pass, in **15 ID pairs. All 15 are G2 pairs; there are no new ID pairs.** 12 of the 15 are within Li & Oluwadare suffix groups.
+- Of the 9 G2 pairs labelled "same subject", it finds 8. The only one missed is MR040240B | MR040240D, the pair already marked weak.
+- It also passes 7 G2 pairs that the single EXP-016 rater labelled "different" or "unsure":
+  - MR024780B | D, D | E and B | E;
+  - MR051644 | MR051644C;
+  - MR037458B | MR037458C;
+  - MR048294 | MR048294B;
+  - 103257 | 103837.
+- These 7 are in the review set like every candidate pair. Their final status depends on the two raters.
+
+**Coverage of the suffix groups.** All 18 groups are in the review set: the 37 candidate pairs contain all 32 within-group ID pairs. None was missing from the earlier 11.
+
+**Review kit v2** (`scripts/exp023_id_review.py kit`; items in [review_items.csv](EXP-023-duplicate-id-review/review_items.csv), key in `outputs/exp023/key.csv`).
+- **61 items:** 37 candidate pairs, 12 known-different and 12 known-same.
+- Rendering: 19 items from G2 hits, 30 by correlation then SIFT re-rank, 12 same-ID.
+- Known-different controls:
+  - the 12 cross-class ID pairs with the highest maximum 64² dihedral correlation;
+  - each ID used once;
+  - no pair is a candidate pair, but some IDs also appear in candidate pairs (raters see no IDs).
+- Known-same controls: IDs with ≥ 6 slices that are in no candidate pair (seed 23).
+  - Each ID's slices, in file order, are split into two disjoint "records" (alternate slices).
+  - Only slice pairs ≥ 3 positions apart are shown (checked: 0 violations).
+  - **Deviation:** the first build allowed the same pair twice in reverse order, a give-away. It was rebuilt before anyone was sent the kit.
+- The page, `outputs/exp023/review/review.html`, is unchanged apart from the items. The old 49-item images were deleted and replaced.

@@ -183,71 +183,108 @@ class Renderer:
 
 
 # ============================================================================ review kit
+def id_pair_max_corr(th: np.ndarray, codes: np.ndarray, n_id: int) -> np.ndarray:
+    """(n_id, n_id) maximum dihedral 64^2 correlation over all slice pairs of two IDs."""
+    n = len(th)
+    flat = th.reshape(n * 8, -1)
+    out = np.full((n_id, n_id), -2.0, np.float32)
+    for b in range(0, n, 256):
+        c = (th[b:b + 256, 0] @ flat.T).reshape(-1, n, 8).max(2)
+        for r, i in enumerate(range(b, min(b + 256, n))):
+            np.maximum.at(out[codes[i]], codes, c[r])
+    return np.maximum(out, out.T)
+
+
 def part_kit() -> None:
+    """Amendment 1: candidate pairs + 12 known-different + 12 known-same controls, shuffled and blinded."""
     meta = load_meta()
     pid = meta.pid.to_numpy()
     sheet = pd.read_csv(E16 / "audit_review_sheet.csv")
     g2_pairs = set(sheet.loc[sheet.audit == "G2", "pid_pair"])
+    ss = pd.read_csv(RES / "second_search_id_pairs.csv")
+    ss_pairs = set(ss.pid_pair)
     ids = pd.Series(meta.pid.unique())
     stem_pairs = {pair_key(a, b) for _, s in ids.groupby(ids.map(stem)) for a, b in itertools.combinations(s, 2)}
-    review = sorted(g2_pairs | stem_pairs)
-    assert len(review) == 37, len(review)
+    review = sorted(g2_pairs | ss_pairs | stem_pairs)
+    in_cand = {p for pp in review for p in pp.split(" | ")}
     hits = pd.read_csv(E16 / "audit_g2_pairs.csv", dtype={"pid_a": str, "pid_b": str})
+    sver = pd.read_csv(WORK / "second_search_slicepairs.csv.gz", dtype={"pid_q": str, "pid_d": str})
+    sver = sver[sver.verified]
     imgs = load_images(meta)
     th = thumbs(imgs)
     rend = Renderer(imgs)
     rng = np.random.default_rng(SEED)
 
-    # controls: glioma ID x meningioma ID, drawn at random; keep the most similar ones (hardest controls)
-    cls_of = meta.groupby("pid").class_name.first()
-    gl = cls_of.index[cls_of == "glioma"].to_numpy()
-    me = cls_of.index[cls_of == "meningioma"].to_numpy()
-    cand = []
-    for _ in range(60):
-        a, b = str(rng.choice(gl)), str(rng.choice(me))
-        top = best_corr_pairs(th, np.flatnonzero(pid == a), np.flatnonzero(pid == b), k=1)[0]
-        cand.append((top[2], a, b))
-    cand = sorted(set(cand), reverse=True)
-    controls, used = [], set()
-    for c, a, b in cand:
-        if a in used or b in used:
+    # known different: the most similar-looking cross-class ID pairs, each ID used once, not a candidate pair
+    uid, codes = np.unique(pid, return_inverse=True)
+    M = id_pair_max_corr(th, codes, len(uid))
+    cls_of = meta.groupby("pid").class_name.first().reindex(uid).to_numpy()
+    iu = np.triu_indices(len(uid), 1)
+    order = np.argsort(-M[iu])
+    diff, used = [], set()
+    for o in order:
+        a, b = uid[iu[0][o]], uid[iu[1][o]]
+        if cls_of[iu[0][o]] == cls_of[iu[1][o]] or a in used or b in used or pair_key(a, b) in review:
             continue
-        controls.append(pair_key(a, b))
+        diff.append(pair_key(a, b))
         used |= {a, b}
-        if len(controls) == N_CONTROLS:
+        if len(diff) == N_CONTROLS:
             break
 
-    items = [("pair", p) for p in review] + [("control", p) for p in controls]
-    order = rng.permutation(len(items))
-    (WORK / "review" / "img").mkdir(parents=True, exist_ok=True)
+    # known same: one ID shown as two "records", non-adjacent slices (>= 2 apart in file order)
+    n_sl = meta.groupby("pid").size()
+    pool_ids = sorted(p for p in n_sl.index if n_sl[p] >= 6 and p not in in_cand and p not in used)
+    same_ids = [str(x) for x in rng.choice(pool_ids, N_CONTROLS, replace=False)]
+
+    items = ([("pair", p) for p in review] + [("control_different", p) for p in diff]
+             + [("control_same", p) for p in same_ids])
+    perm = rng.permutation(len(items))
+    out_img = WORK / "review" / "img"
+    if out_img.is_dir():
+        for f in out_img.glob("*.png"):
+            f.unlink()
+    out_img.mkdir(parents=True, exist_ok=True)
     key = []
-    for n, o in enumerate(order):
+    for n, o in enumerate(perm):
         kind, pp = items[o]
-        a, b = pp.split(" | ")
-        h = hits[hits.pid_pair == pp].sort_values(["inliers", "ncc"], ascending=False)
-        if len(h):
-            slice_pairs = [(int(x.row_a), int(x.row_b)) for x in h.head(3).itertuples()]
-            how = "g2_hits"
-        else:  # 12 most correlated slice pairs, re-ranked by SIFT verification (as EXP-016 G2), top 3 kept
-            cands = best_corr_pairs(th, np.flatnonzero(pid == a), np.flatnonzero(pid == b), k=12)
-            ranked = sorted(((rend.panel(x, y), x, y) for x, y, _ in cands), key=lambda t: (t[0][1], t[0][2]), reverse=True)
-            slice_pairs = [(x, y) for _, x, y in ranked[:3]]
-            how = "corr64_top12_sift_rerank"
+        if kind == "control_same":
+            rows = meta.index[meta.pid == pp].to_numpy()
+            rows = rows[np.argsort(meta.file[rows].astype(int).to_numpy())]
+            ra, rb = rows[0::2], rows[1::2]  # two disjoint "records": alternate slices in file order
+            pa, pb = np.arange(0, len(rows), 2), np.arange(1, len(rows), 2)
+            c = np.einsum("ad,bod->abo", th[ra, 0], th[rb]).max(2)
+            c[np.abs(pa[:, None] - pb[None, :]) < 2] = -2.0  # non-adjacent only (gap >= 3)
+            flat = [f for f in np.argsort(-c, axis=None) if c.flat[f] > -2.0][:12]
+            cands = [(int(ra[f // len(rb)]), int(rb[f % len(rb)])) for f in flat]
+            how = "same_id_two_records_nonadjacent_corr64_top12_sift_rerank"
+        else:
+            a, b = pp.split(" | ")
+            h = hits[hits.pid_pair == pp].sort_values(["inliers", "ncc"], ascending=False)
+            sv = sver[sver.pid_pair == pp].sort_values(["inliers", "ncc"], ascending=False)
+            if len(h):
+                cands, how = [(int(x.row_a), int(x.row_b)) for x in h.head(3).itertuples()], "g2_hits"
+            elif len(sv):
+                cands, how = [(int(x.q), int(x.d)) for x in sv.head(3).itertuples()], "second_search_hits"
+            else:
+                cands = [(x, y) for x, y, _ in best_corr_pairs(th, np.flatnonzero(pid == a), np.flatnonzero(pid == b), k=12)]
+                how = "corr64_top12_sift_rerank"
+        if how.endswith("rerank"):
+            ranked = sorted(((rend.panel(x, y), x, y) for x, y in cands), key=lambda t: (t[0][1], t[0][2]), reverse=True)
+            cands = [(x, y) for _, x, y in ranked[:3]]
         panels, scores = [], []
-        for x, y in slice_pairs:
+        for x, y in cands:
             pnl, inl, ncc = rend.panel(x, y)
             panels.append(pnl)
             scores.append((x, y, inl, round(ncc, 4)))
         iid = f"R{n:03d}"
-        cv2.imwrite(str(WORK / "review" / "img" / f"{iid}.png"), np.vstack(panels))
-        key.append({"item": iid, "kind": kind, "pid_pair": pp, "rows_rendered_by": how,
-                    "slice_pairs": json.dumps(scores), "in_exp016_g2": pp in g2_pairs, "in_li_stem_groups": pp in stem_pairs})
+        cv2.imwrite(str(out_img / f"{iid}.png"), np.vstack(panels))
+        key.append({"item": iid, "kind": kind, "pid_pair": pp, "rows_rendered_by": how, "slice_pairs": json.dumps(scores),
+                    "in_exp016_g2": pp in g2_pairs, "in_second_search": pp in ss_pairs, "in_li_stem_groups": pp in stem_pairs})
     kdf = pd.DataFrame(key)
     kdf.to_csv(WORK / "key.csv", index=False)
-    RES.mkdir(parents=True, exist_ok=True)
     kdf[["item"]].to_csv(RES / "review_items.csv", index=False)
     write_page(kdf.item.tolist())
-    print(f"{len(kdf)} items ({(kdf.kind == 'pair').sum()} pairs, {(kdf.kind == 'control').sum()} controls) -> {WORK / 'review'}")
+    print(kdf.kind.value_counts().to_dict(), "->", WORK / "review")
 
 
 def write_page(items: list[str]) -> None:
