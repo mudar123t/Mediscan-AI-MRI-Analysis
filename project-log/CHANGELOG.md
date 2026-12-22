@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 — EXP-023 / EXP-024 pre-specified (Kareem's steps 1–4)
+- Branch `exp/id-audit-split` (from `docs/presentation`).
+- EXP-023: answer to "did we compare all 233 IDs?" = yes, EXP-016 G2 (all slices vs top-10 other-ID neighbours, SSCD + SIFT, single rater). No new detector search (Kareem's rule was conditional). Part A = blinded two-rater review (Mudar, İbrahim) of 37 ID pairs (26 G2 + 11 Li & Oluwadare suffix pairs) + 12 known-different controls. Part B = suffix-group sensitivity (734 slices; reproduced 209/18/42/811/16/734 exactly).
+- EXP-024: image vs patient split, ResNet-18 full, EXP-003 recipe, 3 split seeds, paired patient bootstrap (~75 min GPU).
+- literature-matrix row 32 reworded to Kareem's wording rules.
+
+## 2026-12-22 — Li & Oluwadare 2026 verified (presentation prep)
+- Full PDF of arXiv 2611.28161 read (Kareem uploaded it). Added as row 32 in `research/literature-matrix.md`. Their Table 1 confirms 0.9386 (patient) vs 0.9816 (image) for ResNet50; the 0.982 / 0.939 numbers are now verified. Not yet in `references.bib` or the thesis.
+
 ## 2026-12-17 — Presentation committed and pushed
 - Branch `docs/presentation` pushed to origin (new branch): `4706352` chore (ignore build/media), `441e7dc` feat (figure script + 8 figures), `154a888` docs (plan, storyboard, demo script, fact check, jury review), `f6c64c4` docs (logs). 19 files, +1458 lines. Not merged to `main`.
 - The deck (`presentation/build/Mediscan_AI_final.pptx`) and `presentation/media/` stay local (git-ignored); Kareem shares the pptx with İbrahim directly.
