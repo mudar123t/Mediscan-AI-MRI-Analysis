@@ -72,3 +72,39 @@
 - Review kit (local): `outputs/exp023/review/` (`review.html`, `img/`, `key.csv`).
 - Committed: `EXP-023-duplicate-id-review/review_items.csv` (item ids only), label files, `results_partA.json`, `results_partB.json`.
 - Script: `scripts/exp023_id_review.py`.
+
+## Results, Part B (run 2026-12-22 after the pre-spec commit `746802d`; `scripts/exp023_id_review.py partb`)
+File: [results_partB.json](EXP-023-duplicate-id-review/results_partB.json). Cluster bootstrap over stem groups, 2,000 resamples.
+- **Counts:** reproduced exactly: 209 stem groups; 18 merged groups / 42 IDs / 811 slices; 16 fold-spanning groups / 734 slices, all glioma.
+- **B1 and B2 drop the same 734 slices.** With test fold k, validation k+1 and training the rest, every other fold is seen by the fold model. So every test slice of a fold-spanning group is "leaky".
+- **Class mix after the drop:** glioma 1,426 → 692; meningioma 708 and pituitary 930 unchanged.
+
+| Metric | All 3,064 | Without the 734 | All − without [95 % CI] |
+|---|---|---|---|
+| EXP-002c Dice | 0.786 | 0.819 | −0.034 [−0.052, −0.016] |
+| EXP-002a Dice | 0.508 | 0.554 | −0.046 [−0.070, −0.022] |
+| SimpleCNN bal. acc | 0.733 | 0.727 | +0.007 [−0.007, +0.023] |
+| ResNet-18 full | 0.928 | 0.918 | +0.010 [+0.003, +0.020] |
+| crop32 GT masks | 0.954 | 0.951 | +0.004 [−0.000, +0.008] |
+| crop32 predicted masks | 0.941 | 0.935 | +0.006 [−0.000, +0.015] |
+| average (delivered) | 0.949 | 0.944 | +0.005 [+0.001, +0.011] |
+
+- Glioma recall drops only among the kept slices: ResNet-18 full 0.955 → 0.925, average 0.977 → 0.962. Meningioma and pituitary are unchanged, because no slice of theirs was dropped.
+  - The 734 MR-stem glioma slices are therefore easier for the classifiers (derived recall about 0.98).
+  - They are harder for segmentation, which is why Dice rises when they are dropped.
+- **Reading [I].** This is consistent with patient overlap through suffix groups, but it cannot separate that from a sub-cohort effect: MR-prefixed IDs occur only in glioma and may come from another scanner or site.
+  - The groups are hypothetical.
+  - Per the plan, this is descriptive only, and the main numbers do not change.
+  - The delivered system moves by at most 0.005 balanced accuracy.
+
+## Status of Part A (2026-12-22)
+- Review kit built: `outputs/exp023/review/review.html`, 49 items in total.
+  - 37 ID pairs: 26 from G2 plus 11 from Li & Oluwadare's suffix groups.
+  - 12 controls: 1 glioma ID × 1 meningioma ID each, the most similar of 60 random draws (seed 23).
+- Item ids are in [review_items.csv](EXP-023-duplicate-id-review/review_items.csv). The key is local (`outputs/exp023/key.csv`).
+- Rendering deviation from the plan: for pairs without G2 hits, the 12 most correlated slice pairs are re-ranked by SIFT verification, and the top 3 are kept. Correlation alone paired axial with coronal slices.
+- **Waiting for:** Mudar's and İbrahim's label files.
+- Image-pair figure for the 7 current groups (one rater): `presentation/figures/fig_duplicate_ids.png`; data in [figure_pairs.csv](EXP-023-duplicate-id-review/figure_pairs.csv).
+  - 9 ID pairs: 2 unrelated-number pairs and 7 suffix pairs.
+  - 5 groups span folds. Groups 2 (97607/97737) and 7 (MR053110B/E) are in one fold each.
+  - Weak: MR040240B | MR040240D (16 inliers, NCC 0.86, 2 passing slice pairs).

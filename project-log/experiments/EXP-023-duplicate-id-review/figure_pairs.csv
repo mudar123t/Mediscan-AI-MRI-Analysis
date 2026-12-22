@@ -1,0 +1,10 @@
+group,kind,pid_pair,row_a,row_b,pid_a,pid_b,fold_a,fold_b,class,inliers,ncc,n_slice_pairs_pass,weak
+1,unrelated numbers,111710 | 97793,672,596,97793,111710,3,4,meningioma,58,0.8998,4,False
+2,unrelated numbers,97607 | 97737,671,666,97737,97607,1,1,meningioma,22,0.8815,5,False
+3,suffix (MR stem),MR026175C | MR026175E,2327,2501,MR026175C,MR026175E,4,2,glioma,67,0.9417,22,False
+4,suffix (MR stem),MR029209E | MR029209G,2464,2658,MR029209G,MR029209E,5,5,glioma,59,0.8773,57,False
+4,suffix (MR stem),MR029209E | MR029209I,2123,2397,MR029209E,MR029209I,5,4,glioma,28,0.8742,29,False
+4,suffix (MR stem),MR029209G | MR029209I,2466,2537,MR029209G,MR029209I,5,4,glioma,53,0.9519,30,False
+5,suffix (MR stem),MR040240B | MR040240D,2372,2206,MR040240D,MR040240B,4,3,glioma,16,0.8562,2,True
+6,suffix (MR stem),MR050687 | MR050687C,2638,2314,MR050687C,MR050687,5,1,glioma,50,0.8935,13,False
+7,suffix (MR stem),MR053110B | MR053110E,2128,2086,MR053110E,MR053110B,1,1,glioma,35,0.8767,6,False
