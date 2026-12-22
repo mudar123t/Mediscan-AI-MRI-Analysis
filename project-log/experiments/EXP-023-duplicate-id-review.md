@@ -108,3 +108,46 @@ File: [results_partB.json](EXP-023-duplicate-id-review/results_partB.json). Clus
   - 9 ID pairs: 2 unrelated-number pairs and 7 suffix pairs.
   - 5 groups span folds. Groups 2 (97607/97737) and 7 (MR053110B/E) are in one fold each.
   - Weak: MR040240B | MR040240D (16 inliers, NCC 0.86, 2 passing slice pairs).
+
+## Amendment 1 (2026-12-22, before any review label; Kareem's instructions "A")
+**State at writing.** No label file exists. Whether Mudar or İbrahim has already opened `review.html`, `fig_duplicate_ids.png` or the EXP-016 labels is unknown. This has been asked; any exposure will be recorded here before the labels are joined. The 49-item kit is withdrawn and replaced by the set below.
+
+**Second search (not independent).**
+- The frozen EXP-016 detector (`thresholds_repair.json`, unchanged): DINOv2-S/14, whitened.
+- Applied to Figshare against Figshare, only across different patient IDs.
+  - Query: each slice as stored.
+  - Database: every other-ID slice in all 8 orientations (`outputs/exp017/db8_dinov2_s14.npy`, the same embeddings as EXP-017).
+- Candidate selection as in EXP-017:
+  - rule (i): the top 5 database slices of a query, if its best cosine is ≥ tau1;
+  - rule (ii): the top 10 queries of each database slice.
+- Every candidate goes through the frozen stage-2 rule: (a) 64² dihedral correlation ≥ 0.96, or (b) ≥ 20 SIFT inliers, NCC ≥ 0.85 and overlap ≥ 0.40.
+- An ID pair is a second-search hit if at least one of its slice pairs passes.
+- **Why "second" and not "independent":** the detector's thresholds were repaired in EXP-016 against a ground truth that already used the G2 same-subject labels (`repair_exp016.py`, `same_subject_pairs`).
+
+**New review set.**
+1. Candidate ID pairs:
+   - the union of the 26 G2 (audit) pairs;
+   - every second-search hit;
+   - every within-group ID pair of Li & Oluwadare's 18 letter-suffix groups (32 pairs; each group is covered by at least one pair).
+2. 12 known-different controls: the 12 most similar-looking cross-class ID pairs.
+   - Similarity: maximum 64² dihedral correlation over their slice pairs, over all ID pairs of different tumour classes.
+   - Each ID is used at most once, and no pair is also a candidate.
+3. 12 known-same controls: 12 IDs drawn with seed 23 from the IDs that have ≥ 6 slices and appear in no candidate pair.
+   - Each is shown as two "records" of the same ID, using slice pairs at least 2 apart in file order (non-adjacent).
+4. Rendering:
+   - Up to 3 slice pairs per item, in the aligned-panel view.
+   - Slice-pair choice: G2 hits first, then second-search passing pairs, else the 12 most correlated pairs re-ranked by SIFT.
+   - Order shuffled with seed 23. No IDs, scores, folds, classes or item types are shown.
+   - The key stays in `outputs/exp023/key.csv`.
+
+**Fixed analysis (unchanged rule, now with both control types).**
+- A pair is confirmed "same" only if **both** raters say "same". Groups are the connected components of confirmed pairs.
+- Per rater:
+  - accuracy on known-different controls (share labelled "different");
+  - accuracy on known-same controls (share labelled "same").
+- Cohen's κ (3 categories), with a bootstrap CI over items, on all items and on the candidate pairs alone.
+- The recompute rule above is unchanged.
+
+**Blinding.**
+- Before both label files are committed, raters do not open `fig_duplicate_ids.png`, `figure_pairs.csv`, `key.csv`, the EXP-016 audit sheets or this log's group list.
+- Any earlier exposure is reported per rater.
