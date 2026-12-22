@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-22 — EXP-023 Part B, review kit, figure, thesis fixes; EXP-024 training
+- `746802d` pre-specs; `b409566` image-split option (`load_split(check_patients=)`, `scripts/make_image_splits.py`, 3 configs, test); `2171fc0` EXP-023 script + Part B results + review kit item list + `presentation/figures/fig_duplicate_ids.png` + `li2026leakage` in references.bib.
+- EXP-023 Part B: dropping Li & Oluwadare's 734 suffix-group slices changes the delivered system by +0.005 balanced accuracy, ResNet-18 full by +0.010, and raises Dice 0.786 → 0.819 (glioma removed; class mix changes). Descriptive only.
+- Thesis (docs/, local, not in git; backup `docs/thesis/src_backup_2026-12-22/`): referral headline = per-class α 0.10 (8.8 %, 97.6 %) beside standard (10.0 %, 98.4 %), trade-off and post-hoc choice stated (summary, ÖZET, 3.8, 4.5, 5.6.3–5.6.4, 5.7, 6.3, 8.1); Li & Oluwadare added to ch2; duplicate-ID wording "appear to be the same person" with the true discovery order. "Farhan" was not in the thesis.
+- EXP-024 training started 21:17 (3 split seeds × 5 folds, ~5 min/fold).
+
 ## 2026-12-22 — EXP-023 / EXP-024 pre-specified (Kareem's steps 1–4)
 - Branch `exp/id-audit-split` (from `docs/presentation`).
 - EXP-023: answer to "did we compare all 233 IDs?" = yes, EXP-016 G2 (all slices vs top-10 other-ID neighbours, SSCD + SIFT, single rater). No new detector search (Kareem's rule was conditional). Part A = blinded two-rater review (Mudar, İbrahim) of 37 ID pairs (26 G2 + 11 Li & Oluwadare suffix pairs) + 12 known-different controls. Part B = suffix-group sensitivity (734 slices; reproduced 209/18/42/811/16/734 exactly).
