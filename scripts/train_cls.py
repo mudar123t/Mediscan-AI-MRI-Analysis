@@ -68,7 +68,10 @@ def train_fold(cfg: dict[str, Any], arrays: FigshareArrays, fold: int, run_root:
     vcfg = cfg["view"]
     view_fn = build_view(vcfg["name"], vcfg.get("margin"))
 
-    split = load_split(Path(cfg["paths"]["splits"]) / f"figshare_fold{fold}.json", arrays.meta)
+    split_unit = cfg.get("split_unit", "patient")
+    assert split_unit in ("patient", "image"), split_unit
+    split = load_split(Path(cfg["paths"]["splits"]) / f"figshare_fold{fold}.json", arrays.meta,
+                       check_patients=split_unit == "patient")
     train_ds = FigshareClsDataset(arrays, split.train, view_fn, "gt", transform=train_transform(tcfg["augment"]))
     val_ds = FigshareClsDataset(arrays, split.val, view_fn, "gt")
     y_val = labels_of(arrays, split.val)

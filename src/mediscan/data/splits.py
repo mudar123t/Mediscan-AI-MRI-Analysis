@@ -70,9 +70,25 @@ def save_split(split: Split, path: str | Path) -> None:
     path.write_text(json.dumps(asdict(split), indent=1), encoding="utf-8")
 
 
-def load_split(path: str | Path, meta: pd.DataFrame | None = None) -> Split:
-    """Read a split JSON; if ``meta`` is given, re-check patient disjointness."""
+def assert_row_partition(meta: pd.DataFrame, split: Split) -> None:
+    """Raise :class:`LeakageError` unless train/val/test partition all rows exactly once."""
+    parts = (split.train, split.val, split.test)
+    rows = [r for p in parts for r in p]
+    if len(rows) != len(set(rows)) or set(rows) != set(int(i) for i in meta.index):
+        raise LeakageError(f"fold {split.test_fold}: split does not cover all rows exactly once")
+
+
+def load_split(path: str | Path, meta: pd.DataFrame | None = None, check_patients: bool = True) -> Split:
+    """Read a split JSON; if ``meta`` is given, re-check it.
+
+    With ``check_patients`` (default) the parts must be patient-disjoint. Image-level
+    splits (EXP-024, deliberately not patient-disjoint) pass ``check_patients=False``:
+    then only the row partition is checked.
+    """
     split = Split(**json.loads(Path(path).read_text(encoding="utf-8")))
     if meta is not None:
-        assert_patient_disjoint(meta, split)
+        if check_patients:
+            assert_patient_disjoint(meta, split)
+        else:
+            assert_row_partition(meta, split)
     return split

@@ -1,0 +1,20 @@
+{
+ "data/splits_image_s1/figshare_fold0.json": "69f4db5ec71b8b5c092b60eeab7422633b582a81de60e431c74a3ebd758bf818",
+ "data/splits_image_s1/figshare_fold1.json": "c1df80c0fe03ff8e61c1afea423be51da2ef33e9675e9c6d878f165530fb06e1",
+ "data/splits_image_s1/figshare_fold2.json": "482f13795c0c4594152c3214f0ed462a5004bfa880a47ebe27e85c6c6d9e3189",
+ "data/splits_image_s1/figshare_fold3.json": "4044af1e06cbd3e6cf3b3731428d92a6582d7cff6e975e80e61c51dacbaaac34",
+ "data/splits_image_s1/figshare_fold4.json": "177351b885a96bb2373fc00c3903e82761b85f36d06268db3a0d535e9f2afa6b",
+ "seed1_ids_spanning_folds": "225",
+ "data/splits_image_s2/figshare_fold0.json": "18ad7dd37f460124da82831f565073875929f0f9ea3e93008af2f2ee007a9d27",
+ "data/splits_image_s2/figshare_fold1.json": "0f714c1bbd110448a36827377fceb4e938ee4fae9efba618d5a60e5efa19e6b8",
+ "data/splits_image_s2/figshare_fold2.json": "8d4e0bf240cbd5b2e9bc8272e059f6e3933ca25719e92f37a0691f12435cac28",
+ "data/splits_image_s2/figshare_fold3.json": "7c1df59b1601b11fb4bf63bef92d88b9eb0e2f08c86a242084eb5c5a0b5816c3",
+ "data/splits_image_s2/figshare_fold4.json": "4fd72bd09d4c47a13330f1143ec252f604b42101dd9e3ba6da8073148da93e5e",
+ "seed2_ids_spanning_folds": "225",
+ "data/splits_image_s3/figshare_fold0.json": "a375dcc24e64dcc563a2ae8518943329119fd8d36489ae7b5eda0480c05f73ee",
+ "data/splits_image_s3/figshare_fold1.json": "acbcac51876a60b0c948e24ce8c1916c78804b1b4c6ad4a0b320e1db91ea4c01",
+ "data/splits_image_s3/figshare_fold2.json": "252d78b20ef4485e4c1765295b7bb7cee2daafe32ec24a74b2e3dd484fa92abf",
+ "data/splits_image_s3/figshare_fold3.json": "0ad00e1f86e52b72fc42f045557c1124f6ec73aa27ca0a106f3731f9c36c9ab2",
+ "data/splits_image_s3/figshare_fold4.json": "c0730b1be9a1c85b24be448d24bcbb838f977ff65a682c100464e95d499b14a7",
+ "seed3_ids_spanning_folds": "223"
+}

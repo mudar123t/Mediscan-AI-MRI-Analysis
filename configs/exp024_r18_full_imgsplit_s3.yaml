@@ -1,0 +1,24 @@
+# EXP-024: ResNet-18 (ImageNet), full image, IMAGE-level split seed 3 (EXP-003 recipe unchanged).
+experiment: EXP-024
+run_name: exp024_r18_full_imgsplit_s3
+split_unit: image
+paths: {splits: data/splits_image_s3}
+model:
+  name: resnet18
+  kwargs: {pretrained: true}
+view: {name: full}
+seed: 0
+deterministic: true
+folds: [0, 1, 2, 3, 4]
+train:
+  epochs: 60
+  batch_size: 32
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  warmup_epochs: 2
+  augment: default
+  amp: true
+  early_stopping_patience: 15
+  select_metric: balanced_accuracy
