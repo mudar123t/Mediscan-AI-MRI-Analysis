@@ -99,7 +99,7 @@ All on-screen results (classes, percentages, Dice, slice/patient IDs, referral) 
 - `demo_backup_slideshow.gif` — frames 01–08 as an auto-playing slideshow (3–8 s per frame, 45 s loop). This is a screenshot slideshow, not a screen recording: no recording tool (ffmpeg, OBS) was available; record a real one with Win + Alt + R (Xbox Game Bar) during the rehearsal if wanted.
 - `dark/` and `light/` — the full capture sets in both themes (full-page PNGs at 1600 px width, plus card and image close-ups).
 - `training_slice_row60_mirrored.png` — the file used in beat 1.
-- These images are also hidden backup slides 12–15 of the deck, right after the LIVE DEMO slide (slide 11).
+- These images are also hidden backup slides 11–14 of the deck, right after the LIVE DEMO slide (slide 10).
 
 ---
 
