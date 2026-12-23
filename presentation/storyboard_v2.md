@@ -6,9 +6,9 @@
 
 This file is generated from `presentation/build/notes_v2.json`, which the build script writes from the same strings it puts into the speaker notes, so every spoken script below is in the deck notes word for word. Times are spoken words / 130 per minute; the demo is fixed at 4:00. Numbers and sources: `presentation/fact-check_v2.md`.
 
-Structure: one idea per slide. 1 Hook · 2 Task · 3 Image vs patient split · 4 Duplicate IDs (PROVISIONAL) · 5 Why we built it this way · 6 Results next to published work · 7 Mirrored copies · 8 Engineering · 9 Referral · 10 Live demo (hidden backups 11–14) · 15 Contributions · 16 Limits + closing line · 17 Thank you · 18 Backup divider · 19–30 B1–B12.
+Structure: one idea per slide. 1 Hook · 2 Task · 3 Image vs patient split · 4 Why we built it this way · 5 Results next to published work · 6 Mirrored copies · 7 Engineering · 8 Referral · 9 Live demo (hidden backups 10–13) · 14 Contributions · 15 Limits + closing line · 16 Thank you · 18 Backup divider · 19–30 B1–B12.
 
-Speakers: **İbrahim** = 1–4, 7–8, 15–17 (data, audit, copies, engineering, close). **Mudar** = 5–6, 9–10 (models, choices, referral, demo). Hand-offs: end of 4 → Mudar; end of 6 → İbrahim; end of 8 → Mudar; after the demo → İbrahim. (Change from v1: İbrahim now presents the engineering slide and the close, to balance time.)
+Speakers: **İbrahim** = 1–3, 6–7, 14–16 (data, audit, copies, engineering, close). **Mudar** = 4–5, 8–9 (models, choices, referral, demo). Hand-offs: end of 3 → Mudar; end of 5 → İbrahim; end of 7 → Mudar; after the demo → İbrahim. (Change from v1: İbrahim now presents the engineering slide and the close, to balance time.)
 
 Wording rules applied: "appear to be the same person"; true order of the ID finding (first validation failed → 49 reviewed, 43 were real copies the ground truth missed → ground truth corrected → all IDs compared → suspected same-person groups); "0 of 552" not used as evidence for it; Li & Oluwadare screened for near-identical images only; their masking result not used to support our crop; we confirm earlier audits; no "only ones who measured the effect of the copies on scores"; lower ECE = "looks better calibrated"; +0.050 is "slightly above" Li & Oluwadare's range; no "best published result".
 
@@ -19,19 +19,18 @@ Wording rules applied: "appear to be the same person"; true order of the ID find
 | 1 | Hook: 93 % struck out | İbrahim | 0:54 |
 | 2 | Task: the idea is common, so we tested every choice | İbrahim | 0:54 |
 | 3 | Split by image 0.978 vs by patient 0.928 | İbrahim | 1:05 |
-| 4 | Splitting by patient may not be enough (PROVISIONAL) | İbrahim | 1:07 |
-| 5 | Why we built it this way | Mudar | 1:11 |
-| 6 | Results next to published work | Mudar | 1:05 |
-| 7 | What simple checks miss: mirrored copies | İbrahim | 1:05 |
-| 8 | Engineering | İbrahim | 0:54 |
-| 9 | Referral: 89 / 9 / 2 | Mudar | 1:11 |
-| 10 | Live demo | Mudar (drives the demo; İbrahim operates the laptop) | 4:00 |
-| 15 | Three contributions | İbrahim | 1:05 |
-| 16 | Limits and closing line | İbrahim | 1:06 |
-| 17 | Thank you | İbrahim | 0:05 |
-| | **Total** | İbrahim 8:15 · Mudar 7:27 | **15:42** |
+| 4 | Why we built it this way | Mudar | 1:11 |
+| 5 | Results next to published work | Mudar | 1:05 |
+| 6 | What simple checks miss: mirrored copies | İbrahim | 1:05 |
+| 7 | Engineering | İbrahim | 0:54 |
+| 8 | Referral: 89 / 9 / 2 | Mudar | 1:11 |
+| 9 | Live demo | Mudar (drives the demo; İbrahim operates the laptop) | 4:00 |
+| 14 | Three contributions | İbrahim | 1:05 |
+| 15 | Limits and closing line | İbrahim | 1:06 |
+| 16 | Thank you | İbrahim | 0:05 |
+| | **Total** | İbrahim 7:08 · Mudar 7:27 | **14:35** |
 
-Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), within the 20-minute slot.
+Realistic time in the room: about 17 minutes (hand-overs, pauses, clicks), within the 20-minute slot.
 
 
 ## Main talk
@@ -49,7 +48,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- 93 % = 0.931 balanced accuracy, crop classifier, fold mean on 3,030 BDNeuro images (EXP-012 line 93; EXP-009). Payoff on slide 7.
+- 93 % = 0.931 balanced accuracy, crop classifier, fold mean on 3,030 BDNeuro images (EXP-012 line 93; EXP-009). Payoff on slide 6.
 - Click animation: add a Wipe entrance to the red line in PowerPoint if wanted (pptxgenjs cannot write animations).
 
 ### Slide 2: Task: the idea is common, so we tested every choice
@@ -85,27 +84,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - Wording: +0.050 is slightly ABOVE Li & Oluwadare's +0.032 to +0.046, not at its upper end. Badža & Barjaktarović: record-wise 96.56 % vs subject-wise 88.48 % accuracy (10-fold, augmented). Uddin & Ferdouse 2026 also report 97.10 % vs 91.82 %. We confirm these earlier results; they do not confirm us.
 - Limits: one network (ResNet-18, full image), training seed fixed at 0. Details: backup B12.
 
-### Slide 4: Splitting by patient may not be enough (PROVISIONAL)
-**Speaker:** İbrahim · **Time:** 1:07
-
-**Script (speaker notes):**
-
-> But a patient split is only as good as the patient IDs. When we validated our copy detector, its first test failed: 49 of its matches counted as errors. When we checked them, 43 were real copies that the ground truth had missed. So we corrected the ground truth and compared every patient ID with every other ID.
-
-> These pairs have different patient IDs but appear to be the same person: the same anatomy and the same tumour. Two of them even have unrelated ID numbers. One of us first found 7 such groups; the weakest one is left out here. A second search with our copy detector found no new pairs.
-
-> The two of us then reviewed all pairs separately, without IDs or scores and with control pairs mixed in. We did not agree well enough to call it confirmed, so we report it as a suspicion, not a fact. And even if they are all the same person, it does not flatter our results: removing those slices changes the final classification score by at most half a point, and segmentation actually gets better without them.
-
-**Notes for Q&A / facts:**
-
-- PROVISIONAL: the EXP-023 two-rater review did not confirm it (κ 0.19 on all items, 0.05 on candidates; İbrahim called 4 of 12 known different-patient pairs "same"). Say "suspected", "appear to be the same person". Recompute with the 14 both-said-same groups: balanced accuracy changes ≤ 0.003; Dice rises 0.786 → 0.804 without those slices (mostly harder glioma slices). Do not say "duplicates" or "the same patient" as a fact; say "appear to be the same person".
-- True order of events (EXP-023 wording rules): the first detector validation failed (49/552 hard-negative matches, EXP-016); those 49 were reviewed and 43 were real copies the ground truth had missed (hidden Figshare copies in the "clean" BDNeuro set and shared MR… IDs; CHANGELOG 2026-12-06), NOT 43 same-person pairs; then the ground truth was corrected and all IDs were compared (audit G2: 26 ID pairs reviewed by one rater → 9 pairs, 7 groups, EXP-016/EXP-022). Do NOT use "0 of 552" as evidence for this finding.
-- Left out: the weak pair MR040240B | MR040240D (16 SIFT inliers, NCC 0.86, 2 passing slice pairs). Group 4 has three ID pairs; the pair with the most SIFT inliers is shown.
-- Second search = the frozen EXP-016 detector over all cross-ID Figshare pairs: 15 ID pairs pass, all already among the 26 audit pairs; it is not independent (its thresholds were repaired with a ground truth that used the audit labels).
-- Effect: 191 test slices are leaky; classification changes ≤ 0.005; Dice rises by about 0.01 without them (EXP-022 C2).
-- Li & Oluwadare screened for near-identical images (hash, thumbnail NCC/pHash, full-resolution NCC/SSIM); they did not review same-person pairs by eye. Their letter-suffix groups (18 groups, 42 IDs) are hypothetical; the dataset author advised treating the 233 IDs as individuals.
-
-### Slide 5: Why we built it this way
+### Slide 4: Why we built it this way
 **Speaker:** Mudar · **Time:** 1:11
 
 **Script (speaker notes):**
@@ -124,7 +103,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - Row 2: router 0.935 [0.912, 0.953] vs average 0.949 [0.926, 0.966]; difference +0.013 [+0.005, +0.022] (EXP-014). Router details: backup B1.
 - Row 3: always answer = average policy accuracy 0.958 on all slices → 4.2 wrong per 100 (EXP-014 line 92). Refer = per-class rule (M1), α 0.10: 8.8 % referred, 97.6 % correct when answering → 2.2 wrong per 100 (EXP-020). The standard rule (M0, α 0.10, EXP-020) refers 10.1 %, is 98.4 % correct when answering, 1.4 wrong per 100; per-class was chosen because it narrows the meningioma coverage gap (0.78 → 0.87).
 
-### Slide 6: Results next to published work
+### Slide 5: Results next to published work
 **Speaker:** Mudar · **Time:** 1:05
 
 **Script (speaker notes):**
@@ -143,7 +122,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - Sources: Cheng 2015 best 91.28 % (literature-matrix row 1, 22); Deepak & Ameer 2019 mean accuracy 98 %, patient 5-fold (row 2); Avazov 2024 Dice 0.93 ± 0.005, patient 80/20 (row 3); Li & Oluwadare 2026 Table 1 patient-disjoint BA 0.9246–0.9456 (row 32; their setup: 10 epochs, no validation-based selection, 224 px). Ours: 0.949 [0.926, 0.966], accuracy 0.958 (EXP-014); Dice 0.795 [0.773, 0.816] on slices without fold leakage, 0.786 on all slices (EXP-022).
 - If asked why Deepak is higher: different features and classifier (GoogLeNet features + SVM), accuracy not balanced accuracy; we did not reproduce it. If asked about Dice: Avazov is one split, ours a 5-fold mean; glioma is our hard class (0.69 vs 0.89 for meningioma, EXP-002).
 
-### Slide 7: What simple checks miss: mirrored copies
+### Slide 6: What simple checks miss: mirrored copies
 **Speaker:** İbrahim · **Time:** 1:05
 
 **Script (speaker notes):**
@@ -163,7 +142,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - 84 % = 4,337 of 5,154 (1,682 direct + 2,296 mirrored + 359 hidden); the mirrored copies alone trace to 229 of Figshare's 233 patients, so "at least 229" (backup B9).
 - Novelty: do NOT say we are the only ones who measured the effect of these copies on scores (a public GitHub audit, SamiiN13/brain-tumor-seg-cls-audit, named by Kareem, also exists). Prior work: Asare 2026 (arXiv, flip-blind hash, first to report BDNeuro duplication); Uddin & Ferdouse 2026 (peer-reviewed, flip-aware, 79.0 % of Figshare in BDNeuro); Shahriar et al. 2026 (submitted).
 
-### Slide 8: Engineering
+### Slide 7: Engineering
 **Speaker:** İbrahim · **Time:** 0:54
 
 **Script (speaker notes):**
@@ -176,10 +155,10 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- → hand over to Mudar (slides 9–10).
+- → hand over to Mudar (slides 8–9).
 - Diagram: simplified native version of images/fig_components.png (backup B7); "copy detector" = src/mediscan/dedup. 14 ADRs = files ADR-0001…ADR-0014 in project-log/decisions/. Plans committed before the runs: EXP-012.md:3, EXP-018.md:3, EXP-022.md:3 (also EXP-023, EXP-024). Diagonal flip: EXP-001.
 
-### Slide 9: Referral: 89 / 9 / 2
+### Slide 8: Referral: 89 / 9 / 2
 **Speaker:** Mudar · **Time:** 1:11
 
 **Script (speaker notes):**
@@ -199,7 +178,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - At α 0.05 instead: 5.5 % referred, 3.5 % wrong (backup B11). Why α 0.10 when ADR-0013 recommended α 0.05: a design choice made after EXP-020 to minimise wrong answers (say so if asked).
 - The waffle counts slices, not patients or whole scans.
 
-### Slide 10: Live demo
+### Slide 9: Live demo
 **Speaker:** Mudar (drives the demo; İbrahim operates the laptop) · **Time:** 4:00
 
 **Script (speaker notes):**
@@ -220,10 +199,10 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- → after the demo, hand over to İbrahim (slides 15–17).
+- → after the demo, hand over to İbrahim (slides 14–16).
 - If the app fails: do not debug on stage. Go to the next four (hidden) slides with the recorded screenshots, or open presentation/media/backup_sequence/ full screen. If the demo runs long, cut beat 4 to 30 s.
 
-### Slide 15: Three contributions
+### Slide 14: Three contributions
 **Speaker:** İbrahim · **Time:** 1:05
 
 **Script (speaker notes):**
@@ -241,7 +220,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - Do not claim to be the only ones who measured the effect of the BDNeuro copies on scores. Prior work: Asare 2026 (arXiv preprint); Uddin & Ferdouse 2026 (J Imaging Inform Med, flip-aware); Shahriar et al. 2026 (manuscript submitted to J Neurosci Methods).
 - 0.733 → 0.949: fair semester-1 baseline (EXP-003) → delivered system (EXP-014). 0.519 → 0.795: Dice on slices without fold leakage (EXP-022). 96 % = detector recall 0.961 on edited copies, after the one planned repair (EXP-016). The duplicate-ID finding is not listed as a contribution while its review is pending.
 
-### Slide 16: Limits and closing line
+### Slide 15: Limits and closing line
 **Speaker:** İbrahim · **Time:** 1:06
 
 **Script (speaker notes):**
@@ -256,7 +235,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - 0.721 = delivered system (average), 0.756 = crop model, fold means on the 374 BDNeuro images that are not copies of Figshare (EXP-022 C1). 0.949 − 0.721 ≈ 23 points. Referral off-distribution: coverage 0.535 on the 374 (per-class rule, EXP-020); 0.265 in its worst synthetic damage condition. The 374 are "not copies of Figshare", never "truly new" (338 copy other Kaggle sets; 5 fully new). The paper is a plan.
 
-### Slide 17: Thank you
+### Slide 16: Thank you
 **Speaker:** İbrahim · **Time:** 0:05
 
 **Script (speaker notes):**
@@ -270,7 +249,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 ## Hidden demo backups
 
-### Slide 11: Demo backup 1/4
+### Slide 10: Demo backup 1/4
 **Speaker:** Mudar · **Time:** as needed
 
 **Script (speaker notes):**
@@ -283,7 +262,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Beat 2 (pituitary, fair test, confident and correct, Dice 0.90) is in presentation/media/backup_sequence/05_beat2_pituitary_confident_fair_test.png.
 
-### Slide 12: Demo backup 2/4
+### Slide 11: Demo backup 2/4
 **Speaker:** Mudar · **Time:** as needed
 
 **Script (speaker notes):**
@@ -292,7 +271,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 > Meningioma, confident 98 %, but the training-data check says: Seen in training, not a fair test (Figshare slice 60, matched by whole-image correlation 1.000). A confident answer on a training image proves nothing.
 
-### Slide 13: Demo backup 3/4
+### Slide 12: Demo backup 3/4
 **Speaker:** Mudar · **Time:** as needed
 
 **Script (speaker notes):**
@@ -301,7 +280,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 > Point at "Refer to a radiologist" first, before the big word "Glioma". Best guess glioma 59 %, expert says meningioma. Plausible types: none, so: Refer to a radiologist. Held-out slice 8, a fair test. Across all test slices: 8.8 % referred, 2.2 % wrong.
 
-### Slide 14: Demo backup 4/4
+### Slide 13: Demo backup 4/4
 **Speaker:** Mudar · **Time:** as needed
 
 **Script (speaker notes):**
@@ -313,7 +292,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 ## Backup slides
 
-### Slide 19: B1 Router details
+### Slide 18: B1 Router details
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:40
 
 **Script (speaker notes):**
@@ -324,7 +303,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - EXP-014: full 0.928 [0.903, 0.949], crop32 0.941 [0.916, 0.961], router 0.935 [0.912, 0.953], average 0.949 [0.926, 0.966]; average − router +0.013 [+0.005, +0.022]; worst case average − router −0.0125 [−0.030, +0.004]. Routing's advantage is interpretability and cost (one classifier per slice), not accuracy.
 
-### Slide 20: B2 MedSAM second opinion
+### Slide 19: B2 MedSAM second opinion
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:25
 
 **Script (speaker notes):**
@@ -335,7 +314,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Dice 0.593 [0.566, 0.620] vs 0.785 [0.764, 0.805] on all test slices (EXP-011); the main talk's 0.795 is on the slices without fold leakage (EXP-022). AUROC for Dice < 0.7: sam:disagree 0.717 vs ens:disagree 0.899 (EXP-011, EXP-005).
 
-### Slide 21: B3 PMC-OA search
+### Slide 20: B3 PMC-OA search
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:30
 
 **Script (speaker notes):**
@@ -346,7 +325,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Lower bound: stage 2 misses about 286 copies [131, 613], mostly tumour-free. Run time: about 3.2 h GPU search plus about 1 h CPU checking. Only 1 of 44 captions names a dataset. Single rater, intra-rater κ 0.959 (EXP-017).
 
-### Slide 22: B4 Statistics
+### Slide 21: B4 Statistics
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:40
 
 **Script (speaker notes):**
@@ -357,7 +336,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Dice all slices → without leaky slices: 0.786 → 0.795 (EXP-022). The ID groups are from one rater; the two-rater review (EXP-023) did not confirm them.
 
-### Slide 23: B5 Image damage
+### Slide 22: B5 Image damage
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:35
 
 **Script (speaker notes):**
@@ -368,7 +347,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Average − crop, worst case: +0.060 [+0.043, +0.098]; average − full: +0.013 [−0.020, +0.052], not significant; the router has the best worst case, 0.607 (EXP-014). Worst conditions: crop noise s3, full gamma s3 (EXP-008). Referral: the per-class (M1) rule's overall coverage in its worst condition is 0.265, and the worst class there 0.004 (EXP-020).
 
-### Slide 24: B6 Copy detector validation
+### Slide 23: B6 Copy detector validation
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:45
 
 **Script (speaker notes):**
@@ -379,7 +358,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - 8.9 % = 49/552; 43 of the 49 were real matches (CHANGELOG 2026-12-06); 359 of 733 "clean" BDNeuro images were copies (EXP-016). "0 of 552" is the detector's false-match result after repair; it is NOT evidence for the duplicate-ID finding. Non-flip pHash + NCC (as in Asare 2026) = 0.598; plain pHash 0.614 (EXP-016).
 
-### Slide 25: B7 Engineering details
+### Slide 24: B7 Engineering details
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:40
 
 **Script (speaker notes):**
@@ -390,7 +369,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - 6.1 h / 4.1 h GPU training (thesis ch6); ≈ 150 ms / ≈ 240 ms on the GPU (thesis-plan); live demo on CPU 1.3–2.1 s per analysis including rendering (demo-script.md §3).
 
-### Slide 26: B8 MedSAM exposure
+### Slide 25: B8 MedSAM exposure
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:40
 
 **Script (speaker notes):**
@@ -401,7 +380,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Image-exposure effect (difference-in-differences, Dice): +0.001 [−0.039, +0.041] (EXP-018).
 
-### Slide 27: B9 Where the 84 % comes from
+### Slide 26: B9 Where the 84 % comes from
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:40
 
 **Script (speaker notes):**
@@ -412,18 +391,18 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Wording: the 374 are "not copies of Figshare" (338 copy other Kaggle sets; 5 fully new), never "truly new".
 
-### Slide 28: B10 Context ring
+### Slide 27: B10 Context ring
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:30
 
 **Script (speaker notes):**
 
-> With the expert's outline, the tumour cut out alone gives 0.870. Keeping the tumour's box gives 0.881, adding 8 pixels of surrounding tissue 0.928, 16 pixels 0.939 and 32 pixels 0.954. The full image alone is 0.928. With our own predicted outlines, as on slide 5, the box gives 0.875 and 32 pixels 0.941.
+> With the expert's outline, the tumour cut out alone gives 0.870. Keeping the tumour's box gives 0.881, adding 8 pixels of surrounding tissue 0.928, 16 pixels 0.939 and 32 pixels 0.954. The full image alone is 0.928. With our own predicted outlines, as on slide 4, the box gives 0.875 and 32 pixels 0.941.
 
 **Notes for Q&A / facts:**
 
 - Predicted-mask series (EXP-003): masked ROI 0.849, crop 0 0.875, 8 px 0.913, 16 px 0.927, 32 px 0.941.
 
-### Slide 29: B11 Alpha trade-off
+### Slide 28: B11 Alpha trade-off
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:35
 
 **Script (speaker notes):**
@@ -434,7 +413,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 - Be honest if asked: ADR-0013 recommended α 0.05; α 0.10 was a design choice made after EXP-020 (session 2026-12-11), not pre-registered. Referral 8.8 % [6.8, 11.3] vs 5.5 % [3.8, 7.4] (EXP-020). Standard rule (M0) at α 0.10, same file: 10.1 % referred, 98.4 % correct when answering, 1.4 wrong per 100.
 
-### Slide 30: B12 Image vs patient split details
+### Slide 29: B12 Image vs patient split details
 **Speaker:** İbrahim (suggested) · **Time:** ≈ 0:30
 
 **Script (speaker notes):**
@@ -444,3 +423,23 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 **Notes for Q&A / facts:**
 
 - ECE after temperature scaling: patient 0.016; image 0.008 / 0.007 / 0.004. Accuracy: patient 0.938; image 0.984 / 0.979 / 0.980. Per-seed CIs: s1 +0.053 [0.035, 0.073], s2 +0.047 [0.032, 0.065], s3 +0.049 [0.032, 0.070] (EXP-024).
+
+### Slide 30: B13 Suspected same-person IDs (PROVISIONAL)
+**Speaker:** İbrahim (suggested) · **Time:** 1:07
+
+**Script (speaker notes):**
+
+> But a patient split is only as good as the patient IDs. When we validated our copy detector, its first test failed: 49 of its matches counted as errors. When we checked them, 43 were real copies that the ground truth had missed. So we corrected the ground truth and compared every patient ID with every other ID.
+
+> These pairs have different patient IDs but appear to be the same person: the same anatomy and the same tumour. Two of them even have unrelated ID numbers. One of us first found 7 such groups; the weakest one is left out here. A second search with our copy detector found no new pairs.
+
+> The two of us then reviewed all pairs separately, without IDs or scores and with control pairs mixed in. We did not agree well enough to call it confirmed, so we report it as a suspicion, not a fact. And even if they are all the same person, it does not flatter our results: removing those slices changes the final classification score by at most half a point, and segmentation actually gets better without them.
+
+**Notes for Q&A / facts:**
+
+- PROVISIONAL: the EXP-023 two-rater review did not confirm it (κ 0.19 on all items, 0.05 on candidates; İbrahim called 4 of 12 known different-patient pairs "same"). Say "suspected", "appear to be the same person". Recompute with the 14 both-said-same groups: balanced accuracy changes ≤ 0.003; Dice rises 0.786 → 0.804 without those slices (mostly harder glioma slices). Do not say "duplicates" or "the same patient" as a fact; say "appear to be the same person".
+- True order of events (EXP-023 wording rules): the first detector validation failed (49/552 hard-negative matches, EXP-016); those 49 were reviewed and 43 were real copies the ground truth had missed (hidden Figshare copies in the "clean" BDNeuro set and shared MR… IDs; CHANGELOG 2026-12-06), NOT 43 same-person pairs; then the ground truth was corrected and all IDs were compared (audit G2: 26 ID pairs reviewed by one rater → 9 pairs, 7 groups, EXP-016/EXP-022). Do NOT use "0 of 552" as evidence for this finding.
+- Left out: the weak pair MR040240B | MR040240D (16 SIFT inliers, NCC 0.86, 2 passing slice pairs). Group 4 has three ID pairs; the pair with the most SIFT inliers is shown.
+- Second search = the frozen EXP-016 detector over all cross-ID Figshare pairs: 15 ID pairs pass, all already among the 26 audit pairs; it is not independent (its thresholds were repaired with a ground truth that used the audit labels).
+- Effect: 191 test slices are leaky; classification changes ≤ 0.005; Dice rises by about 0.01 without them (EXP-022 C2).
+- Li & Oluwadare screened for near-identical images (hash, thumbnail NCC/pHash, full-resolution NCC/SSIM); they did not review same-person pairs by eye. Their letter-suffix groups (18 groups, 42 IDs) are hypothetical; the dataset author advised treating the 233 IDs as individuals.

@@ -4,7 +4,7 @@ Checked 2026-12-22 against the logs. Every number on a slide (S) or in the speak
 
 Status: **OK** = matches the source. **DERIVED** = computed from logged values (the formula is given). **CHANGED** = differs from the wording in the brief, with the reason. **UNVERIFIED** = no log entry; named in the brief only.
 
-> Blinding: slide 4 shows the EXP-016 G2 ID pairs. Do not share this file with Mudar or İbrahim before their EXP-023 labels are committed.
+> Slide 4 (suspected same-person IDs) moved to backup B13 (slide 30) on 2026-12-23. The two-rater review did not confirm it.
 
 ## Slide 1: Hook (İbrahim)
 | Number | Where | Status | Source |
@@ -32,7 +32,7 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | "slightly above that range" | S, N | OK (EXP-024:84 now says "slightly above"; an earlier version said "upper end"): +0.050 > +0.046 | EXP-024:66, :84; LM:58 |
 | Uddin & Ferdouse 2026: 97.10 % vs 91.82 % | N (Q&A) | OK | LM:57 |
 
-## Slide 4: IDs that appear to be the same person (İbrahim, PROVISIONAL)
+## Slide 30: IDs that appear to be the same person (İbrahim, PROVISIONAL)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | 49 matches in the first validation (49/552 = 8.9 %) | N | OK | EXP-016:153 |
@@ -45,7 +45,7 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | Folds in the figure labels | S | OK | figure_pairs.csv (fold_a, fold_b) |
 | Figure | S | New file `presentation/figures/fig_duplicate_ids_v2.png` from `figure_pairs.csv` (non-weak pairs; for group 4 the pair with most inliers, E/G 59). Made by `scripts/make_presentation_figures_v2.py`. Original PNG untouched. | |
 
-## Slide 5: Why we built it this way (Mudar)
+## Slide 4: Why we built it this way (Mudar)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | Tight box 0.875 (crop 0 px, **predicted** masks) | S, N | OK | EXP-003:40 |
@@ -58,7 +58,7 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | Standard rule (M0, α 0.10): 10.1 % referred, 98.4 % correct when answering, 1.4 wrong per 100 | N (Q&A), B11 | OK / DERIVED: (1 − 0.1005) × (1 − 0.9840) = 1.44 % | EXP-020:69; results.json `main|average|a0.1|M0|*` |
 | Cheng 2015: 83.54 % → 88.19 % | N (Q&A) | OK | LM:27 |
 
-## Slide 6: Results next to published work (Mudar)
+## Slide 5: Results next to published work (Mudar)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | Cheng et al. 2015: patient-wise 5-fold, accuracy 91.3 % | S, N | OK (91.28 %) | LM:22, :27 |
@@ -70,7 +70,7 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | Glioma 0.69 vs meningioma 0.89 Dice | N (Q&A) | OK | v1 deck slide 5 notes; EXP-002 |
 | "Not a ranking"; no "best published result" | S, N | wording rule | brief |
 
-## Slide 7: What simple checks miss (İbrahim)
+## Slide 6: What simple checks miss (İbrahim)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | Hash check, no flips: 0 of 2,296 mirrored copies [Wilson 0.0, 0.2 %] | S, N | OK | EXP-015:46 |
@@ -85,13 +85,13 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | Prior work: Asare 2026 (flip-blind hash), Uddin & Ferdouse 2026 (flip-aware, 79.0 %), Farhan et al. 2026 (submitted) | S (credit), N | OK | LM:38, :56, :57 |
 | GitHub audit SamiiN13/brain-tumor-seg-cls-audit | N only | **UNVERIFIED**: named in the brief; not in any project log and not opened | brief |
 
-## Slide 8: Engineering (İbrahim; reused from v1 slide 7)
+## Slide 7: Engineering (İbrahim; reused from v1 slide 6)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | 150 tests; 71 % of 2,475 statements | S, N | OK | thesis-plan.md:197, :199; fact-check.md (v1) |
 | 40 scripts; 14 ADRs; plans committed before runs | S, N | OK | v1 fact-check rows for slide 7; `project-log/decisions/`; EXP-012/018/022 line 3 |
 
-## Slide 9: Referral (Mudar)
+## Slide 8: Referral (Mudar)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | 8.8 % referred [6.8, 11.3] → "9" | S, N | OK | EXP-020:70; results.json `M1|referral` 0.0881 [0.0684, 0.1131] |
@@ -102,20 +102,20 @@ Status: **OK** = matches the source. **DERIVED** = computed from logged values (
 | α 0.05: 5.5 % referred, 3.5 % wrong | N, B11 | OK | CHANGELOG.md:77; fig_referral README row |
 | Title says "slices", not "scans" | S | **CHANGED**: the brief said "out of 100 scans"; every number is per 2D slice | EXP-020 |
 
-## Slide 10: Live demo (Mudar) and hidden slides 11–14
+## Slide 9: Live demo (Mudar) and hidden slides 10–13
 Unchanged from v1 (slides 11–15 of `Mediscan_AI_final.pptx`); numbers checked in `presentation/fact-check.md` (98 %, 59 %, 0.90, 0.76, 0.795, 8.8 %, 2.2 %, slice 60 correlation 1.000).
 
-## Slide 15: Contributions (İbrahim)
+## Slide 14: Contributions (İbrahim)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | 0.733 → 0.949 | S, N | OK | EXP-003:34; EXP-014:40 |
 | 0.519 → 0.795 | S, N | OK | EXP-022:56–57 |
-| 84 % copies; ≥ 229 of 233 patients | S, N | OK | as slide 7 |
+| 84 % copies; ≥ 229 of 233 patients | S, N | OK | as slide 6 |
 | 96 % of edited copies found (recall 0.961) | S | OK | EXP-016 (repaired detector); v1 fact-check |
-| 9 referred / 2 wrong per 100 | S, N | as slide 9 | |
+| 9 referred / 2 wrong per 100 | S, N | as slide 8 | |
 | Credit line no longer says that measuring the score inflation is ours | S | **CHANGED** from v1 (wording rule: not the only ones) | brief |
 
-## Slide 16: Limits + closing line (İbrahim)
+## Slide 15: Limits + closing line (İbrahim)
 | Number | Where | Status | Source |
 |---|---|---|---|
 | Outside images: 0.721 full system, 0.756 crop model (374 BDNeuro images not copies of Figshare) | S, N | OK | EXP-022:37 |

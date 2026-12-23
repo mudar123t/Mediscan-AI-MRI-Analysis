@@ -1,4 +1,4 @@
-# Live demo script (slide 10 of deck v2, 4:00, Speaker B = Mudar)
+# Live demo script (slide 9 of deck v2, 4:00, Speaker B = Mudar)
 
 Revision 2 (2026-12-17): wording synced with deck revision 2 (fact-check.md fixes: "expert" outline, leak-free slices, no "our own data" / "truly new", 96 % on self-edited copies). Slide numbers follow the revised deck (engineering slide added as slide 7, so the demo is slide 11).
 
@@ -53,10 +53,10 @@ Spare tabs if time remains or a juror asks: "How it decided" (hard case: crop cl
 ### Key sentence per beat (link to the slides)
 | Beat | Key sentence | Slide it echoes | Source of the number |
 |---|---|---|---|
-| 1 Fair-test check | "Before trusting any score, it checks whether it has seen the image, even flipped." | Slide 7 (84 % copies) and slide 15 (copy detector, recall 96 %) | 84 %: EXP-009, EXP-012, EXP-016, EXP-022 (deck and `storyboard.md` slide 8); 96 %: EXP-016 (deck slide 9) and the app's About tab |
-| 2 Confident correct | "A patient the models never saw: fair test, confident and correct." | Slide 3 (patient-wise split) and slide 5 (0.949) | 0.90 Dice on this slice [V]; 0.949 [0.926, 0.966]: EXP-014 (About tab; deck slide 6) |
-| 3 Referral | "Instead of a wrong answer, it says: refer to a radiologist." | Slide 9 (referred 8.8 %, wrong 2.2 %) | EXP-020 `results.json` (deck slide 9), `presentation-bank.md` line 48, About tab |
-| 4 Expert comparison | "Blue is ours, yellow the expert's; it assumes a tumour is present." | Slide 6 (Dice 0.795) and slide 16 (limits) | 0.76 on this slice [V]; 0.795: EXP-022 `results_c2.json` (About tab; deck slide 5) |
+| 1 Fair-test check | "Before trusting any score, it checks whether it has seen the image, even flipped." | Slide 6 (84 % copies) and slide 14 (copy detector, recall 96 %) | 84 %: EXP-009, EXP-012, EXP-016, EXP-022 (deck and `storyboard.md` slide 7); 96 %: EXP-016 (deck slide 8) and the app's About tab |
+| 2 Confident correct | "A patient the models never saw: fair test, confident and correct." | Slide 3 (patient-wise split) and slide 4 (0.949) | 0.90 Dice on this slice [V]; 0.949 [0.926, 0.966]: EXP-014 (About tab; deck slide 5) |
+| 3 Referral | "Instead of a wrong answer, it says: refer to a radiologist." | Slide 8 (referred 8.8 %, wrong 2.2 %) | EXP-020 `results.json` (deck slide 8), `presentation-bank.md` line 48, About tab |
+| 4 Expert comparison | "Blue is ours, yellow the expert's; it assumes a tumour is present." | Slide 5 (Dice 0.795) and slide 15 (limits) | 0.76 on this slice [V]; 0.795: EXP-022 `results_c2.json` (About tab; deck slide 4) |
 
 Do **not** say the 98 % / 100 % confidences prove accuracy: beat 1 is the point that a confident answer on a training image proves nothing.
 
@@ -99,7 +99,7 @@ All on-screen results (classes, percentages, Dice, slice/patient IDs, referral) 
 - `demo_backup_slideshow.gif` — frames 01–08 as an auto-playing slideshow (3–8 s per frame, 45 s loop). This is a screenshot slideshow, not a screen recording: no recording tool (ffmpeg, OBS) was available; record a real one with Win + Alt + R (Xbox Game Bar) during the rehearsal if wanted.
 - `dark/` and `light/` — the full capture sets in both themes (full-page PNGs at 1600 px width, plus card and image close-ups).
 - `training_slice_row60_mirrored.png` — the file used in beat 1.
-- These images are also hidden backup slides 11–14 of the deck, right after the LIVE DEMO slide (slide 10).
+- These images are also hidden backup slides 10–13 of the deck, right after the LIVE DEMO slide (slide 9).
 
 ---
 
