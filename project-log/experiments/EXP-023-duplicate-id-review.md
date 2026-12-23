@@ -179,3 +179,18 @@ File: [results_partB.json](EXP-023-duplicate-id-review/results_partB.json). Clus
   - Only slice pairs ≥ 3 positions apart are shown (checked: 0 violations).
   - **Deviation:** the first build allowed the same pair twice in reverse order, a give-away. It was rebuilt before anyone was sent the kit.
 - The page, `outputs/exp023/review/review.html`, is unchanged apart from the items. The old 49-item images were deleted and replaced.
+
+## Amendment 2: rater-quality rule and exposure (2026-12-23, written before the labels were matched to the key)
+**Labels received** 2026-12-23 from both raters: `exp023_labels_Mudar.csv`, `exp023_labels_Ibrahim.csv` (61 items each).
+
+**Exposure record.**
+- There is no "Kareem" in the project: the person working with the assistant (called "Kareem" in earlier logs) is Mudar.
+- Mudar did the single-rater EXP-016 G2 review, and the assistant's chat replies of 2026-12-22 listed the suspected ID pairs. Mudar was therefore **not blind** to which pairs were suspected. Items had no IDs, so Mudar could only recognise them from the images.
+- İbrahim: no known exposure to the figure, the key or the group list (not verified).
+
+**Rater-quality rule (fixed now; the assistant had seen the raw label columns but not their match to the key).**
+- A rater "passes" a control type with ≥ 10 of 12 correct (≥ 0.83).
+- If both raters pass both control types: report confirmed groups as "confirmed by two raters".
+- If a rater fails the known-different controls (labels > 2 of 12 different-patient pairs "same"), their "same" labels are not specific enough. Confirmed groups are still computed by the both-say-same rule, but the finding is reported as **provisional, not confirmed**, and the deck keeps its PROVISIONAL label.
+- If a rater fails only the known-same controls, they are conservative; the both-say-same rule is unaffected and confirmed groups stand, with the note.
+- No third rater is added before the defence.
