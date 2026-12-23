@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-23 (late) - deck v2 aligned with thesis v1.1
+- `Mediscan_AI_v2.pptx` rebuilt, validated, all 30 slides rendered and viewed. Fixed: slide 16 and B4 said the ID review was pending; notes called it blind; "Farhan et al." -> "Shahriar et al.". Demo script slide numbers updated to deck v2.
+- Open: slide 4 in the talk or in backup (Mudar decides); slide 1 says 2026 while the thesis says January 2027.
+
 ## 2026-12-23 (evening) - thesis v1.1: 126 -> 79 pages, fact-checked
 - Local only (docs/ is not in git): `docs/thesis/Mediscan_AI_Thesis_DRAFT.docx` + `.pdf`; backups v0.8 (126 p), v1.0 (79 p, before the fact check), v1.1 (current) in `docs/thesis/versions/`.
 - Results chapter: question -> answer with number -> table next to it; internal method codes replaced by names; experiment IDs only in Appendix A. Li & Oluwadare comparison: 2.6.1 + Table 2.3. Lists of tables/figures generated; CV page left out.

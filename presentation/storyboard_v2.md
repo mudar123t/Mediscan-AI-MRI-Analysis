@@ -2,7 +2,7 @@
 
 **Version 2, 2026-12-22.** Deck: `presentation/build/Mediscan_AI_v2.pptx`, built by `presentation/build/build_deck_v2.js`. Version 1 (`Mediscan_AI_final.pptx`, `build_deck.js`, `storyboard.md`) is unchanged.
 
-> **Blinding warning (EXP-023).** Slide 4 and this file show the patient-ID pairs from `fig_duplicate_ids.png` / `figure_pairs.csv` (one rater's labels). Mudar and İbrahim are the two EXP-023 raters. **Do not send this deck, this file or `fact-check_v2.md` to them until both label files are committed.** If either has already seen them, record it in EXP-023 before the labels are joined.
+> **EXP-023 status.** Both label files are committed (2026-12-23), so this file can be shared. The review was not fully blind: Mudar had done the earlier audit. The finding is not confirmed.
 
 This file is generated from `presentation/build/notes_v2.json`, which the build script writes from the same strings it puts into the speaker notes, so every spoken script below is in the deck notes word for word. Times are spoken words / 130 per minute; the demo is fixed at 4:00. Numbers and sources: `presentation/fact-check_v2.md`.
 
@@ -94,7 +94,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 > These pairs have different patient IDs but appear to be the same person: the same anatomy and the same tumour. Two of them even have unrelated ID numbers. One of us first found 7 such groups; the weakest one is left out here. A second search with our copy detector found no new pairs.
 
-> We then reviewed all pairs blind, two of us separately, with control pairs mixed in. We did not agree well enough to call it confirmed, so we report it as a suspicion, not a fact. And even if they are all the same person, it does not flatter our results: removing those slices changes classification by less than half a point, and segmentation actually gets better without them.
+> The two of us then reviewed all pairs separately, without IDs or scores and with control pairs mixed in. We did not agree well enough to call it confirmed, so we report it as a suspicion, not a fact. And even if they are all the same person, it does not flatter our results: removing those slices changes the final classification score by at most half a point, and segmentation actually gets better without them.
 
 **Notes for Q&A / facts:**
 
@@ -120,7 +120,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- Row 1: ResNet-18 crop 0 px, predicted masks 0.875 [0.848, 0.900] vs crop 32 px, predicted masks 0.941 [0.916, 0.961] (EXP-003 lines 40, 46; same mask source). With expert masks: 0.881 vs 0.954 (backup B10). The dataset's authors saw the same context effect (Cheng 2015: tight ROI 83.54 % → dilated 88.19 %); Farhan et al. 2026 (submitted) also use a context margin.
+- Row 1: ResNet-18 crop 0 px, predicted masks 0.875 [0.848, 0.900] vs crop 32 px, predicted masks 0.941 [0.916, 0.961] (EXP-003 lines 40, 46; same mask source). With expert masks: 0.881 vs 0.954 (backup B10). The dataset's authors saw the same context effect (Cheng 2015: tight ROI 83.54 % → dilated 88.19 %); Shahriar et al. 2026 (submitted) also use a context margin.
 - Row 2: router 0.935 [0.912, 0.953] vs average 0.949 [0.926, 0.966]; difference +0.013 [+0.005, +0.022] (EXP-014). Router details: backup B1.
 - Row 3: always answer = average policy accuracy 0.958 on all slices → 4.2 wrong per 100 (EXP-014 line 92). Refer = per-class rule (M1), α 0.10: 8.8 % referred, 97.6 % correct when answering → 2.2 wrong per 100 (EXP-020). The standard rule (M0, α 0.10, EXP-020) refers 10.1 %, is 98.4 % correct when answering, 1.4 wrong per 100; per-class was chosen because it narrows the meningioma coverage gap (0.78 → 0.87).
 
@@ -161,7 +161,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 - EXP-015: two-stage flip-blind screen (pHash ≤ 6, then NCC ≥ 0.95, Asare-style) finds 0 of 2,296 mirrored copies [Wilson 0.0, 0.2 %]; flip-aware 2,296 (100 %); 0 false alarms on the 733 clean images. The pictured pair: pHash distance 12 (screen threshold ≤ 6), correlation 0.99994 after a left-right flip (EXP-012 mirrored_flags.csv; bdneuro_256 metadata).
 - 0.931 = crop model, fold mean, on the 3,030 images left after exact copies were removed (mirrored and hidden copies still in); 0.845 on 733 after mirrored copies; 0.756 on 374 after hidden copies (EXP-012, EXP-022 C1). Delivered system on the 374: 0.721.
 - 84 % = 4,337 of 5,154 (1,682 direct + 2,296 mirrored + 359 hidden); the mirrored copies alone trace to 229 of Figshare's 233 patients, so "at least 229" (backup B9).
-- Novelty: do NOT say we are the only ones who measured the effect of these copies on scores (a public GitHub audit, SamiiN13/brain-tumor-seg-cls-audit, named by Kareem, also exists). Prior work: Asare 2026 (arXiv, flip-blind hash, first to report BDNeuro duplication); Uddin & Ferdouse 2026 (peer-reviewed, flip-aware, 79.0 % of Figshare in BDNeuro); Farhan et al. 2026 (submitted).
+- Novelty: do NOT say we are the only ones who measured the effect of these copies on scores (a public GitHub audit, SamiiN13/brain-tumor-seg-cls-audit, named by Kareem, also exists). Prior work: Asare 2026 (arXiv, flip-blind hash, first to report BDNeuro duplication); Uddin & Ferdouse 2026 (peer-reviewed, flip-aware, 79.0 % of Figshare in BDNeuro); Shahriar et al. 2026 (submitted).
 
 ### Slide 8: Engineering
 **Speaker:** İbrahim · **Time:** 0:54
@@ -238,7 +238,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- Do not claim to be the only ones who measured the effect of the BDNeuro copies on scores. Prior work: Asare 2026 (arXiv preprint); Uddin & Ferdouse 2026 (J Imaging Inform Med, flip-aware); Farhan et al. 2026 (manuscript submitted to J Neurosci Methods).
+- Do not claim to be the only ones who measured the effect of the BDNeuro copies on scores. Prior work: Asare 2026 (arXiv preprint); Uddin & Ferdouse 2026 (J Imaging Inform Med, flip-aware); Shahriar et al. 2026 (manuscript submitted to J Neurosci Methods).
 - 0.733 → 0.949: fair semester-1 baseline (EXP-003) → delivered system (EXP-014). 0.519 → 0.795: Dice on slices without fold leakage (EXP-022). 96 % = detector recall 0.961 on edited copies, after the one planned repair (EXP-016). The duplicate-ID finding is not listed as a contribution while its review is pending.
 
 ### Slide 16: Limits and closing line
@@ -355,7 +355,7 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Notes for Q&A / facts:**
 
-- Dice all slices → without leaky slices: 0.786 → 0.795 (EXP-022). The ID groups are from one rater; the two-rater review (EXP-023) is pending.
+- Dice all slices → without leaky slices: 0.786 → 0.795 (EXP-022). The ID groups are from one rater; the two-rater review (EXP-023) did not confirm them.
 
 ### Slide 23: B5 Image damage
 **Speaker:** Mudar (suggested) · **Time:** ≈ 0:35
