@@ -4,6 +4,7 @@ Newest first. Each entry: date, what changed, why, commits.
 
 ## 2026-12-23 (night) - slide 4 to backup; Mudar's edit of the report
 - Deck v2: suspected same-person IDs moved from slide 4 to backup B13 (slide 30), approved by Mudar. The talk is now slides 1-9 and 14-16 (demo backups 10-13), 14:35 spoken. Storyboard, demo script and fact check renumbered; date December 2026.
+- Storyboard structure line: backup divider is slide 17, B1-B13 are slides 18-30.
 - Report: Mudar edited the covers, removed the separate approval page and set December 2026 (78 pages). **`docs/thesis/Mediscan_AI_Thesis_DRAFT.docx` is now the master and is edited by hand.** Backup: `versions/Mediscan_AI_Thesis_v1.2_Mudar_edit.docx`. The build scripts now write `Mediscan_AI_Thesis_BUILD.docx`, so they cannot overwrite it.
 
 ## 2026-12-23 (late) - deck v2 aligned with thesis v1.1
