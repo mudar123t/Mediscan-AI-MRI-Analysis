@@ -10,7 +10,7 @@ Structure: one idea per slide. 1 Hook · 2 Task · 3 Image vs patient split · 4
 
 Speakers: **İbrahim** = 1–4, 7–8, 15–17 (data, audit, copies, engineering, close). **Mudar** = 5–6, 9–10 (models, choices, referral, demo). Hand-offs: end of 4 → Mudar; end of 6 → İbrahim; end of 8 → Mudar; after the demo → İbrahim. (Change from v1: İbrahim now presents the engineering slide and the close, to balance time.)
 
-Wording rules applied: "appear to be the same person"; true order of the ID finding (first validation failed → 49 reviewed → 43 looked like the same subject → ground truth corrected); "0 of 552" not used as evidence for it; Li & Oluwadare screened for near-identical images only; their masking result not used to support our crop; we confirm earlier audits; no "only ones who measured the effect of the copies on scores"; lower ECE = "looks better calibrated"; +0.050 is "slightly above" Li & Oluwadare's range; no "best published result".
+Wording rules applied: "appear to be the same person"; true order of the ID finding (first validation failed → 49 reviewed, 43 were real copies the ground truth missed → ground truth corrected → all IDs compared → suspected same-person groups); "0 of 552" not used as evidence for it; Li & Oluwadare screened for near-identical images only; their masking result not used to support our crop; we confirm earlier audits; no "only ones who measured the effect of the copies on scores"; lower ECE = "looks better calibrated"; +0.050 is "slightly above" Li & Oluwadare's range; no "best published result".
 
 ## Timing
 
@@ -90,16 +90,16 @@ Realistic time in the room: about 18 minutes (hand-overs, pauses, clicks), withi
 
 **Script (speaker notes):**
 
-> But a patient split is only as good as the patient IDs. When we validated our copy detector, its first test failed: it matched 49 slices to slices of other patients. We looked at those 49 by eye, and 43 looked like the same subject. So we corrected the ground truth and compared every ID with every other ID.
+> But a patient split is only as good as the patient IDs. When we validated our copy detector, its first test failed: 49 of its matches counted as errors. When we checked them, 43 were real copies that the ground truth had missed. So we corrected the ground truth and compared every patient ID with every other ID.
 
-> These pairs have different patient IDs but appear to be the same person: the same anatomy and the same tumour. Two of them even have unrelated ID numbers. One rater found 7 such groups; the weakest one is left out here. A second search with our copy detector found no new pairs.
+> These pairs have different patient IDs but appear to be the same person: the same anatomy and the same tumour. Two of them even have unrelated ID numbers. One of us first found 7 such groups; the weakest one is left out here. A second search with our copy detector found no new pairs.
 
-> This slide is provisional: all pairs are now under a blinded review by two raters, with control pairs. And the effect on our results is small: classification changes by at most half a point.
+> We then reviewed all pairs blind, two of us separately, with control pairs mixed in. We did not agree well enough to call it confirmed, so we report it as a suspicion, not a fact. And even if they are all the same person, it does not flatter our results: removing those slices changes classification by less than half a point, and segmentation actually gets better without them.
 
 **Notes for Q&A / facts:**
 
-- PROVISIONAL until the EXP-023 two-rater review is done. Do not say "duplicates" or "the same patient" as a fact; say "appear to be the same person".
-- True order of events (EXP-023 wording rules): the first detector validation failed (49/552 hard-negative matches, EXP-016); those 49 were reviewed, 43 looked like the same subject (CHANGELOG: "43/49 HN matches are real copies"); then the ground truth was corrected and all IDs were compared (audit G2: 26 ID pairs reviewed by one rater → 9 pairs, 7 groups, EXP-016/EXP-022). Do NOT use "0 of 552" as evidence for this finding.
+- PROVISIONAL: the EXP-023 two-rater review did not confirm it (κ 0.19 on all items, 0.05 on candidates; İbrahim called 4 of 12 known different-patient pairs "same"). Say "suspected", "appear to be the same person". Recompute with the 14 both-said-same groups: balanced accuracy changes ≤ 0.003; Dice rises 0.786 → 0.804 without those slices (mostly harder glioma slices). Do not say "duplicates" or "the same patient" as a fact; say "appear to be the same person".
+- True order of events (EXP-023 wording rules): the first detector validation failed (49/552 hard-negative matches, EXP-016); those 49 were reviewed and 43 were real copies the ground truth had missed (hidden Figshare copies in the "clean" BDNeuro set and shared MR… IDs; CHANGELOG 2026-12-06), NOT 43 same-person pairs; then the ground truth was corrected and all IDs were compared (audit G2: 26 ID pairs reviewed by one rater → 9 pairs, 7 groups, EXP-016/EXP-022). Do NOT use "0 of 552" as evidence for this finding.
 - Left out: the weak pair MR040240B | MR040240D (16 SIFT inliers, NCC 0.86, 2 passing slice pairs). Group 4 has three ID pairs; the pair with the most SIFT inliers is shown.
 - Second search = the frozen EXP-016 detector over all cross-ID Figshare pairs: 15 ID pairs pass, all already among the 26 audit pairs; it is not independent (its thresholds were repaired with a ground truth that used the audit labels).
 - Effect: 191 test slices are leaky; classification changes ≤ 0.005; Dice rises by about 0.01 without them (EXP-022 C2).
