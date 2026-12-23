@@ -6,7 +6,7 @@
 
 This file is generated from `presentation/build/notes_v2.json`, which the build script writes from the same strings it puts into the speaker notes, so every spoken script below is in the deck notes word for word. Times are spoken words / 130 per minute; the demo is fixed at 4:00. Numbers and sources: `presentation/fact-check_v2.md`.
 
-Structure: one idea per slide. 1 Hook · 2 Task · 3 Image vs patient split · 4 Why we built it this way · 5 Results next to published work · 6 Mirrored copies · 7 Engineering · 8 Referral · 9 Live demo (hidden backups 10–13) · 14 Contributions · 15 Limits + closing line · 16 Thank you · 18 Backup divider · 19–30 B1–B12.
+Structure: one idea per slide. 1 Hook · 2 Task · 3 Image vs patient split · 4 Why we built it this way · 5 Results next to published work · 6 Mirrored copies · 7 Engineering · 8 Referral · 9 Live demo (hidden backups 10–13) · 14 Contributions · 15 Limits + closing line · 16 Thank you · 17 Backup divider · 18–30 B1–B13.
 
 Speakers: **İbrahim** = 1–3, 6–7, 14–16 (data, audit, copies, engineering, close). **Mudar** = 4–5, 8–9 (models, choices, referral, demo). Hand-offs: end of 3 → Mudar; end of 5 → İbrahim; end of 7 → Mudar; after the demo → İbrahim. (Change from v1: İbrahim now presents the engineering slide and the close, to balance time.)
 
