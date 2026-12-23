@@ -1,0 +1,370 @@
+{
+ "confirmed": {
+  "n_groups": 14,
+  "n_leaky": 433,
+  "leaky_by_class": {
+   "glioma": 371,
+   "pituitary": 38,
+   "meningioma": 24
+  },
+  "leaky_pids": [
+   "103257",
+   "103837",
+   "107494",
+   "108550",
+   "111710",
+   "97793",
+   "MR024780B",
+   "MR024780D",
+   "MR024780E",
+   "MR024780G",
+   "MR029209E",
+   "MR029209G",
+   "MR029209I",
+   "MR037458B",
+   "MR037458C",
+   "MR039473",
+   "MR039473B",
+   "MR040240B",
+   "MR040240C",
+   "MR040240D",
+   "MR049019C",
+   "MR049019G",
+   "MR050687",
+   "MR050687C",
+   "MR051651",
+   "MR051651B"
+  ],
+  "metrics": {
+   "exp002c|dice|all": {
+    "estimate": 0.7857833443632478,
+    "ci_low": 0.7617935231675417,
+    "ci_high": 0.8072233257488535
+   },
+   "exp002c|hd95|all": {
+    "estimate": 14.392414012828091,
+    "ci_low": 12.277335740608805,
+    "ci_high": 16.555014171826684
+   },
+   "exp002a|dice|all": {
+    "estimate": 0.5080834753830764,
+    "ci_low": 0.4737312604252266,
+    "ci_high": 0.5427006772404847
+   },
+   "exp002a|hd95|all": {
+    "estimate": 56.834040086865016,
+    "ci_low": 50.90826253277514,
+    "ci_high": 63.50791925885976
+   },
+   "simplecnn|bal_acc|all": {
+    "estimate": 0.7334363436105894,
+    "ci_low": 0.700769134374248,
+    "ci_high": 0.7640418343460755
+   },
+   "r18_full|bal_acc|all": {
+    "estimate": 0.9283937264099862,
+    "ci_low": 0.9049095316780775,
+    "ci_high": 0.9485054448125886
+   },
+   "crop32_gt|bal_acc|all": {
+    "estimate": 0.9542288360102799,
+    "ci_low": 0.9310812491338347,
+    "ci_high": 0.9738995273110075
+   },
+   "crop32_pred|bal_acc|all": {
+    "estimate": 0.9409152859327582,
+    "ci_low": 0.9167363907810943,
+    "ci_high": 0.9616058049609327
+   },
+   "average|bal_acc|all": {
+    "estimate": 0.9486405284691352,
+    "ci_low": 0.9256202908447251,
+    "ci_high": 0.966778080102361
+   },
+   "exp002c|dice|nonleaky": {
+    "estimate": 0.8038506047758128,
+    "ci_low": 0.7832124550000336,
+    "ci_high": 0.8237372201550297
+   },
+   "exp002c|hd95|nonleaky": {
+    "estimate": 12.979857864286606,
+    "ci_low": 10.994256343866462,
+    "ci_high": 14.97249999376705
+   },
+   "exp002a|dice|nonleaky": {
+    "estimate": 0.5318260521002717,
+    "ci_low": 0.49827989117261484,
+    "ci_high": 0.566075158479543
+   },
+   "exp002a|hd95|nonleaky": {
+    "estimate": 51.52228655915045,
+    "ci_low": 46.707031890985384,
+    "ci_high": 56.97390434032322
+   },
+   "simplecnn|bal_acc|nonleaky": {
+    "estimate": 0.7249335171747973,
+    "ci_low": 0.6897318668164376,
+    "ci_high": 0.7556827583564265
+   },
+   "r18_full|bal_acc|nonleaky": {
+    "estimate": 0.9255200110497105,
+    "ci_low": 0.9011307916700607,
+    "ci_high": 0.9463134762989045
+   },
+   "crop32_gt|bal_acc|nonleaky": {
+    "estimate": 0.9533726204563234,
+    "ci_low": 0.9292208329290024,
+    "ci_high": 0.9736657721366134
+   },
+   "crop32_pred|bal_acc|nonleaky": {
+    "estimate": 0.938790190515121,
+    "ci_low": 0.9134348542726679,
+    "ci_high": 0.9604918113545522
+   },
+   "average|bal_acc|nonleaky": {
+    "estimate": 0.9473897441104633,
+    "ci_low": 0.9248752220130075,
+    "ci_high": 0.9664655872595042
+   },
+   "exp002c|dice|all-nonleaky": {
+    "estimate": -0.01806726041256501,
+    "ci_low": -0.03359168484031371,
+    "ci_high": -0.00459461386338155
+   },
+   "exp002c|hd95|all-nonleaky": {
+    "estimate": 1.4125561485414853,
+    "ci_low": 0.2299556589365937,
+    "ci_high": 2.823763846687746
+   },
+   "exp002a|dice|all-nonleaky": {
+    "estimate": -0.023742576717195263,
+    "ci_low": -0.04551164438954918,
+    "ci_high": -0.004777153596116045
+   },
+   "exp002a|hd95|all-nonleaky": {
+    "estimate": 5.311753527714565,
+    "ci_low": 0.8709733040765893,
+    "ci_high": 10.289234767159781
+   },
+   "simplecnn|bal_acc|all-nonleaky": {
+    "estimate": 0.008502826435792143,
+    "ci_low": -0.0004984188199294165,
+    "ci_high": 0.019451100959026437
+   },
+   "r18_full|bal_acc|all-nonleaky": {
+    "estimate": 0.002873715360275697,
+    "ci_low": -0.0017337382952374498,
+    "ci_high": 0.007598852911639445
+   },
+   "crop32_gt|bal_acc|all-nonleaky": {
+    "estimate": 0.0008562155539564298,
+    "ci_low": -0.0019652866733435776,
+    "ci_high": 0.0035687438361232645
+   },
+   "crop32_pred|bal_acc|all-nonleaky": {
+    "estimate": 0.0021250954176371684,
+    "ci_low": -0.0018275463941859137,
+    "ci_high": 0.006067783550652158
+   },
+   "average|bal_acc|all-nonleaky": {
+    "estimate": 0.0012507843586718748,
+    "ci_low": -0.001284090718167219,
+    "ci_high": 0.004132124087817483
+   }
+  },
+  "max_abs_diff_dice_balacc": 0.023742576717195263,
+  "decision_numbers_stand": false
+ },
+ "upper_bound": {
+  "n_groups": 21,
+  "n_leaky": 779,
+  "leaky_by_class": {
+   "glioma": 717,
+   "pituitary": 38,
+   "meningioma": 24
+  },
+  "leaky_pids": [
+   "103257",
+   "103837",
+   "107494",
+   "108550",
+   "111710",
+   "97793",
+   "MR024780B",
+   "MR024780D",
+   "MR024780E",
+   "MR024780G",
+   "MR026175C",
+   "MR026175E",
+   "MR029209E",
+   "MR029209G",
+   "MR029209I",
+   "MR037458B",
+   "MR037458C",
+   "MR039473",
+   "MR039473B",
+   "MR040240",
+   "MR040240B",
+   "MR040240C",
+   "MR040240D",
+   "MR048294",
+   "MR048294B",
+   "MR048994",
+   "MR048994B",
+   "MR049019C",
+   "MR049019G",
+   "MR049453",
+   "MR049453B",
+   "MR050687",
+   "MR050687C",
+   "MR051461",
+   "MR051461B",
+   "MR051644",
+   "MR051644B",
+   "MR051644C",
+   "MR051651",
+   "MR051651B",
+   "MR051796",
+   "MR051796B"
+  ],
+  "metrics": {
+   "exp002c|dice|all": {
+    "estimate": 0.7857833443632478,
+    "ci_low": 0.763004128419563,
+    "ci_high": 0.8100529089448193
+   },
+   "exp002c|hd95|all": {
+    "estimate": 14.392414012828091,
+    "ci_low": 12.18547714522852,
+    "ci_high": 16.511876436759785
+   },
+   "exp002a|dice|all": {
+    "estimate": 0.5080834753830764,
+    "ci_low": 0.47234879753715026,
+    "ci_high": 0.544229583882571
+   },
+   "exp002a|hd95|all": {
+    "estimate": 56.834040086865016,
+    "ci_low": 50.6392626254682,
+    "ci_high": 63.70673442456573
+   },
+   "simplecnn|bal_acc|all": {
+    "estimate": 0.7334363436105894,
+    "ci_low": 0.703319566667369,
+    "ci_high": 0.7645275395597719
+   },
+   "r18_full|bal_acc|all": {
+    "estimate": 0.9283937264099862,
+    "ci_low": 0.9045012934029318,
+    "ci_high": 0.948229891960236
+   },
+   "crop32_gt|bal_acc|all": {
+    "estimate": 0.9542288360102799,
+    "ci_low": 0.9306230201015276,
+    "ci_high": 0.9734705963834874
+   },
+   "crop32_pred|bal_acc|all": {
+    "estimate": 0.9409152859327582,
+    "ci_low": 0.9175581916329144,
+    "ci_high": 0.9613286909461577
+   },
+   "average|bal_acc|all": {
+    "estimate": 0.9486405284691352,
+    "ci_low": 0.9261170727240385,
+    "ci_high": 0.9666324852767144
+   },
+   "exp002c|dice|nonleaky": {
+    "estimate": 0.8179295392407735,
+    "ci_low": 0.7973593086298432,
+    "ci_high": 0.8382704422949
+   },
+   "exp002c|hd95|nonleaky": {
+    "estimate": 12.011024941226768,
+    "ci_low": 9.978456770608084,
+    "ci_high": 14.115070964797106
+   },
+   "exp002a|dice|nonleaky": {
+    "estimate": 0.548062992782586,
+    "ci_low": 0.5113630439159935,
+    "ci_high": 0.5846589501700012
+   },
+   "exp002a|hd95|nonleaky": {
+    "estimate": 51.34750428087661,
+    "ci_low": 45.89627896795188,
+    "ci_high": 57.13076428835346
+   },
+   "simplecnn|bal_acc|nonleaky": {
+    "estimate": 0.7234896572559476,
+    "ci_low": 0.6885214829755815,
+    "ci_high": 0.7586089290370387
+   },
+   "r18_full|bal_acc|nonleaky": {
+    "estimate": 0.917818087908513,
+    "ci_low": 0.8903285026672018,
+    "ci_high": 0.9402525058546007
+   },
+   "crop32_gt|bal_acc|nonleaky": {
+    "estimate": 0.9513984539623407,
+    "ci_low": 0.9263781006094286,
+    "ci_high": 0.9717806056611875
+   },
+   "crop32_pred|bal_acc|nonleaky": {
+    "estimate": 0.9346649401235186,
+    "ci_low": 0.9082422673070764,
+    "ci_high": 0.9573906930493549
+   },
+   "average|bal_acc|nonleaky": {
+    "estimate": 0.9440127161891537,
+    "ci_low": 0.9197510069857977,
+    "ci_high": 0.9638642531883275
+   },
+   "exp002c|dice|all-nonleaky": {
+    "estimate": -0.03214619487752568,
+    "ci_low": -0.05054778361551836,
+    "ci_high": -0.014805392727293653
+   },
+   "exp002c|hd95|all-nonleaky": {
+    "estimate": 2.3813890716013226,
+    "ci_low": 0.8239499212480366,
+    "ci_high": 4.00248413784012
+   },
+   "exp002a|dice|all-nonleaky": {
+    "estimate": -0.039979517399509557,
+    "ci_low": -0.06549539624709898,
+    "ci_high": -0.017162772263633788
+   },
+   "exp002a|hd95|all-nonleaky": {
+    "estimate": 5.486535805988403,
+    "ci_low": 0.8374893289374784,
+    "ci_high": 10.799473600410765
+   },
+   "simplecnn|bal_acc|all-nonleaky": {
+    "estimate": 0.009946686354641798,
+    "ci_low": -0.004295824372685994,
+    "ci_high": 0.026393608425763396
+   },
+   "r18_full|bal_acc|all-nonleaky": {
+    "estimate": 0.010575638501473139,
+    "ci_low": 0.0033933461422299637,
+    "ci_high": 0.019798225379151192
+   },
+   "crop32_gt|bal_acc|all-nonleaky": {
+    "estimate": 0.002830382047939173,
+    "ci_low": -0.001449569745066298,
+    "ci_high": 0.007892712258648954
+   },
+   "crop32_pred|bal_acc|all-nonleaky": {
+    "estimate": 0.006250345809239555,
+    "ci_low": -0.00021862882547684092,
+    "ci_high": 0.014920613614818818
+   },
+   "average|bal_acc|all-nonleaky": {
+    "estimate": 0.004627812279981436,
+    "ci_low": 0.0002504969890975373,
+    "ci_high": 0.010847936699290957
+   }
+  },
+  "max_abs_diff_dice_balacc": 0.039979517399509557,
+  "decision_numbers_stand": false
+ }
+}

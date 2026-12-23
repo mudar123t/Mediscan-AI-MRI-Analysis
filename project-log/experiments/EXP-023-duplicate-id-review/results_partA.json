@@ -1,0 +1,838 @@
+{
+ "raters": [
+  "Mudar",
+  "Ibrahim"
+ ],
+ "n_items": 61,
+ "Mudar": {
+  "known_different_correct": 9,
+  "known_different_n": 12,
+  "known_different_called_same": 0,
+  "known_same_correct": 2,
+  "known_same_n": 12,
+  "candidate_label_counts": {
+   "same person": 19,
+   "different people": 16,
+   "unsure": 2
+  }
+ },
+ "Ibrahim": {
+  "known_different_correct": 5,
+  "known_different_n": 12,
+  "known_different_called_same": 4,
+  "known_same_correct": 8,
+  "known_same_n": 12,
+  "candidate_label_counts": {
+   "same person": 35,
+   "unsure": 2
+  }
+ },
+ "kappa_all": 0.1876513317191284,
+ "kappa_all_ci": [
+  0.07959097424244914,
+  0.31866438513245393
+ ],
+ "kappa_candidates": 0.048571428571428515,
+ "kappa_candidates_ci": [
+  0.0,
+  0.1312154696132596
+ ],
+ "raw_agreement_all": 0.45901639344262296,
+ "confirmed_pairs": [
+  {
+   "item": "R001",
+   "pid_pair": "MR029209E | MR029209G",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R003",
+   "pid_pair": "MR024780D | MR024780E",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R005",
+   "pid_pair": "MR053110B | MR053110E",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R012",
+   "pid_pair": "MR051644 | MR051644C",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R014",
+   "pid_pair": "MR050687 | MR050687C",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R018",
+   "pid_pair": "111710 | 97793",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R029",
+   "pid_pair": "MR029209G | MR029209I",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R032",
+   "pid_pair": "MR049019C | MR049019G",
+   "in_exp016_g2": true,
+   "in_second_search": false
+  },
+  {
+   "item": "R039",
+   "pid_pair": "MR039473 | MR039473B",
+   "in_exp016_g2": false,
+   "in_second_search": false
+  },
+  {
+   "item": "R043",
+   "pid_pair": "MR024780B | MR024780E",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R045",
+   "pid_pair": "97607 | 97737",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R046",
+   "pid_pair": "MR024780D | MR024780G",
+   "in_exp016_g2": true,
+   "in_second_search": false
+  },
+  {
+   "item": "R047",
+   "pid_pair": "MR029209E | MR029209I",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R049",
+   "pid_pair": "MR040240B | MR040240D",
+   "in_exp016_g2": true,
+   "in_second_search": false
+  },
+  {
+   "item": "R052",
+   "pid_pair": "107494 | 108550",
+   "in_exp016_g2": true,
+   "in_second_search": false
+  },
+  {
+   "item": "R053",
+   "pid_pair": "MR040240C | MR040240D",
+   "in_exp016_g2": true,
+   "in_second_search": false
+  },
+  {
+   "item": "R054",
+   "pid_pair": "103257 | 103837",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R059",
+   "pid_pair": "MR037458B | MR037458C",
+   "in_exp016_g2": true,
+   "in_second_search": true
+  },
+  {
+   "item": "R060",
+   "pid_pair": "MR051651 | MR051651B",
+   "in_exp016_g2": false,
+   "in_second_search": false
+  }
+ ],
+ "disputed_pairs": [
+  {
+   "item": "R000",
+   "pid_pair": "MR048944 | MR048944B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R002",
+   "pid_pair": "MR040240 | MR040240D",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R009",
+   "pid_pair": "MR049453 | MR049453B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R015",
+   "pid_pair": "MR040240B | MR040240C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R019",
+   "pid_pair": "MR024780B | MR024780D",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R022",
+   "pid_pair": "MR026175C | MR026175E",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R025",
+   "pid_pair": "MR040240 | MR040240C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R026",
+   "pid_pair": "MR051644 | MR051644B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R033",
+   "pid_pair": "MR048294 | MR048294B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R034",
+   "pid_pair": "MR051796 | MR051796B",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R035",
+   "pid_pair": "MR051644B | MR051644C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R040",
+   "pid_pair": "MR040240 | MR040240B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R041",
+   "pid_pair": "MR024780B | MR024780G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R050",
+   "pid_pair": "MR048994 | MR048994B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R055",
+   "pid_pair": "MR024780E | MR024780G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R057",
+   "pid_pair": "MR051461 | MR051461B",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  }
+ ],
+ "confirmed_groups": [
+  [
+   "103257",
+   "103837"
+  ],
+  [
+   "107494",
+   "108550"
+  ],
+  [
+   "111710",
+   "97793"
+  ],
+  [
+   "97607",
+   "97737"
+  ],
+  [
+   "MR024780B",
+   "MR024780D",
+   "MR024780E",
+   "MR024780G"
+  ],
+  [
+   "MR029209E",
+   "MR029209G",
+   "MR029209I"
+  ],
+  [
+   "MR037458B",
+   "MR037458C"
+  ],
+  [
+   "MR039473",
+   "MR039473B"
+  ],
+  [
+   "MR040240B",
+   "MR040240C",
+   "MR040240D"
+  ],
+  [
+   "MR049019C",
+   "MR049019G"
+  ],
+  [
+   "MR050687",
+   "MR050687C"
+  ],
+  [
+   "MR051644",
+   "MR051644C"
+  ],
+  [
+   "MR051651",
+   "MR051651B"
+  ],
+  [
+   "MR053110B",
+   "MR053110E"
+  ]
+ ],
+ "upper_bound_groups": [
+  [
+   "103257",
+   "103837"
+  ],
+  [
+   "107494",
+   "108550"
+  ],
+  [
+   "111710",
+   "97793"
+  ],
+  [
+   "97607",
+   "97737"
+  ],
+  [
+   "MR024780B",
+   "MR024780D",
+   "MR024780E",
+   "MR024780G"
+  ],
+  [
+   "MR026175C",
+   "MR026175E"
+  ],
+  [
+   "MR029209E",
+   "MR029209G",
+   "MR029209I"
+  ],
+  [
+   "MR037458B",
+   "MR037458C"
+  ],
+  [
+   "MR039473",
+   "MR039473B"
+  ],
+  [
+   "MR040240",
+   "MR040240B",
+   "MR040240C",
+   "MR040240D"
+  ],
+  [
+   "MR048294",
+   "MR048294B"
+  ],
+  [
+   "MR048944",
+   "MR048944B"
+  ],
+  [
+   "MR048994",
+   "MR048994B"
+  ],
+  [
+   "MR049019C",
+   "MR049019G"
+  ],
+  [
+   "MR049453",
+   "MR049453B"
+  ],
+  [
+   "MR050687",
+   "MR050687C"
+  ],
+  [
+   "MR051461",
+   "MR051461B"
+  ],
+  [
+   "MR051644",
+   "MR051644B",
+   "MR051644C"
+  ],
+  [
+   "MR051651",
+   "MR051651B"
+  ],
+  [
+   "MR051796",
+   "MR051796B"
+  ],
+  [
+   "MR053110B",
+   "MR053110E"
+  ]
+ ],
+ "per_item": [
+  {
+   "item": "R000",
+   "kind": "pair",
+   "pid_pair": "MR048944 | MR048944B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R001",
+   "kind": "pair",
+   "pid_pair": "MR029209E | MR029209G",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R002",
+   "kind": "pair",
+   "pid_pair": "MR040240 | MR040240D",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R003",
+   "kind": "pair",
+   "pid_pair": "MR024780D | MR024780E",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R004",
+   "kind": "control_same",
+   "pid_pair": "102714",
+   "Mudar": "unsure",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R005",
+   "kind": "pair",
+   "pid_pair": "MR053110B | MR053110E",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R006",
+   "kind": "control_same",
+   "pid_pair": "113554",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R007",
+   "kind": "control_different",
+   "pid_pair": "108590 | MR051461B",
+   "Mudar": "different people",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R008",
+   "kind": "pair",
+   "pid_pair": "MR048294 | MR048297",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R009",
+   "kind": "pair",
+   "pid_pair": "MR049453 | MR049453B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R010",
+   "kind": "control_same",
+   "pid_pair": "102648",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R011",
+   "kind": "control_different",
+   "pid_pair": "108514 | MR037458B",
+   "Mudar": "different people",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R012",
+   "kind": "pair",
+   "pid_pair": "MR051644 | MR051644C",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R013",
+   "kind": "control_same",
+   "pid_pair": "102929",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R014",
+   "kind": "pair",
+   "pid_pair": "MR050687 | MR050687C",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R015",
+   "kind": "pair",
+   "pid_pair": "MR040240B | MR040240C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R016",
+   "kind": "control_same",
+   "pid_pair": "101017",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R017",
+   "kind": "control_different",
+   "pid_pair": "114359 | MR051586",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R018",
+   "kind": "pair",
+   "pid_pair": "111710 | 97793",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R019",
+   "kind": "pair",
+   "pid_pair": "MR024780B | MR024780D",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R020",
+   "kind": "control_same",
+   "pid_pair": "MR031409B",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R021",
+   "kind": "control_different",
+   "pid_pair": "104167 | MR037458C",
+   "Mudar": "different people",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R022",
+   "kind": "pair",
+   "pid_pair": "MR026175C | MR026175E",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R023",
+   "kind": "control_same",
+   "pid_pair": "112847",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R024",
+   "kind": "control_same",
+   "pid_pair": "114094",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R025",
+   "kind": "pair",
+   "pid_pair": "MR040240 | MR040240C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R026",
+   "kind": "pair",
+   "pid_pair": "MR051644 | MR051644B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R027",
+   "kind": "pair",
+   "pid_pair": "MR049104 | MR049104B",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R028",
+   "kind": "control_different",
+   "pid_pair": "112002 | MR029209G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R029",
+   "kind": "pair",
+   "pid_pair": "MR029209G | MR029209I",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R030",
+   "kind": "control_same",
+   "pid_pair": "108858",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R031",
+   "kind": "control_same",
+   "pid_pair": "88670",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R032",
+   "kind": "pair",
+   "pid_pair": "MR049019C | MR049019G",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R033",
+   "kind": "pair",
+   "pid_pair": "MR048294 | MR048294B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R034",
+   "kind": "pair",
+   "pid_pair": "MR051796 | MR051796B",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R035",
+   "kind": "pair",
+   "pid_pair": "MR051644B | MR051644C",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R036",
+   "kind": "control_different",
+   "pid_pair": "97737 | MR051461",
+   "Mudar": "different people",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R037",
+   "kind": "control_different",
+   "pid_pair": "101020 | 105937",
+   "Mudar": "different people",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R038",
+   "kind": "control_different",
+   "pid_pair": "106534 | MR049019G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R039",
+   "kind": "pair",
+   "pid_pair": "MR039473 | MR039473B",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R040",
+   "kind": "pair",
+   "pid_pair": "MR040240 | MR040240B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R041",
+   "kind": "pair",
+   "pid_pair": "MR024780B | MR024780G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R042",
+   "kind": "control_different",
+   "pid_pair": "107747 | 99308",
+   "Mudar": "different people",
+   "Ibrahim": "different people"
+  },
+  {
+   "item": "R043",
+   "kind": "pair",
+   "pid_pair": "MR024780B | MR024780E",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R044",
+   "kind": "control_same",
+   "pid_pair": "105475",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R045",
+   "kind": "pair",
+   "pid_pair": "97607 | 97737",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R046",
+   "kind": "pair",
+   "pid_pair": "MR024780D | MR024780G",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R047",
+   "kind": "pair",
+   "pid_pair": "MR029209E | MR029209I",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R048",
+   "kind": "control_different",
+   "pid_pair": "97607 | MR051796",
+   "Mudar": "unsure",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R049",
+   "kind": "pair",
+   "pid_pair": "MR040240B | MR040240D",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R050",
+   "kind": "pair",
+   "pid_pair": "MR048994 | MR048994B",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R051",
+   "kind": "control_different",
+   "pid_pair": "102675 | MR051644B",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R052",
+   "kind": "pair",
+   "pid_pair": "107494 | 108550",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R053",
+   "kind": "pair",
+   "pid_pair": "MR040240C | MR040240D",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R054",
+   "kind": "pair",
+   "pid_pair": "103257 | 103837",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R055",
+   "kind": "pair",
+   "pid_pair": "MR024780E | MR024780G",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R056",
+   "kind": "control_different",
+   "pid_pair": "113805 | MR048944",
+   "Mudar": "unsure",
+   "Ibrahim": "unsure"
+  },
+  {
+   "item": "R057",
+   "kind": "pair",
+   "pid_pair": "MR051461 | MR051461B",
+   "Mudar": "unsure",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R058",
+   "kind": "control_same",
+   "pid_pair": "114361",
+   "Mudar": "different people",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R059",
+   "kind": "pair",
+   "pid_pair": "MR037458B | MR037458C",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  },
+  {
+   "item": "R060",
+   "kind": "pair",
+   "pid_pair": "MR051651 | MR051651B",
+   "Mudar": "same person",
+   "Ibrahim": "same person"
+  }
+ ]
+}

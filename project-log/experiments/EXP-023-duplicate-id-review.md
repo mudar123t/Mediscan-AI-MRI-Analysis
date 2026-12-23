@@ -194,3 +194,33 @@ File: [results_partB.json](EXP-023-duplicate-id-review/results_partB.json). Clus
 - If a rater fails the known-different controls (labels > 2 of 12 different-patient pairs "same"), their "same" labels are not specific enough. Confirmed groups are still computed by the both-say-same rule, but the finding is reported as **provisional, not confirmed**, and the deck keeps its PROVISIONAL label.
 - If a rater fails only the known-same controls, they are conservative; the both-say-same rule is unaffected and confirmed groups stand, with the note.
 - No third rater is added before the defence.
+
+## Part A results (2026-12-23)
+Script `scripts/exp023_analyze_labels.py` → [results_partA.json](EXP-023-duplicate-id-review/results_partA.json). Recompute `scripts/exp023_recompute_c2.py` → [results_recompute_c2.json](EXP-023-duplicate-id-review/results_recompute_c2.json).
+
+**Control accuracy (12 items each).**
+| Rater | Known different: said "different" | said "same" | Known same: said "same" | said "different" |
+|---|---|---|---|---|
+| Mudar | 9 | 0 | 2 | 7 |
+| İbrahim | 5 | **4** | 8 | 1 |
+
+**Candidate pairs (37):** Mudar said same 19, different 16, unsure 2. İbrahim said same 35, unsure 2.
+
+**Agreement.** Cohen's κ (3 categories): all 61 items 0.19 [0.08, 0.32]; candidate pairs only 0.05 [0.00, 0.13]. Raw agreement 46 %.
+
+**Rule outcome (amendment 2).** İbrahim labelled 4 of 12 known different-patient pairs "same" (> 2), so his "same" labels are not specific enough. **The duplicate-ID finding stays PROVISIONAL; it is not confirmed by two raters.** Mudar also failed both control types (9/12 and 2/12), in the conservative direction, and was not blind (amendment 2).
+
+**Groups by the both-say-same rule (for the record only).** 19 confirmed pairs → 14 groups, which contain 6 of EXP-022's 7 groups (not MR026175C | E, which is disputed). Adding the disputed pairs gives an upper bound of 21 groups.
+
+**Recompute of EXP-022 C2 (saved predictions; cluster bootstrap, 2,000 resamples).**
+| | Leaky test slices | Dice (EXP-002c) all → non-leaky | Bal. acc. full image | Bal. acc. average (final) |
+|---|---|---|---|---|
+| EXP-022 (7 groups) | 191 | 0.786 → 0.795 | — | — |
+| 14 groups | 433 (371 glioma) | 0.786 → 0.804, Δ −0.018 [−0.034, −0.005] | 0.928 → 0.926 | 0.949 → 0.947 |
+| Upper bound, 21 groups | 779 (717 glioma) | 0.786 → 0.818, Δ −0.032 | 0.928 → 0.918, Δ +0.011 | 0.949 → 0.944 |
+
+**Reading.**
+- Removing the suspected slices *raises* Dice: they are mostly glioma slices, which are harder to segment. The suspected leak does not flatter the segmentation score. Classification moves by ≤ 0.003 with the 14 groups, and by at most 0.011 (full-image model) in the upper bound.
+- Decision rule: |Δ| for Dice exceeds 0.01. **Deviation, decided after seeing these results:** because the groups are provisional (amendment 2), the headline numbers are **not** switched; the EXP-022 headline (Dice 0.795) stays, with 0.786 (all slices) and 0.804 / 0.818 reported as a sensitivity range.
+
+**Limitations of the review.** Both raters are students, not radiologists. The known-same controls used non-adjacent slices of one ID, which look less alike than the best-matching candidate slices, so the controls were harder than the candidates for "same". Mudar was not blind.
