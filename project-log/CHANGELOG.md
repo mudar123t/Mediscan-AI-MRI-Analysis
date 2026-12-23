@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-23 — EXP-023 two-rater review, push, thesis cut started
+- Labels from Mudar and İbrahim received and committed (`aded3ad`), with amendment 2 (rater-quality rule fixed before matching labels to the key; exposure: "Kareem" in earlier logs is Mudar, who was not blind).
+- Result (`cb78a27`): κ 0.19 [0.08, 0.32] on all 61 items, 0.05 on candidates. İbrahim called 4/12 known-different pairs "same"; Mudar recognised 2/12 known-same. **Duplicate-ID finding stays PROVISIONAL.** Both-said-same: 19 pairs, 14 groups (upper bound 21). Recompute of EXP-022 C2: 433 leaky slices; balanced accuracy moves ≤ 0.003; Dice 0.786 → 0.804 without them (harder glioma slices). Headline numbers not switched (deviation logged in EXP-023).
+- EXP-024 split folders committed (`aa5635b`). Deck v2 slide 4 and the 43-of-49 account corrected in storyboard_v2 and build_deck_v2.js (`15aa44a`); deck rebuilt, validated, rendered.
+- Pushed `exp/id-audit-split` to GitHub (approved by Mudar).
+- Thesis (local, not in git): backup `docs/thesis/versions/src_v0.8_before_cut/` (126 pages). Four agents cutting it to 75–80 pages with a shared brief (no internal codes in the body, numbers next to claims, Li & Oluwadare comparison, date January 2027, contributions in §7.2, no résumé).
+
 ## 2026-12-22 (night, end) — deck v2 built
 - `presentation/build/Mediscan_AI_v2.pptx` (30 slides; 17 in the talk incl. hidden demo backups, then B1–B12), built by `build_deck_v2.js`, rendered to `render_v2/` (git-ignored). Spoken 15:42 (İbrahim 8:15, Mudar 7:27). `validate.py` passed; 3 rounds of render fixes. The old deck is unchanged.
 - Committed: `presentation/storyboard_v2.md`, `presentation/fact-check_v2.md`, `scripts/make_presentation_figures_v2.py`, `fig_duplicate_ids_v2.png` (weak pair left out), `fig_mirrored_pair.png` (BDNeuro 2970 = Figshare 689 flipped; pHash distance 12 > 6), figures README.
