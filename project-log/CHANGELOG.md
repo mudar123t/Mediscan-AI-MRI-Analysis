@@ -4,6 +4,7 @@ Newest first. Each entry: date, what changed, why, commits.
 
 ## 2026-12-23 (late) - deck v2 aligned with thesis v1.1
 - `Mediscan_AI_v2.pptx` rebuilt, validated, all 30 slides rendered and viewed. Fixed: slide 16 and B4 said the ID review was pending; notes called it blind; "Farhan et al." -> "Shahriar et al.". Demo script slide numbers updated to deck v2.
+- Demo script: hidden backup slides are 11-14, live demo is slide 10. HANDOFF updated.
 - Open: slide 4 in the talk or in backup (Mudar decides); slide 1 says 2026 while the thesis says January 2027.
 
 ## 2026-12-23 (evening) - thesis v1.1: 126 -> 79 pages, fact-checked
