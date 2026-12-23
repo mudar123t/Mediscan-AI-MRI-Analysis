@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, what changed, why, commits.
 
+## 2026-12-23 (evening) - thesis v1.1: 126 -> 79 pages, fact-checked
+- Local only (docs/ is not in git): `docs/thesis/Mediscan_AI_Thesis_DRAFT.docx` + `.pdf`; backups v0.8 (126 p), v1.0 (79 p, before the fact check), v1.1 (current) in `docs/thesis/versions/`.
+- Results chapter: question -> answer with number -> table next to it; internal method codes replaced by names; experiment IDs only in Appendix A. Li & Oluwadare comparison: 2.6.1 + Table 2.3. Lists of tables/figures generated; CV page left out.
+- Fact check (~240 values): 8 wrong numbers/statements fixed. Thesis states that Dice 0.795 was kept although the 14-group recompute exceeded the 0.01 rule (decided after seeing the results), and that the two-rater review was not fully blind.
+- Table 7.2: invented month grid replaced by the order of work from the logs (it contradicted the dates in Appendix A). WP7/WP9 roles corrected. The remaining division of work is still a proposal: Mudar and Ibrahim must confirm it.
+- Removed an unsourced claim about Li & Oluwadare ("doctoral research group").
+- Table column widths fixed in `build.js`. Rebuild: `bash docs/thesis/build/tools/m.sh` (~30 s, docx + pdf).
+
 ## 2026-12-23 — EXP-023 two-rater review, push, thesis cut started
 - Labels from Mudar and İbrahim received and committed (`aded3ad`), with amendment 2 (rater-quality rule fixed before matching labels to the key; exposure: "Kareem" in earlier logs is Mudar, who was not blind).
 - Result (`cb78a27`): κ 0.19 [0.08, 0.32] on all 61 items, 0.05 on candidates. İbrahim called 4/12 known-different pairs "same"; Mudar recognised 2/12 known-same. **Duplicate-ID finding stays PROVISIONAL.** Both-said-same: 19 pairs, 14 groups (upper bound 21). Recompute of EXP-022 C2: 433 leaky slices; balanced accuracy moves ≤ 0.003; Dice 0.786 → 0.804 without them (harder glioma slices). Headline numbers not switched (deviation logged in EXP-023).
